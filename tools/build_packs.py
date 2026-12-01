@@ -31,6 +31,8 @@ import tomllib
 from dataclasses import dataclass
 from pathlib import Path
 
+import strategy_data
+
 ROOT = Path(__file__).resolve().parents[1]
 ABILITY_KEYS = (
     ("force", "무력"),
@@ -508,6 +510,11 @@ def build(config: dict) -> dict[str, int]:
         write(world_dir / "campaign.toml", render_campaign(world, fb, config))
         write(world_dir / "battles" / f"{fb.battle_id}.toml", render_battle(world, fb, template, config))
         write(world_dir / "dramas" / f"{world['key']}.drama", render_drama(world, fb))
+        strategy_files = strategy_data.build_world_strategy(
+            world, [o.general for o in world_officers], {o.officer_id for o in world_officers}, config, ROOT
+        )
+        for name, text in strategy_files.items():
+            write(world_dir / "strategy" / name, text)
         counts[world["pack_id"]] = len(world_officers)
     return counts
 

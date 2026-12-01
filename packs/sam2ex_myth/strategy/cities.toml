@@ -1,0 +1,4204 @@
+# 자동 생성 파일: tools/build_packs.py 로 다시 만든다.
+# 신화 세계 도시 300곳 (개발요건서/cities_all.json). 인구는 만 명, 방어·상업·농업은 0~999.
+# pos(지도 좌표)와 neighbors(인접 도시)는 국가·지역으로 묶어 자동으로 만든 값이다.
+map_size = [1000, 700]
+
+[[city]]
+id = "W2-001"
+name = "올림포스"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "농업·올리브"
+population = 14
+farming = 550
+commerce = 590
+defense = 627
+pos = [18, 13]
+neighbors = ["W2-002", "W2-009", "W2-010"]
+
+[[city]]
+id = "W2-002"
+name = "아틀란티스"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "수군·교역"
+population = 22
+farming = 400
+commerce = 380
+defense = 692
+pos = [68, 20]
+neighbors = ["W2-001", "W2-003", "W2-011"]
+
+[[city]]
+id = "W2-003"
+name = "이타카"
+country = "그리스"
+region = "그리스 신화권"
+grade = "small"
+industry = "수군·교역"
+population = 5
+farming = 250
+commerce = 254
+defense = 616
+pos = [126, 36]
+neighbors = ["W2-002", "W2-004", "W2-011", "W2-012"]
+
+[[city]]
+id = "W2-004"
+name = "크노소스"
+country = "그리스"
+region = "그리스 신화권"
+grade = "small"
+industry = "농업·올리브"
+population = 5
+farming = 400
+commerce = 437
+defense = 633
+pos = [161, 16]
+neighbors = ["W2-003", "W2-005", "W2-012"]
+
+[[city]]
+id = "W2-005"
+name = "델포이"
+country = "그리스"
+region = "그리스 신화권"
+grade = "small"
+industry = "수군·교역"
+population = 3
+farming = 250
+commerce = 447
+defense = 497
+pos = [206, 19]
+neighbors = ["W2-004", "W2-006", "W2-012"]
+
+[[city]]
+id = "W2-006"
+name = "스키로스"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "수군·교역"
+population = 17
+farming = 400
+commerce = 588
+defense = 666
+pos = [254, 14]
+neighbors = ["W2-005", "W2-007", "W2-015"]
+
+[[city]]
+id = "W2-007"
+name = "콜키스"
+country = "그리스"
+region = "그리스 신화권"
+grade = "small"
+industry = "교역·신전"
+population = 2
+farming = 250
+commerce = 579
+defense = 386
+pos = [303, 37]
+neighbors = ["W2-006", "W2-008", "W2-015"]
+
+[[city]]
+id = "W2-008"
+name = "미케네"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "수군·교역"
+population = 11
+farming = 400
+commerce = 286
+defense = 525
+pos = [343, 15]
+neighbors = ["W2-007", "W2-016", "W2-031"]
+
+[[city]]
+id = "W2-009"
+name = "트로이"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "교역·신전"
+population = 20
+farming = 400
+commerce = 444
+defense = 765
+pos = [15, 80]
+neighbors = ["W2-001", "W2-010", "W2-017", "W2-018"]
+
+[[city]]
+id = "W2-010"
+name = "테베"
+country = "그리스"
+region = "그리스 신화권"
+grade = "small"
+industry = "교역·신전"
+population = 3
+farming = 250
+commerce = 288
+defense = 529
+pos = [69, 85]
+neighbors = ["W2-001", "W2-009", "W2-011", "W2-017", "W2-018"]
+
+[[city]]
+id = "W2-011"
+name = "펠리온"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "교역·신전"
+population = 14
+farming = 400
+commerce = 582
+defense = 367
+pos = [106, 60]
+neighbors = ["W2-002", "W2-003", "W2-010"]
+
+[[city]]
+id = "W2-012"
+name = "오이칼리아"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "신탁·상업"
+population = 25
+farming = 400
+commerce = 513
+defense = 734
+pos = [172, 66]
+neighbors = ["W2-003", "W2-004", "W2-005", "W2-013", "W2-020"]
+
+[[city]]
+id = "W2-013"
+name = "아르고스"
+country = "그리스"
+region = "그리스 신화권"
+grade = "small"
+industry = "교역·신전"
+population = 5
+farming = 250
+commerce = 230
+defense = 711
+pos = [206, 84]
+neighbors = ["W2-012", "W2-020", "W2-021"]
+
+[[city]]
+id = "W2-014"
+name = "헬리케"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "농업·올리브"
+population = 11
+farming = 550
+commerce = 207
+defense = 734
+pos = [259, 85]
+neighbors = ["W2-015", "W2-021", "W2-022"]
+
+[[city]]
+id = "W2-015"
+name = "이오니아"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "신탁·상업"
+population = 20
+farming = 400
+commerce = 329
+defense = 643
+pos = [296, 66]
+neighbors = ["W2-006", "W2-007", "W2-014", "W2-016", "W2-023"]
+
+[[city]]
+id = "W2-016"
+name = "아이게"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "농업·올리브"
+population = 10
+farming = 550
+commerce = 268
+defense = 508
+pos = [347, 71]
+neighbors = ["W2-008", "W2-015", "W2-023", "W2-024"]
+
+[[city]]
+id = "W2-017"
+name = "엘리시움"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "수군·교역"
+population = 20
+farming = 400
+commerce = 508
+defense = 552
+pos = [25, 116]
+neighbors = ["W2-009", "W2-010", "W2-018", "W2-025"]
+
+[[city]]
+id = "W2-018"
+name = "타르타로스"
+country = "그리스"
+region = "그리스 신화권"
+grade = "small"
+industry = "교역·신전"
+population = 9
+farming = 250
+commerce = 230
+defense = 587
+pos = [61, 122]
+neighbors = ["W2-009", "W2-010", "W2-017", "W2-025", "W2-026"]
+
+[[city]]
+id = "W2-019"
+name = "케르키라"
+country = "그리스"
+region = "그리스 신화권"
+grade = "small"
+industry = "수군·교역"
+population = 5
+farming = 250
+commerce = 424
+defense = 370
+pos = [127, 132]
+neighbors = ["W2-020", "W2-026", "W2-027"]
+
+[[city]]
+id = "W2-020"
+name = "로도스"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "신탁·상업"
+population = 11
+farming = 400
+commerce = 408
+defense = 717
+pos = [176, 114]
+neighbors = ["W2-012", "W2-013", "W2-019", "W2-021"]
+
+[[city]]
+id = "W2-021"
+name = "에우보이아"
+country = "그리스"
+region = "그리스 신화권"
+grade = "small"
+industry = "농업·올리브"
+population = 2
+farming = 400
+commerce = 461
+defense = 633
+pos = [221, 120]
+neighbors = ["W2-013", "W2-014", "W2-020", "W2-022", "W2-029"]
+
+[[city]]
+id = "W2-022"
+name = "사모스"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "수군·교역"
+population = 14
+farming = 400
+commerce = 419
+defense = 515
+pos = [260, 119]
+neighbors = ["W2-014", "W2-021", "W2-029"]
+
+[[city]]
+id = "W2-023"
+name = "키클라데스"
+country = "그리스"
+region = "그리스 신화권"
+grade = "small"
+industry = "신탁·상업"
+population = 7
+farming = 250
+commerce = 290
+defense = 533
+pos = [314, 109]
+neighbors = ["W2-015", "W2-016", "W2-024"]
+
+[[city]]
+id = "W2-024"
+name = "니사"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "농업·올리브"
+population = 12
+farming = 550
+commerce = 568
+defense = 434
+pos = [367, 112]
+neighbors = ["W2-016", "W2-023", "W2-037", "W2-043", "W2-102"]
+
+[[city]]
+id = "W2-025"
+name = "아폴로니아"
+country = "그리스"
+region = "그리스 신화권"
+grade = "small"
+industry = "수군·교역"
+population = 6
+farming = 250
+commerce = 227
+defense = 546
+pos = [36, 164]
+neighbors = ["W2-017", "W2-018", "W2-026", "W2-103", "W2-104"]
+
+[[city]]
+id = "W2-026"
+name = "레테"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "교역·신전"
+population = 23
+farming = 400
+commerce = 148
+defense = 418
+pos = [74, 163]
+neighbors = ["W2-018", "W2-019", "W2-025", "W2-027", "W2-104"]
+
+[[city]]
+id = "W2-027"
+name = "스파르타"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "농업·올리브"
+population = 20
+farming = 550
+commerce = 368
+defense = 624
+pos = [117, 186]
+neighbors = ["W2-019", "W2-026", "W2-028", "W2-105"]
+
+[[city]]
+id = "W2-028"
+name = "아크로폴리스"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "신탁·상업"
+population = 19
+farming = 400
+commerce = 642
+defense = 571
+pos = [176, 184]
+neighbors = ["W2-027", "W2-029", "W2-106"]
+
+[[city]]
+id = "W2-029"
+name = "메가라"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "신탁·상업"
+population = 25
+farming = 400
+commerce = 347
+defense = 553
+pos = [228, 160]
+neighbors = ["W2-021", "W2-022", "W2-028", "W2-030"]
+
+[[city]]
+id = "W2-030"
+name = "필로스"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "수군·교역"
+population = 12
+farming = 400
+commerce = 481
+defense = 595
+pos = [262, 175]
+neighbors = ["W2-029", "W2-101", "W2-108"]
+
+[[city]]
+id = "W2-031"
+name = "아스가르드"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "농업·사냥"
+population = 18
+farming = 550
+commerce = 217
+defense = 743
+pos = [398, 22]
+neighbors = ["W2-008", "W2-032", "W2-037"]
+
+[[city]]
+id = "W2-032"
+name = "니플헤임"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "농업·사냥"
+population = 18
+farming = 550
+commerce = 173
+defense = 561
+pos = [457, 18]
+neighbors = ["W2-031", "W2-033", "W2-038"]
+
+[[city]]
+id = "W2-033"
+name = "발할라"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "small"
+industry = "농업·사냥"
+population = 4
+farming = 400
+commerce = 229
+defense = 492
+pos = [489, 10]
+neighbors = ["W2-032", "W2-034", "W2-039"]
+
+[[city]]
+id = "W2-034"
+name = "미드가르드"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "군수·목축"
+population = 18
+farming = 400
+commerce = 359
+defense = 761
+pos = [539, 29]
+neighbors = ["W2-033", "W2-039", "W2-040"]
+
+[[city]]
+id = "W2-035"
+name = "요툰헤임"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "광산·교역"
+population = 11
+farming = 400
+commerce = 589
+defense = 663
+pos = [603, 18]
+neighbors = ["W2-036", "W2-041", "W2-042"]
+
+[[city]]
+id = "W2-036"
+name = "알프헤임"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "농업·사냥"
+population = 15
+farming = 550
+commerce = 147
+defense = 525
+pos = [645, 13]
+neighbors = ["W2-035", "W2-042", "W2-071"]
+
+[[city]]
+id = "W2-037"
+name = "바닐란드"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "군수·목축"
+population = 13
+farming = 400
+commerce = 329
+defense = 446
+pos = [407, 69]
+neighbors = ["W2-024", "W2-031", "W2-038"]
+
+[[city]]
+id = "W2-038"
+name = "뮤스펠"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "수군·약탈"
+population = 25
+farming = 400
+commerce = 463
+defense = 420
+pos = [466, 73]
+neighbors = ["W2-032", "W2-037", "W2-039", "W2-044", "W2-045"]
+
+[[city]]
+id = "W2-039"
+name = "헬헤임"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "광산·교역"
+population = 20
+farming = 400
+commerce = 160
+defense = 736
+pos = [510, 59]
+neighbors = ["W2-033", "W2-034", "W2-038", "W2-040"]
+
+[[city]]
+id = "W2-040"
+name = "빈골프"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "수군·약탈"
+population = 24
+farming = 400
+commerce = 376
+defense = 364
+pos = [534, 87]
+neighbors = ["W2-034", "W2-039", "W2-045", "W2-046"]
+
+[[city]]
+id = "W2-041"
+name = "이스길"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "small"
+industry = "수군·약탈"
+population = 9
+farming = 250
+commerce = 301
+defense = 487
+pos = [608, 65]
+neighbors = ["W2-035", "W2-042", "W2-047"]
+
+[[city]]
+id = "W2-042"
+name = "욘헤임"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "small"
+industry = "광산·교역"
+population = 3
+farming = 250
+commerce = 224
+defense = 595
+pos = [631, 63]
+neighbors = ["W2-035", "W2-036", "W2-041", "W2-048"]
+
+[[city]]
+id = "W2-043"
+name = "흐리드"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "군수·목축"
+population = 17
+farming = 400
+commerce = 571
+defense = 613
+pos = [398, 130]
+neighbors = ["W2-024", "W2-049", "W2-102"]
+
+[[city]]
+id = "W2-044"
+name = "프레이야홀"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "광산·교역"
+population = 18
+farming = 400
+commerce = 609
+defense = 507
+pos = [453, 127]
+neighbors = ["W2-038", "W2-045", "W2-050", "W2-126"]
+
+[[city]]
+id = "W2-045"
+name = "힐디스"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "small"
+industry = "광산·교역"
+population = 8
+farming = 250
+commerce = 351
+defense = 398
+pos = [491, 111]
+neighbors = ["W2-038", "W2-040", "W2-044", "W2-126"]
+
+[[city]]
+id = "W2-046"
+name = "브리싱갈"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "광산·교역"
+population = 11
+farming = 400
+commerce = 137
+defense = 554
+pos = [550, 130]
+neighbors = ["W2-040", "W2-047", "W2-127"]
+
+[[city]]
+id = "W2-047"
+name = "에이크"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "광산·교역"
+population = 13
+farming = 400
+commerce = 234
+defense = 363
+pos = [599, 118]
+neighbors = ["W2-041", "W2-046", "W2-048"]
+
+[[city]]
+id = "W2-048"
+name = "빌스키르니르"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "농업·사냥"
+population = 18
+farming = 550
+commerce = 416
+defense = 663
+pos = [652, 112]
+neighbors = ["W2-042", "W2-047", "W2-085"]
+
+[[city]]
+id = "W2-049"
+name = "스바르트알프"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "small"
+industry = "수군·약탈"
+population = 2
+farming = 250
+commerce = 627
+defense = 753
+pos = [395, 178]
+neighbors = ["W2-043", "W2-102", "W2-130"]
+
+[[city]]
+id = "W2-050"
+name = "노아툰"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "수군·약탈"
+population = 11
+farming = 400
+commerce = 213
+defense = 482
+pos = [452, 180]
+neighbors = ["W2-044", "W2-126", "W2-131"]
+
+[[city]]
+id = "W2-051"
+name = "아요디아"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "교역·보석"
+population = 21
+farming = 400
+commerce = 297
+defense = 685
+pos = [19, 499]
+neighbors = ["W2-052", "W2-065", "W2-218"]
+
+[[city]]
+id = "W2-052"
+name = "하스티나푸라"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "학문·상업"
+population = 12
+farming = 400
+commerce = 553
+defense = 764
+pos = [62, 516]
+neighbors = ["W2-051", "W2-065", "W2-066"]
+
+[[city]]
+id = "W2-053"
+name = "마투라"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "농업·교역"
+population = 12
+farming = 550
+commerce = 617
+defense = 357
+pos = [119, 519]
+neighbors = ["W2-054", "W2-067", "W2-068"]
+
+[[city]]
+id = "W2-054"
+name = "드바라카"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "농업·직물"
+population = 20
+farming = 550
+commerce = 172
+defense = 716
+pos = [163, 505]
+neighbors = ["W2-053", "W2-068", "W2-221"]
+
+[[city]]
+id = "W2-055"
+name = "인드라프라스타"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "교역·보석"
+population = 23
+farming = 400
+commerce = 554
+defense = 622
+pos = [214, 507]
+neighbors = ["W2-056", "W2-069", "W2-222"]
+
+[[city]]
+id = "W2-056"
+name = "미틸라"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "교역·보석"
+population = 17
+farming = 400
+commerce = 333
+defense = 456
+pos = [251, 517]
+neighbors = ["W2-055", "W2-057", "W2-070"]
+
+[[city]]
+id = "W2-057"
+name = "카필라바스투"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "학문·상업"
+population = 21
+farming = 400
+commerce = 644
+defense = 624
+pos = [297, 503]
+neighbors = ["W2-056", "W2-058", "W2-224"]
+
+[[city]]
+id = "W2-058"
+name = "판치알라"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "교역·보석"
+population = 23
+farming = 400
+commerce = 225
+defense = 413
+pos = [346, 503]
+neighbors = ["W2-057", "W2-059", "W2-147", "W2-225"]
+
+[[city]]
+id = "W2-059"
+name = "쿠루크셰트라"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "농업·교역"
+population = 14
+farming = 550
+commerce = 277
+defense = 515
+pos = [397, 502]
+neighbors = ["W2-058", "W2-148", "W2-225", "W2-240"]
+
+[[city]]
+id = "W2-060"
+name = "칸다바"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "농업·직물"
+population = 11
+farming = 550
+commerce = 645
+defense = 537
+pos = [446, 502]
+neighbors = ["W2-061", "W2-149", "W2-241"]
+
+[[city]]
+id = "W2-061"
+name = "프라야가"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "학문·상업"
+population = 13
+farming = 400
+commerce = 320
+defense = 706
+pos = [486, 520]
+neighbors = ["W2-060", "W2-062", "W2-149", "W2-150", "W2-241", "W2-242"]
+
+[[city]]
+id = "W2-062"
+name = "마헤슈마티"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "학문·상업"
+population = 13
+farming = 400
+commerce = 192
+defense = 683
+pos = [536, 500]
+neighbors = ["W2-061", "W2-151", "W2-243"]
+
+[[city]]
+id = "W2-063"
+name = "바라나시"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "교역·보석"
+population = 10
+farming = 400
+commerce = 630
+defense = 369
+pos = [601, 502]
+neighbors = ["W2-064", "W2-152", "W2-244"]
+
+[[city]]
+id = "W2-064"
+name = "우자인"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "학문·상업"
+population = 11
+farming = 400
+commerce = 506
+defense = 454
+pos = [639, 523]
+neighbors = ["W2-063", "W2-152", "W2-153", "W2-188", "W2-245"]
+
+[[city]]
+id = "W2-065"
+name = "푸시카라"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "농업·직물"
+population = 16
+farming = 550
+commerce = 246
+defense = 414
+pos = [36, 549]
+neighbors = ["W2-051", "W2-052", "W2-066", "W2-154"]
+
+[[city]]
+id = "W2-066"
+name = "아스타파다"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "농업·교역"
+population = 24
+farming = 550
+commerce = 455
+defense = 757
+pos = [58, 553]
+neighbors = ["W2-052", "W2-065", "W2-067", "W2-154"]
+
+[[city]]
+id = "W2-067"
+name = "빈디아"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "학문·상업"
+population = 14
+farming = 400
+commerce = 306
+defense = 623
+pos = [108, 564]
+neighbors = ["W2-053", "W2-066", "W2-155", "W2-156"]
+
+[[city]]
+id = "W2-068"
+name = "메루"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "농업·직물"
+population = 23
+farming = 550
+commerce = 136
+defense = 726
+pos = [157, 551]
+neighbors = ["W2-053", "W2-054", "W2-069", "W2-157"]
+
+[[city]]
+id = "W2-069"
+name = "흐리다야"
+country = "인도"
+region = "인도 신화권"
+grade = "small"
+industry = "농업·직물"
+population = 7
+farming = 400
+commerce = 429
+defense = 665
+pos = [206, 552]
+neighbors = ["W2-055", "W2-068", "W2-070"]
+
+[[city]]
+id = "W2-070"
+name = "나라다"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "교역·보석"
+population = 20
+farming = 400
+commerce = 308
+defense = 735
+pos = [249, 542]
+neighbors = ["W2-056", "W2-069", "W2-146"]
+
+[[city]]
+id = "W2-071"
+name = "곤륜"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "small"
+industry = "어업·신앙"
+population = 7
+farming = 250
+commerce = 635
+defense = 563
+pos = [684, 26]
+neighbors = ["W2-036", "W2-072", "W2-078"]
+
+[[city]]
+id = "W2-072"
+name = "봉래"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "small"
+industry = "광산·신사"
+population = 8
+farming = 250
+commerce = 350
+defense = 596
+pos = [746, 24]
+neighbors = ["W2-071", "W2-073", "W2-079", "W2-080"]
+
+[[city]]
+id = "W2-073"
+name = "방장"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "medium"
+industry = "교역·직물"
+population = 16
+farming = 400
+commerce = 631
+defense = 528
+pos = [788, 10]
+neighbors = ["W2-072", "W2-074", "W2-080"]
+
+[[city]]
+id = "W2-074"
+name = "영주"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "medium"
+industry = "농업·의식"
+population = 21
+farming = 550
+commerce = 418
+defense = 427
+pos = [826, 25]
+neighbors = ["W2-073", "W2-075", "W2-081"]
+
+[[city]]
+id = "W2-075"
+name = "옥경"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "medium"
+industry = "농업·의식"
+population = 10
+farming = 550
+commerce = 381
+defense = 649
+pos = [874, 32]
+neighbors = ["W2-074", "W2-076", "W2-082"]
+
+[[city]]
+id = "W2-076"
+name = "천궁"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "small"
+industry = "어업·신앙"
+population = 4
+farming = 250
+commerce = 336
+defense = 728
+pos = [929, 26]
+neighbors = ["W2-075", "W2-077", "W2-083"]
+
+[[city]]
+id = "W2-077"
+name = "졸본"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "small"
+industry = "어업·신앙"
+population = 6
+farming = 250
+commerce = 468
+defense = 767
+pos = [968, 25]
+neighbors = ["W2-076", "W2-083", "W2-084"]
+
+[[city]]
+id = "W2-078"
+name = "아사달"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "small"
+industry = "광산·신사"
+population = 2
+farming = 250
+commerce = 172
+defense = 504
+pos = [699, 65]
+neighbors = ["W2-071", "W2-079", "W2-085"]
+
+[[city]]
+id = "W2-079"
+name = "웅신"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "medium"
+industry = "교역·직물"
+population = 22
+farming = 400
+commerce = 166
+defense = 522
+pos = [728, 78]
+neighbors = ["W2-072", "W2-078", "W2-080", "W2-086"]
+
+[[city]]
+id = "W2-080"
+name = "금와성"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "small"
+industry = "농업·의식"
+population = 4
+farming = 400
+commerce = 501
+defense = 470
+pos = [775, 67]
+neighbors = ["W2-072", "W2-073", "W2-079", "W2-086", "W2-087"]
+
+[[city]]
+id = "W2-081"
+name = "다카마가하라"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "small"
+industry = "교역·직물"
+population = 4
+farming = 250
+commerce = 267
+defense = 677
+pos = [836, 83]
+neighbors = ["W2-074", "W2-082", "W2-087", "W2-088"]
+
+[[city]]
+id = "W2-082"
+name = "이즈모"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "medium"
+industry = "광산·신사"
+population = 24
+farming = 400
+commerce = 131
+defense = 752
+pos = [879, 80]
+neighbors = ["W2-075", "W2-081", "W2-089"]
+
+[[city]]
+id = "W2-083"
+name = "요모쓰"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "medium"
+industry = "어업·신앙"
+population = 19
+farming = 400
+commerce = 260
+defense = 765
+pos = [940, 67]
+neighbors = ["W2-076", "W2-077", "W2-084", "W2-090"]
+
+[[city]]
+id = "W2-084"
+name = "가미쿠라"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "medium"
+industry = "교역·직물"
+population = 14
+farming = 400
+commerce = 149
+defense = 432
+pos = [977, 68]
+neighbors = ["W2-077", "W2-083", "W2-090", "W2-166"]
+
+[[city]]
+id = "W2-085"
+name = "아마노"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "medium"
+industry = "어업·신앙"
+population = 22
+farming = 400
+commerce = 344
+defense = 428
+pos = [688, 119]
+neighbors = ["W2-048", "W2-078", "W2-167"]
+
+[[city]]
+id = "W2-086"
+name = "야마타이"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "small"
+industry = "농업·의식"
+population = 8
+farming = 400
+commerce = 601
+defense = 727
+pos = [751, 110]
+neighbors = ["W2-079", "W2-080", "W2-087", "W2-168", "W2-169"]
+
+[[city]]
+id = "W2-087"
+name = "히노모토"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "small"
+industry = "농업·의식"
+population = 2
+farming = 400
+commerce = 285
+defense = 548
+pos = [785, 112]
+neighbors = ["W2-080", "W2-081", "W2-086", "W2-088", "W2-169"]
+
+[[city]]
+id = "W2-088"
+name = "구마노"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "small"
+industry = "광산·신사"
+population = 2
+farming = 250
+commerce = 627
+defense = 709
+pos = [834, 130]
+neighbors = ["W2-081", "W2-087", "W2-089", "W2-170"]
+
+[[city]]
+id = "W2-089"
+name = "고산신궁"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "small"
+industry = "농업·의식"
+population = 6
+farming = 400
+commerce = 319
+defense = 397
+pos = [891, 118]
+neighbors = ["W2-082", "W2-088", "W2-090"]
+
+[[city]]
+id = "W2-090"
+name = "부여신성"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "medium"
+industry = "어업·신앙"
+population = 22
+farming = 400
+commerce = 316
+defense = 702
+pos = [942, 114]
+neighbors = ["W2-083", "W2-084", "W2-089", "W2-166"]
+
+[[city]]
+id = "W2-091"
+name = "우루크"
+country = "메소포타미아"
+region = "메소포타미아 신화권"
+grade = "medium"
+industry = "관개·농업"
+population = 25
+farming = 550
+commerce = 495
+defense = 735
+pos = [688, 461]
+neighbors = ["W2-092", "W2-097", "W2-245"]
+
+[[city]]
+id = "W2-092"
+name = "바빌론"
+country = "메소포타미아"
+region = "메소포타미아 신화권"
+grade = "small"
+industry = "신전·상업"
+population = 4
+farming = 250
+commerce = 292
+defense = 435
+pos = [722, 453]
+neighbors = ["W2-091", "W2-093", "W2-283"]
+
+[[city]]
+id = "W2-093"
+name = "에리두"
+country = "메소포타미아"
+region = "메소포타미아 신화권"
+grade = "medium"
+industry = "관개·농업"
+population = 17
+farming = 550
+commerce = 412
+defense = 561
+pos = [765, 453]
+neighbors = ["W2-092", "W2-094", "W2-099"]
+
+[[city]]
+id = "W2-094"
+name = "키시"
+country = "메소포타미아"
+region = "메소포타미아 신화권"
+grade = "medium"
+industry = "신전·상업"
+population = 21
+farming = 400
+commerce = 258
+defense = 631
+pos = [800, 464]
+neighbors = ["W2-093", "W2-099", "W2-100"]
+
+[[city]]
+id = "W2-095"
+name = "라가시"
+country = "메소포타미아"
+region = "메소포타미아 신화권"
+grade = "small"
+industry = "농업·교역"
+population = 6
+farming = 400
+commerce = 155
+defense = 777
+pos = [859, 459]
+neighbors = ["W2-096", "W2-186", "W2-187"]
+
+[[city]]
+id = "W2-096"
+name = "니푸르"
+country = "메소포타미아"
+region = "메소포타미아 신화권"
+grade = "small"
+industry = "직물·교역"
+population = 9
+farming = 250
+commerce = 391
+defense = 422
+pos = [905, 462]
+neighbors = ["W2-095", "W2-187", "W2-196", "W2-198"]
+
+[[city]]
+id = "W2-097"
+name = "아카드"
+country = "메소포타미아"
+region = "메소포타미아 신화권"
+grade = "medium"
+industry = "농업·교역"
+population = 20
+farming = 550
+commerce = 162
+defense = 509
+pos = [686, 509]
+neighbors = ["W2-091", "W2-098", "W2-188", "W2-245"]
+
+[[city]]
+id = "W2-098"
+name = "우르"
+country = "메소포타미아"
+region = "메소포타미아 신화권"
+grade = "small"
+industry = "관개·농업"
+population = 9
+farming = 400
+commerce = 164
+defense = 362
+pos = [729, 516]
+neighbors = ["W2-097", "W2-099", "W2-189", "W2-190"]
+
+[[city]]
+id = "W2-099"
+name = "마리"
+country = "메소포타미아"
+region = "메소포타미아 신화권"
+grade = "medium"
+industry = "직물·교역"
+population = 23
+farming = 400
+commerce = 275
+defense = 510
+pos = [761, 494]
+neighbors = ["W2-093", "W2-094", "W2-098", "W2-100", "W2-190"]
+
+[[city]]
+id = "W2-100"
+name = "에블라"
+country = "메소포타미아"
+region = "메소포타미아 신화권"
+grade = "medium"
+industry = "관개·농업"
+population = 20
+farming = 550
+commerce = 424
+defense = 486
+pos = [812, 517]
+neighbors = ["W2-094", "W2-099", "W2-186"]
+
+[[city]]
+id = "W2-101"
+name = "올림피아"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "농업·올리브"
+population = 19
+farming = 550
+commerce = 313
+defense = 593
+pos = [302, 183]
+neighbors = ["W2-030", "W2-108", "W2-109"]
+
+[[city]]
+id = "W2-102"
+name = "엘레우시스"
+country = "그리스"
+region = "그리스 신화권"
+grade = "small"
+industry = "농업·올리브"
+population = 3
+farming = 400
+commerce = 322
+defense = 553
+pos = [362, 160]
+neighbors = ["W2-024", "W2-043", "W2-049"]
+
+[[city]]
+id = "W2-103"
+name = "아르카디아"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "농업·올리브"
+population = 18
+farming = 550
+commerce = 235
+defense = 523
+pos = [20, 215]
+neighbors = ["W2-025", "W2-104", "W2-111"]
+
+[[city]]
+id = "W2-104"
+name = "피토"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "교역·신전"
+population = 23
+farming = 400
+commerce = 345
+defense = 677
+pos = [64, 206]
+neighbors = ["W2-025", "W2-026", "W2-103", "W2-105", "W2-112"]
+
+[[city]]
+id = "W2-105"
+name = "디오니소폴리스"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "수군·교역"
+population = 20
+farming = 400
+commerce = 175
+defense = 606
+pos = [115, 219]
+neighbors = ["W2-027", "W2-104", "W2-106", "W2-112"]
+
+[[city]]
+id = "W2-106"
+name = "헤라클레이아"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "교역·신전"
+population = 23
+farming = 400
+commerce = 506
+defense = 536
+pos = [168, 218]
+neighbors = ["W2-028", "W2-105", "W2-107", "W2-114"]
+
+[[city]]
+id = "W2-107"
+name = "아르테미시온"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "신탁·상업"
+population = 17
+farming = 400
+commerce = 569
+defense = 623
+pos = [223, 221]
+neighbors = ["W2-106", "W2-108", "W2-115"]
+
+[[city]]
+id = "W2-108"
+name = "키르라"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "신탁·상업"
+population = 14
+farming = 400
+commerce = 262
+defense = 723
+pos = [274, 221]
+neighbors = ["W2-030", "W2-101", "W2-107", "W2-109", "W2-116", "W2-117"]
+
+[[city]]
+id = "W2-109"
+name = "프로메테이온"
+country = "그리스"
+region = "그리스 신화권"
+grade = "small"
+industry = "교역·신전"
+population = 4
+farming = 250
+commerce = 428
+defense = 740
+pos = [295, 214]
+neighbors = ["W2-101", "W2-108", "W2-110", "W2-117"]
+
+[[city]]
+id = "W2-110"
+name = "타이나론"
+country = "그리스"
+region = "그리스 신화권"
+grade = "small"
+industry = "농업·올리브"
+population = 8
+farming = 400
+commerce = 366
+defense = 498
+pos = [355, 227]
+neighbors = ["W2-109", "W2-118", "W2-136"]
+
+[[city]]
+id = "W2-111"
+name = "코린토스"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "농업·올리브"
+population = 11
+farming = 550
+commerce = 374
+defense = 672
+pos = [13, 266]
+neighbors = ["W2-103", "W2-112", "W2-119"]
+
+[[city]]
+id = "W2-112"
+name = "니케아"
+country = "그리스"
+region = "그리스 신화권"
+grade = "small"
+industry = "교역·신전"
+population = 6
+farming = 250
+commerce = 138
+defense = 476
+pos = [70, 260]
+neighbors = ["W2-104", "W2-105", "W2-111"]
+
+[[city]]
+id = "W2-113"
+name = "페르가몬"
+country = "그리스"
+region = "그리스 신화권"
+grade = "small"
+industry = "농업·올리브"
+population = 2
+farming = 400
+commerce = 209
+defense = 555
+pos = [130, 278]
+neighbors = ["W2-114", "W2-121", "W2-122"]
+
+[[city]]
+id = "W2-114"
+name = "크산토스"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "농업·올리브"
+population = 18
+farming = 550
+commerce = 415
+defense = 433
+pos = [168, 259]
+neighbors = ["W2-106", "W2-113", "W2-115"]
+
+[[city]]
+id = "W2-115"
+name = "이다"
+country = "그리스"
+region = "그리스 신화권"
+grade = "small"
+industry = "농업·올리브"
+population = 3
+farming = 400
+commerce = 255
+defense = 464
+pos = [205, 277]
+neighbors = ["W2-107", "W2-114", "W2-123"]
+
+[[city]]
+id = "W2-116"
+name = "에피다우로스"
+country = "그리스"
+region = "그리스 신화권"
+grade = "small"
+industry = "신탁·상업"
+population = 8
+farming = 250
+commerce = 315
+defense = 413
+pos = [273, 263]
+neighbors = ["W2-108", "W2-117", "W2-124"]
+
+[[city]]
+id = "W2-117"
+name = "프로테우스"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "수군·교역"
+population = 21
+farming = 400
+commerce = 285
+defense = 597
+pos = [302, 258]
+neighbors = ["W2-108", "W2-109", "W2-116", "W2-124", "W2-125"]
+
+[[city]]
+id = "W2-118"
+name = "오르코메노스"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "교역·신전"
+population = 10
+farming = 400
+commerce = 179
+defense = 735
+pos = [368, 275]
+neighbors = ["W2-110", "W2-136", "W2-142", "W2-201"]
+
+[[city]]
+id = "W2-119"
+name = "틴다레오스"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "농업·올리브"
+population = 22
+farming = 550
+commerce = 489
+defense = 370
+pos = [26, 307]
+neighbors = ["W2-111", "W2-120", "W2-202"]
+
+[[city]]
+id = "W2-120"
+name = "하르피아"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "신탁·상업"
+population = 15
+farming = 400
+commerce = 451
+defense = 427
+pos = [68, 323]
+neighbors = ["W2-119", "W2-202", "W2-203", "W2-204"]
+
+[[city]]
+id = "W2-121"
+name = "아케론"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "신탁·상업"
+population = 21
+farming = 400
+commerce = 607
+defense = 552
+pos = [133, 309]
+neighbors = ["W2-113", "W2-122", "W2-204"]
+
+[[city]]
+id = "W2-122"
+name = "스틱스"
+country = "그리스"
+region = "그리스 신화권"
+grade = "small"
+industry = "수군·교역"
+population = 4
+farming = 250
+commerce = 508
+defense = 490
+pos = [159, 321]
+neighbors = ["W2-113", "W2-121", "W2-123", "W2-205"]
+
+[[city]]
+id = "W2-123"
+name = "플레게톤"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "농업·올리브"
+population = 11
+farming = 550
+commerce = 258
+defense = 707
+pos = [204, 320]
+neighbors = ["W2-115", "W2-122", "W2-205", "W2-206"]
+
+[[city]]
+id = "W2-124"
+name = "코키토스"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "수군·교역"
+population = 16
+farming = 400
+commerce = 491
+defense = 578
+pos = [273, 315]
+neighbors = ["W2-116", "W2-117", "W2-125", "W2-207"]
+
+[[city]]
+id = "W2-125"
+name = "에리니에스"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "수군·교역"
+population = 19
+farming = 400
+commerce = 250
+defense = 536
+pos = [316, 315]
+neighbors = ["W2-117", "W2-124", "W2-201"]
+
+[[city]]
+id = "W2-126"
+name = "흐베르겔미르"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "군수·목축"
+population = 17
+farming = 400
+commerce = 507
+defense = 695
+pos = [488, 160]
+neighbors = ["W2-044", "W2-045", "W2-050"]
+
+[[city]]
+id = "W2-127"
+name = "니당벨리르"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "small"
+industry = "수군·약탈"
+population = 9
+farming = 250
+commerce = 355
+defense = 593
+pos = [552, 160]
+neighbors = ["W2-046", "W2-128", "W2-133"]
+
+[[city]]
+id = "W2-128"
+name = "그라니"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "농업·사냥"
+population = 10
+farming = 550
+commerce = 599
+defense = 381
+pos = [605, 175]
+neighbors = ["W2-127", "W2-129", "W2-134"]
+
+[[city]]
+id = "W2-129"
+name = "헤르모드"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "군수·목축"
+population = 23
+farming = 400
+commerce = 553
+defense = 702
+pos = [629, 186]
+neighbors = ["W2-128", "W2-134", "W2-135"]
+
+[[city]]
+id = "W2-130"
+name = "황금궁"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "small"
+industry = "군수·목축"
+population = 5
+farming = 250
+commerce = 123
+defense = 758
+pos = [418, 227]
+neighbors = ["W2-049", "W2-131", "W2-136"]
+
+[[city]]
+id = "W2-131"
+name = "글라드스헤임"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "small"
+industry = "농업·사냥"
+population = 3
+farming = 400
+commerce = 439
+defense = 684
+pos = [463, 214]
+neighbors = ["W2-050", "W2-130", "W2-132", "W2-137"]
+
+[[city]]
+id = "W2-132"
+name = "발팔크"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "군수·목축"
+population = 19
+farming = 400
+commerce = 358
+defense = 356
+pos = [510, 226]
+neighbors = ["W2-131", "W2-133", "W2-138"]
+
+[[city]]
+id = "W2-133"
+name = "메드거"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "농업·사냥"
+population = 15
+farming = 550
+commerce = 322
+defense = 637
+pos = [535, 215]
+neighbors = ["W2-127", "W2-132", "W2-134"]
+
+[[city]]
+id = "W2-134"
+name = "울바르"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "광산·교역"
+population = 13
+farming = 400
+commerce = 589
+defense = 514
+pos = [594, 226]
+neighbors = ["W2-128", "W2-129", "W2-133", "W2-135", "W2-140"]
+
+[[city]]
+id = "W2-135"
+name = "레이들"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "군수·목축"
+population = 17
+farming = 400
+commerce = 409
+defense = 444
+pos = [640, 232]
+neighbors = ["W2-129", "W2-134", "W2-140", "W2-174", "W2-181"]
+
+[[city]]
+id = "W2-136"
+name = "흐림팍시"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "수군·약탈"
+population = 17
+farming = 400
+commerce = 169
+defense = 510
+pos = [398, 263]
+neighbors = ["W2-110", "W2-118", "W2-130", "W2-142"]
+
+[[city]]
+id = "W2-137"
+name = "시그리스"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "수군·약탈"
+population = 23
+farming = 400
+commerce = 120
+defense = 383
+pos = [458, 273]
+neighbors = ["W2-131", "W2-138", "W2-143"]
+
+[[city]]
+id = "W2-138"
+name = "스키드블라드니르"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "군수·목축"
+population = 14
+farming = 400
+commerce = 486
+defense = 504
+pos = [513, 276]
+neighbors = ["W2-132", "W2-137", "W2-139", "W2-144"]
+
+[[city]]
+id = "W2-139"
+name = "바르시스"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "군수·목축"
+population = 16
+farming = 400
+commerce = 304
+defense = 710
+pos = [546, 274]
+neighbors = ["W2-138", "W2-140", "W2-145"]
+
+[[city]]
+id = "W2-140"
+name = "에이르"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "수군·약탈"
+population = 20
+farming = 400
+commerce = 297
+defense = 556
+pos = [602, 264]
+neighbors = ["W2-134", "W2-135", "W2-139", "W2-141", "W2-227"]
+
+[[city]]
+id = "W2-141"
+name = "힐디골스"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "군수·목축"
+population = 15
+farming = 400
+commerce = 309
+defense = 686
+pos = [646, 284]
+neighbors = ["W2-140", "W2-181", "W2-227", "W2-268"]
+
+[[city]]
+id = "W2-142"
+name = "로키스홀"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "농업·사냥"
+population = 25
+farming = 550
+commerce = 503
+defense = 681
+pos = [408, 307]
+neighbors = ["W2-118", "W2-136", "W2-201"]
+
+[[city]]
+id = "W2-143"
+name = "힐덴"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "광산·교역"
+population = 14
+farming = 400
+commerce = 522
+defense = 751
+pos = [466, 322]
+neighbors = ["W2-137", "W2-144", "W2-230"]
+
+[[city]]
+id = "W2-144"
+name = "헬그린드"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "수군·약탈"
+population = 17
+farming = 400
+commerce = 365
+defense = 455
+pos = [504, 325]
+neighbors = ["W2-138", "W2-143", "W2-145", "W2-230"]
+
+[[city]]
+id = "W2-145"
+name = "게르다헤임"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "농업·사냥"
+population = 19
+farming = 550
+commerce = 479
+defense = 749
+pos = [541, 322]
+neighbors = ["W2-139", "W2-144", "W2-226", "W2-230"]
+
+[[city]]
+id = "W2-146"
+name = "아리아바르타"
+country = "인도"
+region = "인도 신화권"
+grade = "small"
+industry = "학문·상업"
+population = 6
+farming = 250
+commerce = 241
+defense = 526
+pos = [295, 559]
+neighbors = ["W2-070", "W2-159", "W2-160"]
+
+[[city]]
+id = "W2-147"
+name = "가야"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "농업·교역"
+population = 12
+farming = 550
+commerce = 406
+defense = 550
+pos = [367, 553]
+neighbors = ["W2-058", "W2-148", "W2-161"]
+
+[[city]]
+id = "W2-148"
+name = "프라야구"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "농업·직물"
+population = 16
+farming = 550
+commerce = 409
+defense = 776
+pos = [397, 546]
+neighbors = ["W2-059", "W2-147", "W2-149"]
+
+[[city]]
+id = "W2-149"
+name = "나이미샤"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "교역·보석"
+population = 12
+farming = 400
+commerce = 359
+defense = 400
+pos = [450, 546]
+neighbors = ["W2-060", "W2-061", "W2-148", "W2-150"]
+
+[[city]]
+id = "W2-150"
+name = "바이샬리"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "학문·상업"
+population = 10
+farming = 400
+commerce = 201
+defense = 697
+pos = [488, 554]
+neighbors = ["W2-061", "W2-149", "W2-151", "W2-164"]
+
+[[city]]
+id = "W2-151"
+name = "탁샤실라"
+country = "인도"
+region = "인도 신화권"
+grade = "small"
+industry = "학문·상업"
+population = 3
+farming = 250
+commerce = 231
+defense = 410
+pos = [542, 550]
+neighbors = ["W2-062", "W2-150", "W2-165"]
+
+[[city]]
+id = "W2-152"
+name = "비디샤"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "교역·보석"
+population = 15
+farming = 400
+commerce = 558
+defense = 770
+pos = [605, 554]
+neighbors = ["W2-063", "W2-064", "W2-153", "W2-246"]
+
+[[city]]
+id = "W2-153"
+name = "이심"
+country = "인도"
+region = "인도 신화권"
+grade = "small"
+industry = "농업·교역"
+population = 9
+farming = 400
+commerce = 302
+defense = 753
+pos = [646, 553]
+neighbors = ["W2-064", "W2-152", "W2-188", "W2-247"]
+
+[[city]]
+id = "W2-154"
+name = "마두라이"
+country = "인도"
+region = "인도 신화권"
+grade = "small"
+industry = "학문·상업"
+population = 3
+farming = 250
+commerce = 258
+defense = 704
+pos = [12, 594]
+neighbors = ["W2-065", "W2-066", "W2-248"]
+
+[[city]]
+id = "W2-155"
+name = "칸치"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "농업·직물"
+population = 22
+farming = 550
+commerce = 219
+defense = 608
+pos = [79, 604]
+neighbors = ["W2-067", "W2-156", "W2-249", "W2-250"]
+
+[[city]]
+id = "W2-156"
+name = "판두"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "학문·상업"
+population = 18
+farming = 400
+commerce = 197
+defense = 676
+pos = [117, 603]
+neighbors = ["W2-067", "W2-155", "W2-157", "W2-250"]
+
+[[city]]
+id = "W2-157"
+name = "훔프"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "교역·보석"
+population = 11
+farming = 400
+commerce = 378
+defense = 521
+pos = [166, 595]
+neighbors = ["W2-068", "W2-156", "W2-251"]
+
+[[city]]
+id = "W2-158"
+name = "키슈칸다"
+country = "인도"
+region = "인도 신화권"
+grade = "small"
+industry = "농업·교역"
+population = 2
+farming = 400
+commerce = 418
+defense = 685
+pos = [223, 604]
+neighbors = ["W2-159", "W2-252", "W2-253"]
+
+[[city]]
+id = "W2-159"
+name = "라메스와람"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "학문·상업"
+population = 20
+farming = 400
+commerce = 264
+defense = 779
+pos = [270, 602]
+neighbors = ["W2-146", "W2-158", "W2-160", "W2-253"]
+
+[[city]]
+id = "W2-160"
+name = "파타르"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "교역·보석"
+population = 17
+farming = 400
+commerce = 439
+defense = 711
+pos = [308, 598]
+neighbors = ["W2-146", "W2-159", "W2-161", "W2-254"]
+
+[[city]]
+id = "W2-161"
+name = "시탈라"
+country = "인도"
+region = "인도 신화권"
+grade = "small"
+industry = "농업·직물"
+population = 4
+farming = 400
+commerce = 550
+defense = 688
+pos = [358, 607]
+neighbors = ["W2-147", "W2-160", "W2-162", "W2-254", "W2-255"]
+
+[[city]]
+id = "W2-162"
+name = "수다마"
+country = "인도"
+region = "인도 신화권"
+grade = "small"
+industry = "학문·상업"
+population = 8
+farming = 250
+commerce = 582
+defense = 509
+pos = [397, 605]
+neighbors = ["W2-161", "W2-255", "W2-256"]
+
+[[city]]
+id = "W2-163"
+name = "바사"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "농업·교역"
+population = 13
+farming = 550
+commerce = 433
+defense = 655
+pos = [450, 607]
+neighbors = ["W2-164", "W2-256", "W2-257"]
+
+[[city]]
+id = "W2-164"
+name = "사라스바티"
+country = "인도"
+region = "인도 신화권"
+grade = "small"
+industry = "학문·상업"
+population = 3
+farming = 250
+commerce = 339
+defense = 465
+pos = [489, 590]
+neighbors = ["W2-150", "W2-163", "W2-257", "W2-258"]
+
+[[city]]
+id = "W2-165"
+name = "하리드와르"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "교역·보석"
+population = 24
+farming = 400
+commerce = 296
+defense = 682
+pos = [559, 592]
+neighbors = ["W2-151", "W2-246", "W2-259"]
+
+[[city]]
+id = "W2-166"
+name = "봉황성"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "medium"
+industry = "교역·직물"
+population = 16
+farming = 400
+commerce = 380
+defense = 744
+pos = [984, 129]
+neighbors = ["W2-084", "W2-090", "W2-173"]
+
+[[city]]
+id = "W2-167"
+name = "현무궁"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "small"
+industry = "광산·신사"
+population = 7
+farming = 250
+commerce = 650
+defense = 684
+pos = [693, 158]
+neighbors = ["W2-085", "W2-168", "W2-174"]
+
+[[city]]
+id = "W2-168"
+name = "청룡문"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "small"
+industry = "교역·직물"
+population = 4
+farming = 250
+commerce = 473
+defense = 386
+pos = [734, 150]
+neighbors = ["W2-086", "W2-167", "W2-169"]
+
+[[city]]
+id = "W2-169"
+name = "백호성"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "medium"
+industry = "어업·신앙"
+population = 10
+farming = 400
+commerce = 313
+defense = 713
+pos = [773, 152]
+neighbors = ["W2-086", "W2-087", "W2-168", "W2-170"]
+
+[[city]]
+id = "W2-170"
+name = "주작대"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "medium"
+industry = "교역·직물"
+population = 14
+farming = 400
+commerce = 310
+defense = 750
+pos = [834, 157]
+neighbors = ["W2-088", "W2-169", "W2-171"]
+
+[[city]]
+id = "W2-171"
+name = "중앙옥"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "medium"
+industry = "어업·신앙"
+population = 18
+farming = 400
+commerce = 181
+defense = 643
+pos = [878, 175]
+neighbors = ["W2-170", "W2-172", "W2-178"]
+
+[[city]]
+id = "W2-172"
+name = "천계"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "medium"
+industry = "교역·직물"
+population = 21
+farming = 400
+commerce = 465
+defense = 577
+pos = [933, 174]
+neighbors = ["W2-171", "W2-173", "W2-179"]
+
+[[city]]
+id = "W2-173"
+name = "신선도"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "medium"
+industry = "어업·신앙"
+population = 20
+farming = 400
+commerce = 649
+defense = 661
+pos = [968, 168]
+neighbors = ["W2-166", "W2-172", "W2-180"]
+
+[[city]]
+id = "W2-174"
+name = "용궁"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "medium"
+industry = "어업·신앙"
+population = 24
+farming = 400
+commerce = 310
+defense = 500
+pos = [689, 200]
+neighbors = ["W2-135", "W2-167", "W2-181"]
+
+[[city]]
+id = "W2-175"
+name = "산해경"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "medium"
+industry = "농업·의식"
+population = 21
+farming = 550
+commerce = 491
+defense = 538
+pos = [751, 210]
+neighbors = ["W2-176", "W2-182", "W2-183"]
+
+[[city]]
+id = "W2-176"
+name = "백두산신"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "medium"
+industry = "어업·신앙"
+population = 22
+farming = 400
+commerce = 546
+defense = 443
+pos = [779, 218]
+neighbors = ["W2-175", "W2-177", "W2-183"]
+
+[[city]]
+id = "W2-177"
+name = "태백산"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "medium"
+industry = "광산·신사"
+population = 17
+farming = 400
+commerce = 354
+defense = 779
+pos = [819, 219]
+neighbors = ["W2-176", "W2-183", "W2-184"]
+
+[[city]]
+id = "W2-178"
+name = "요도"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "medium"
+industry = "어업·신앙"
+population = 20
+farming = 400
+commerce = 365
+defense = 600
+pos = [876, 217]
+neighbors = ["W2-171", "W2-185", "W2-266"]
+
+[[city]]
+id = "W2-179"
+name = "오쿠노인"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "small"
+industry = "농업·의식"
+population = 5
+farming = 400
+commerce = 474
+defense = 614
+pos = [931, 220]
+neighbors = ["W2-172", "W2-180", "W2-185", "W2-266", "W2-267"]
+
+[[city]]
+id = "W2-180"
+name = "이세신궁"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "medium"
+industry = "광산·신사"
+population = 20
+farming = 400
+commerce = 615
+defense = 466
+pos = [984, 214]
+neighbors = ["W2-173", "W2-179", "W2-267"]
+
+[[city]]
+id = "W2-181"
+name = "히에이"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "medium"
+industry = "광산·신사"
+population = 12
+farming = 400
+commerce = 381
+defense = 549
+pos = [679, 249]
+neighbors = ["W2-135", "W2-141", "W2-174"]
+
+[[city]]
+id = "W2-182"
+name = "아소"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "small"
+industry = "농업·의식"
+population = 5
+farming = 400
+commerce = 588
+defense = 641
+pos = [745, 268]
+neighbors = ["W2-175", "W2-183", "W2-269"]
+
+[[city]]
+id = "W2-183"
+name = "타케오"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "medium"
+industry = "교역·직물"
+population = 12
+farming = 400
+commerce = 461
+defense = 658
+pos = [790, 246]
+neighbors = ["W2-175", "W2-176", "W2-177", "W2-182", "W2-184"]
+
+[[city]]
+id = "W2-184"
+name = "고야산"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "medium"
+industry = "어업·신앙"
+population = 12
+farming = 400
+commerce = 413
+defense = 580
+pos = [835, 257]
+neighbors = ["W2-177", "W2-183", "W2-185"]
+
+[[city]]
+id = "W2-185"
+name = "아마테라스"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "small"
+industry = "광산·신사"
+population = 2
+farming = 250
+commerce = 397
+defense = 555
+pos = [891, 250]
+neighbors = ["W2-178", "W2-179", "W2-184", "W2-266", "W2-272"]
+
+[[city]]
+id = "W2-186"
+name = "우룸"
+country = "메소포타미아"
+region = "메소포타미아 신화권"
+grade = "small"
+industry = "직물·교역"
+population = 8
+farming = 250
+commerce = 404
+defense = 587
+pos = [859, 512]
+neighbors = ["W2-095", "W2-100", "W2-187", "W2-192", "W2-193"]
+
+[[city]]
+id = "W2-187"
+name = "시파르"
+country = "메소포타미아"
+region = "메소포타미아 신화권"
+grade = "medium"
+industry = "직물·교역"
+population = 23
+farming = 400
+commerce = 257
+defense = 446
+pos = [902, 488]
+neighbors = ["W2-095", "W2-096", "W2-186", "W2-198"]
+
+[[city]]
+id = "W2-188"
+name = "쿠타"
+country = "메소포타미아"
+region = "메소포타미아 신화권"
+grade = "medium"
+industry = "신전·상업"
+population = 12
+farming = 400
+commerce = 436
+defense = 402
+pos = [677, 550]
+neighbors = ["W2-064", "W2-097", "W2-153", "W2-189"]
+
+[[city]]
+id = "W2-189"
+name = "라르사"
+country = "메소포타미아"
+region = "메소포타미아 신화권"
+grade = "medium"
+industry = "직물·교역"
+population = 24
+farming = 400
+commerce = 424
+defense = 495
+pos = [726, 559]
+neighbors = ["W2-098", "W2-188", "W2-190", "W2-195"]
+
+[[city]]
+id = "W2-190"
+name = "니네베"
+country = "메소포타미아"
+region = "메소포타미아 신화권"
+grade = "medium"
+industry = "농업·교역"
+population = 18
+farming = 550
+commerce = 394
+defense = 503
+pos = [760, 548]
+neighbors = ["W2-098", "W2-099", "W2-189", "W2-191"]
+
+[[city]]
+id = "W2-191"
+name = "아수르"
+country = "메소포타미아"
+region = "메소포타미아 신화권"
+grade = "medium"
+industry = "관개·농업"
+population = 22
+farming = 550
+commerce = 577
+defense = 605
+pos = [808, 576]
+neighbors = ["W2-190", "W2-192", "W2-287"]
+
+[[city]]
+id = "W2-192"
+name = "두르샤루킨"
+country = "메소포타미아"
+region = "메소포타미아 신화권"
+grade = "small"
+industry = "농업·교역"
+population = 8
+farming = 400
+commerce = 368
+defense = 428
+pos = [860, 559]
+neighbors = ["W2-186", "W2-191", "W2-193"]
+
+[[city]]
+id = "W2-193"
+name = "에샤눈나"
+country = "메소포타미아"
+region = "메소포타미아 신화권"
+grade = "medium"
+industry = "직물·교역"
+population = 13
+farming = 400
+commerce = 587
+defense = 669
+pos = [904, 544]
+neighbors = ["W2-186", "W2-192", "W2-200", "W2-296"]
+
+[[city]]
+id = "W2-194"
+name = "칼루"
+country = "메소포타미아"
+region = "메소포타미아 신화권"
+grade = "medium"
+industry = "관개·농업"
+population = 13
+farming = 550
+commerce = 297
+defense = 760
+pos = [696, 608]
+neighbors = ["W2-195", "W2-247", "W2-290"]
+
+[[city]]
+id = "W2-195"
+name = "누즈"
+country = "메소포타미아"
+region = "메소포타미아 신화권"
+grade = "medium"
+industry = "직물·교역"
+population = 12
+farming = 400
+commerce = 250
+defense = 622
+pos = [717, 609]
+neighbors = ["W2-189", "W2-194", "W2-286", "W2-290", "W2-291"]
+
+[[city]]
+id = "W2-196"
+name = "룩소르"
+country = "이집트"
+region = "이집트 신화권"
+grade = "small"
+industry = "농업·신전"
+population = 4
+farming = 400
+commerce = 545
+defense = 492
+pos = [943, 435]
+neighbors = ["W2-096", "W2-197", "W2-198"]
+
+[[city]]
+id = "W2-197"
+name = "멤피스"
+country = "이집트"
+region = "이집트 신화권"
+grade = "medium"
+industry = "농업·신전"
+population = 20
+farming = 550
+commerce = 319
+defense = 761
+pos = [976, 438]
+neighbors = ["W2-196", "W2-198", "W2-199"]
+
+[[city]]
+id = "W2-198"
+name = "헬리오폴리스"
+country = "이집트"
+region = "이집트 신화권"
+grade = "medium"
+industry = "장례·상업"
+population = 10
+farming = 400
+commerce = 469
+defense = 351
+pos = [932, 491]
+neighbors = ["W2-096", "W2-187", "W2-196", "W2-197", "W2-199", "W2-200"]
+
+[[city]]
+id = "W2-199"
+name = "아비도스"
+country = "이집트"
+region = "이집트 신화권"
+grade = "medium"
+industry = "장례·상업"
+population = 18
+farming = 400
+commerce = 205
+defense = 567
+pos = [989, 504]
+neighbors = ["W2-197", "W2-198", "W2-296"]
+
+[[city]]
+id = "W2-200"
+name = "아문신전"
+country = "이집트"
+region = "이집트 신화권"
+grade = "small"
+industry = "장례·상업"
+population = 3
+farming = 250
+commerce = 459
+defense = 474
+pos = [925, 550]
+neighbors = ["W2-193", "W2-198", "W2-296"]
+
+[[city]]
+id = "W2-201"
+name = "펠라"
+country = "그리스"
+region = "그리스 신화권"
+grade = "small"
+industry = "수군·교역"
+population = 3
+farming = 250
+commerce = 319
+defense = 729
+pos = [350, 311]
+neighbors = ["W2-118", "W2-125", "W2-142"]
+
+[[city]]
+id = "W2-202"
+name = "아이기나"
+country = "그리스"
+region = "그리스 신화권"
+grade = "small"
+industry = "신탁·상업"
+population = 4
+farming = 250
+commerce = 648
+defense = 640
+pos = [31, 369]
+neighbors = ["W2-119", "W2-120", "W2-203", "W2-210"]
+
+[[city]]
+id = "W2-203"
+name = "살라미스"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "수군·교역"
+population = 14
+farming = 400
+commerce = 604
+defense = 559
+pos = [58, 370]
+neighbors = ["W2-120", "W2-202", "W2-204", "W2-210"]
+
+[[city]]
+id = "W2-204"
+name = "아르고"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "교역·신전"
+population = 20
+farming = 400
+commerce = 152
+defense = 481
+pos = [112, 357]
+neighbors = ["W2-120", "W2-121", "W2-203", "W2-212"]
+
+[[city]]
+id = "W2-205"
+name = "테르모필라이"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "교역·신전"
+population = 21
+farming = 400
+commerce = 520
+defense = 705
+pos = [170, 354]
+neighbors = ["W2-122", "W2-123", "W2-206"]
+
+[[city]]
+id = "W2-206"
+name = "로크리스"
+country = "그리스"
+region = "그리스 신화권"
+grade = "small"
+industry = "농업·올리브"
+population = 6
+farming = 400
+commerce = 124
+defense = 498
+pos = [216, 361]
+neighbors = ["W2-123", "W2-205", "W2-207"]
+
+[[city]]
+id = "W2-207"
+name = "아이톨리아"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "농업·올리브"
+population = 21
+farming = 550
+commerce = 159
+defense = 493
+pos = [248, 374]
+neighbors = ["W2-124", "W2-206", "W2-215"]
+
+[[city]]
+id = "W2-208"
+name = "테살리아"
+country = "그리스"
+region = "그리스 신화권"
+grade = "small"
+industry = "수군·교역"
+population = 9
+farming = 250
+commerce = 272
+defense = 522
+pos = [313, 381]
+neighbors = ["W2-209", "W2-216", "W2-217"]
+
+[[city]]
+id = "W2-209"
+name = "일리움"
+country = "그리스"
+region = "그리스 신화권"
+grade = "small"
+industry = "수군·교역"
+population = 7
+farming = 250
+commerce = 420
+defense = 651
+pos = [348, 372]
+neighbors = ["W2-208", "W2-217", "W2-228"]
+
+[[city]]
+id = "W2-210"
+name = "레스보스"
+country = "그리스"
+region = "그리스 신화권"
+grade = "small"
+industry = "수군·교역"
+population = 5
+farming = 250
+commerce = 377
+defense = 773
+pos = [28, 402]
+neighbors = ["W2-202", "W2-203", "W2-218"]
+
+[[city]]
+id = "W2-211"
+name = "나우플리온"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "수군·교역"
+population = 18
+farming = 400
+commerce = 141
+defense = 761
+pos = [84, 430]
+neighbors = ["W2-212", "W2-219", "W2-220"]
+
+[[city]]
+id = "W2-212"
+name = "칼키스"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "신탁·상업"
+population = 10
+farming = 400
+commerce = 250
+defense = 765
+pos = [107, 407]
+neighbors = ["W2-204", "W2-211", "W2-220"]
+
+[[city]]
+id = "W2-213"
+name = "오디세이아"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "신탁·상업"
+population = 25
+farming = 400
+commerce = 625
+defense = 386
+pos = [169, 415]
+neighbors = ["W2-214", "W2-220", "W2-221"]
+
+[[city]]
+id = "W2-214"
+name = "사르데온"
+country = "그리스"
+region = "그리스 신화권"
+grade = "small"
+industry = "신탁·상업"
+population = 7
+farming = 250
+commerce = 263
+defense = 633
+pos = [206, 427]
+neighbors = ["W2-213", "W2-215", "W2-222"]
+
+[[city]]
+id = "W2-215"
+name = "키테라"
+country = "그리스"
+region = "그리스 신화권"
+grade = "small"
+industry = "수군·교역"
+population = 5
+farming = 250
+commerce = 215
+defense = 598
+pos = [250, 420]
+neighbors = ["W2-207", "W2-214", "W2-223"]
+
+[[city]]
+id = "W2-216"
+name = "타소스"
+country = "그리스"
+region = "그리스 신화권"
+grade = "small"
+industry = "농업·올리브"
+population = 7
+farming = 400
+commerce = 450
+defense = 369
+pos = [305, 420]
+neighbors = ["W2-208", "W2-217", "W2-224"]
+
+[[city]]
+id = "W2-217"
+name = "파로스"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "수군·교역"
+population = 20
+farming = 400
+commerce = 194
+defense = 434
+pos = [352, 430]
+neighbors = ["W2-208", "W2-209", "W2-216", "W2-224", "W2-225", "W2-240"]
+
+[[city]]
+id = "W2-218"
+name = "나로스"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "농업·올리브"
+population = 24
+farming = 550
+commerce = 229
+defense = 351
+pos = [20, 454]
+neighbors = ["W2-051", "W2-210", "W2-219"]
+
+[[city]]
+id = "W2-219"
+name = "델로스"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "수군·교역"
+population = 12
+farming = 400
+commerce = 377
+defense = 436
+pos = [66, 454]
+neighbors = ["W2-211", "W2-218", "W2-220"]
+
+[[city]]
+id = "W2-220"
+name = "미틸레네"
+country = "그리스"
+region = "그리스 신화권"
+grade = "small"
+industry = "교역·신전"
+population = 8
+farming = 250
+commerce = 646
+defense = 668
+pos = [128, 457]
+neighbors = ["W2-211", "W2-212", "W2-213", "W2-219", "W2-221"]
+
+[[city]]
+id = "W2-221"
+name = "아이아"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "교역·신전"
+population = 22
+farming = 400
+commerce = 148
+defense = 482
+pos = [162, 471]
+neighbors = ["W2-054", "W2-213", "W2-220"]
+
+[[city]]
+id = "W2-222"
+name = "에레트리아"
+country = "그리스"
+region = "그리스 신화권"
+grade = "small"
+industry = "신탁·상업"
+population = 4
+farming = 250
+commerce = 635
+defense = 448
+pos = [225, 473]
+neighbors = ["W2-055", "W2-214", "W2-223"]
+
+[[city]]
+id = "W2-223"
+name = "메넬라움"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "수군·교역"
+population = 24
+farming = 400
+commerce = 505
+defense = 695
+pos = [255, 460]
+neighbors = ["W2-215", "W2-222", "W2-224"]
+
+[[city]]
+id = "W2-224"
+name = "펠로폰네소스"
+country = "그리스"
+region = "그리스 신화권"
+grade = "small"
+industry = "농업·올리브"
+population = 3
+farming = 400
+commerce = 277
+defense = 606
+pos = [310, 460]
+neighbors = ["W2-057", "W2-216", "W2-217", "W2-223"]
+
+[[city]]
+id = "W2-225"
+name = "아리아드네섬"
+country = "그리스"
+region = "그리스 신화권"
+grade = "medium"
+industry = "수군·교역"
+population = 20
+farming = 400
+commerce = 185
+defense = 683
+pos = [367, 474]
+neighbors = ["W2-058", "W2-059", "W2-217", "W2-240"]
+
+[[city]]
+id = "W2-226"
+name = "힐데가르드"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "small"
+industry = "농업·사냥"
+population = 4
+farming = 400
+commerce = 273
+defense = 560
+pos = [587, 326]
+neighbors = ["W2-145", "W2-227", "W2-232"]
+
+[[city]]
+id = "W2-227"
+name = "알프하임"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "small"
+industry = "농업·사냥"
+population = 8
+farming = 400
+commerce = 477
+defense = 693
+pos = [645, 306]
+neighbors = ["W2-140", "W2-141", "W2-226", "W2-268"]
+
+[[city]]
+id = "W2-228"
+name = "뮈르크비드"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "농업·사냥"
+population = 18
+farming = 550
+commerce = 159
+defense = 524
+pos = [400, 382]
+neighbors = ["W2-209", "W2-229", "W2-234"]
+
+[[city]]
+id = "W2-229"
+name = "스누르토르"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "농업·사냥"
+population = 17
+farming = 550
+commerce = 146
+defense = 565
+pos = [446, 381]
+neighbors = ["W2-228", "W2-234", "W2-235"]
+
+[[city]]
+id = "W2-230"
+name = "라드그리드"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "수군·약탈"
+population = 18
+farming = 400
+commerce = 563
+defense = 553
+pos = [508, 356]
+neighbors = ["W2-143", "W2-144", "W2-145", "W2-231"]
+
+[[city]]
+id = "W2-231"
+name = "발홀"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "small"
+industry = "광산·교역"
+population = 4
+farming = 250
+commerce = 636
+defense = 584
+pos = [545, 377]
+neighbors = ["W2-230", "W2-232", "W2-237"]
+
+[[city]]
+id = "W2-232"
+name = "헤이다르뷔르그"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "광산·교역"
+population = 25
+farming = 400
+commerce = 617
+defense = 512
+pos = [591, 369]
+neighbors = ["W2-226", "W2-231", "W2-233", "W2-238"]
+
+[[city]]
+id = "W2-233"
+name = "엘리바가르"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "군수·목축"
+population = 19
+farming = 400
+commerce = 279
+defense = 481
+pos = [634, 373]
+neighbors = ["W2-232", "W2-238", "W2-239"]
+
+[[city]]
+id = "W2-234"
+name = "페르글라"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "small"
+industry = "수군·약탈"
+population = 6
+farming = 250
+commerce = 463
+defense = 488
+pos = [414, 415]
+neighbors = ["W2-228", "W2-229", "W2-235"]
+
+[[city]]
+id = "W2-235"
+name = "니올라드"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "광산·교역"
+population = 22
+farming = 400
+commerce = 595
+defense = 534
+pos = [464, 409]
+neighbors = ["W2-229", "W2-234", "W2-236"]
+
+[[city]]
+id = "W2-236"
+name = "오르바헤임"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "군수·목축"
+population = 10
+farming = 400
+commerce = 382
+defense = 649
+pos = [495, 419]
+neighbors = ["W2-235", "W2-237", "W2-242"]
+
+[[city]]
+id = "W2-237"
+name = "할로그"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "small"
+industry = "수군·약탈"
+population = 9
+farming = 250
+commerce = 411
+defense = 693
+pos = [534, 430]
+neighbors = ["W2-231", "W2-236", "W2-243"]
+
+[[city]]
+id = "W2-238"
+name = "라그나르홀"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "광산·교역"
+population = 18
+farming = 400
+commerce = 448
+defense = 632
+pos = [592, 418]
+neighbors = ["W2-232", "W2-233", "W2-239", "W2-244"]
+
+[[city]]
+id = "W2-239"
+name = "하르드괴"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "농업·사냥"
+population = 10
+farming = 550
+commerce = 146
+defense = 622
+pos = [644, 418]
+neighbors = ["W2-233", "W2-238", "W2-245"]
+
+[[city]]
+id = "W2-240"
+name = "레그나르"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "small"
+industry = "군수·목축"
+population = 6
+farming = 250
+commerce = 204
+defense = 682
+pos = [394, 470]
+neighbors = ["W2-059", "W2-217", "W2-225"]
+
+[[city]]
+id = "W2-241"
+name = "올드호"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "수군·약탈"
+population = 10
+farming = 400
+commerce = 146
+defense = 657
+pos = [462, 474]
+neighbors = ["W2-060", "W2-061", "W2-242"]
+
+[[city]]
+id = "W2-242"
+name = "브라가르"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "농업·사냥"
+population = 15
+farming = 550
+commerce = 319
+defense = 757
+pos = [490, 469]
+neighbors = ["W2-061", "W2-236", "W2-241"]
+
+[[city]]
+id = "W2-243"
+name = "흘라이프"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "small"
+industry = "수군·약탈"
+population = 3
+farming = 250
+commerce = 392
+defense = 433
+pos = [543, 457]
+neighbors = ["W2-062", "W2-237", "W2-244"]
+
+[[city]]
+id = "W2-244"
+name = "세이드홀"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "medium"
+industry = "광산·교역"
+population = 18
+farming = 400
+commerce = 445
+defense = 556
+pos = [587, 467]
+neighbors = ["W2-063", "W2-238", "W2-243"]
+
+[[city]]
+id = "W2-245"
+name = "이그드라실성"
+country = "북유럽"
+region = "북유럽 신화권"
+grade = "small"
+industry = "광산·교역"
+population = 5
+farming = 250
+commerce = 604
+defense = 691
+pos = [653, 474]
+neighbors = ["W2-064", "W2-091", "W2-097", "W2-239"]
+
+[[city]]
+id = "W2-246"
+name = "사헤트마헤트"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "학문·상업"
+population = 24
+farming = 400
+commerce = 491
+defense = 608
+pos = [608, 599]
+neighbors = ["W2-152", "W2-165", "W2-247", "W2-260", "W2-261"]
+
+[[city]]
+id = "W2-247"
+name = "하스티나"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "교역·보석"
+population = 25
+farming = 400
+commerce = 553
+defense = 715
+pos = [650, 598]
+neighbors = ["W2-153", "W2-194", "W2-246", "W2-260", "W2-261"]
+
+[[city]]
+id = "W2-248"
+name = "파타리푸트라"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "교역·보석"
+population = 12
+farming = 400
+commerce = 555
+defense = 748
+pos = [13, 637]
+neighbors = ["W2-154", "W2-249", "W2-262"]
+
+[[city]]
+id = "W2-249"
+name = "우타라"
+country = "인도"
+region = "인도 신화권"
+grade = "small"
+industry = "농업·직물"
+population = 4
+farming = 400
+commerce = 361
+defense = 374
+pos = [68, 627]
+neighbors = ["W2-155", "W2-248", "W2-250", "W2-262", "W2-263", "W2-264"]
+
+[[city]]
+id = "W2-250"
+name = "크리슈나푸르"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "학문·상업"
+population = 17
+farming = 400
+commerce = 506
+defense = 711
+pos = [107, 641]
+neighbors = ["W2-155", "W2-156", "W2-249", "W2-263", "W2-264"]
+
+[[city]]
+id = "W2-251"
+name = "바르가"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "교역·보석"
+population = 19
+farming = 400
+commerce = 197
+defense = 580
+pos = [162, 643]
+neighbors = ["W2-157", "W2-252", "W2-265"]
+
+[[city]]
+id = "W2-252"
+name = "쿠샤바티"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "학문·상업"
+population = 16
+farming = 400
+commerce = 430
+defense = 741
+pos = [216, 643]
+neighbors = ["W2-158", "W2-251", "W2-253", "W2-265"]
+
+[[city]]
+id = "W2-253"
+name = "기르나르"
+country = "인도"
+region = "인도 신화권"
+grade = "small"
+industry = "농업·교역"
+population = 6
+farming = 400
+commerce = 596
+defense = 733
+pos = [252, 627]
+neighbors = ["W2-158", "W2-159", "W2-252"]
+
+[[city]]
+id = "W2-254"
+name = "아가시"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "교역·보석"
+population = 16
+farming = 400
+commerce = 266
+defense = 689
+pos = [318, 641]
+neighbors = ["W2-160", "W2-161", "W2-255"]
+
+[[city]]
+id = "W2-255"
+name = "아르가"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "교역·보석"
+population = 24
+farming = 400
+commerce = 223
+defense = 355
+pos = [368, 631]
+neighbors = ["W2-161", "W2-162", "W2-254", "W2-256"]
+
+[[city]]
+id = "W2-256"
+name = "달라"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "교역·보석"
+population = 17
+farming = 400
+commerce = 234
+defense = 408
+pos = [416, 626]
+neighbors = ["W2-162", "W2-163", "W2-255", "W2-257"]
+
+[[city]]
+id = "W2-257"
+name = "나르마다"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "학문·상업"
+population = 16
+farming = 400
+commerce = 549
+defense = 641
+pos = [449, 628]
+neighbors = ["W2-163", "W2-164", "W2-256", "W2-258"]
+
+[[city]]
+id = "W2-258"
+name = "고다바리"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "농업·직물"
+population = 12
+farming = 550
+commerce = 243
+defense = 388
+pos = [509, 634]
+neighbors = ["W2-164", "W2-257", "W2-259"]
+
+[[city]]
+id = "W2-259"
+name = "야무나"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "농업·교역"
+population = 10
+farming = 550
+commerce = 200
+defense = 414
+pos = [545, 633]
+neighbors = ["W2-165", "W2-258", "W2-260"]
+
+[[city]]
+id = "W2-260"
+name = "간다키"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "농업·교역"
+population = 14
+farming = 550
+commerce = 442
+defense = 670
+pos = [603, 627]
+neighbors = ["W2-246", "W2-247", "W2-259", "W2-261"]
+
+[[city]]
+id = "W2-261"
+name = "사라유"
+country = "인도"
+region = "인도 신화권"
+grade = "small"
+industry = "학문·상업"
+population = 2
+farming = 250
+commerce = 583
+defense = 477
+pos = [644, 638]
+neighbors = ["W2-246", "W2-247", "W2-260"]
+
+[[city]]
+id = "W2-262"
+name = "니르바나푸르"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "농업·교역"
+population = 22
+farming = 550
+commerce = 195
+defense = 524
+pos = [25, 680]
+neighbors = ["W2-248", "W2-249", "W2-263"]
+
+[[city]]
+id = "W2-263"
+name = "아두카르"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "농업·직물"
+population = 21
+farming = 550
+commerce = 245
+defense = 385
+pos = [71, 669]
+neighbors = ["W2-249", "W2-250", "W2-262", "W2-264"]
+
+[[city]]
+id = "W2-264"
+name = "쿤다"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "교역·보석"
+population = 12
+farming = 400
+commerce = 269
+defense = 408
+pos = [107, 673]
+neighbors = ["W2-249", "W2-250", "W2-263", "W2-265"]
+
+[[city]]
+id = "W2-265"
+name = "라나푸라"
+country = "인도"
+region = "인도 신화권"
+grade = "medium"
+industry = "교역·보석"
+population = 23
+farming = 400
+commerce = 219
+defense = 455
+pos = [180, 669]
+neighbors = ["W2-251", "W2-252", "W2-264"]
+
+[[city]]
+id = "W2-266"
+name = "백화원"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "small"
+industry = "교역·직물"
+population = 4
+farming = 250
+commerce = 435
+defense = 488
+pos = [915, 255]
+neighbors = ["W2-178", "W2-179", "W2-185", "W2-272"]
+
+[[city]]
+id = "W2-267"
+name = "옥하궁"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "medium"
+industry = "어업·신앙"
+population = 15
+farming = 400
+commerce = 310
+defense = 765
+pos = [977, 248]
+neighbors = ["W2-179", "W2-180", "W2-274"]
+
+[[city]]
+id = "W2-268"
+name = "자미원"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "small"
+industry = "교역·직물"
+population = 8
+farming = 250
+commerce = 511
+defense = 597
+pos = [688, 310]
+neighbors = ["W2-141", "W2-227", "W2-269", "W2-275"]
+
+[[city]]
+id = "W2-269"
+name = "도화원"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "medium"
+industry = "광산·신사"
+population = 22
+farming = 400
+commerce = 532
+defense = 576
+pos = [745, 297]
+neighbors = ["W2-182", "W2-268", "W2-270"]
+
+[[city]]
+id = "W2-270"
+name = "청목궁"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "medium"
+industry = "교역·직물"
+population = 13
+farming = 400
+commerce = 451
+defense = 446
+pos = [786, 312]
+neighbors = ["W2-269", "W2-271", "W2-277"]
+
+[[city]]
+id = "W2-271"
+name = "황하신사"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "medium"
+industry = "교역·직물"
+population = 25
+farming = 400
+commerce = 590
+defense = 530
+pos = [830, 314]
+neighbors = ["W2-270", "W2-277", "W2-278"]
+
+[[city]]
+id = "W2-272"
+name = "남천문"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "small"
+industry = "광산·신사"
+population = 7
+farming = 250
+commerce = 489
+defense = 613
+pos = [886, 300]
+neighbors = ["W2-185", "W2-266", "W2-273", "W2-279"]
+
+[[city]]
+id = "W2-273"
+name = "북명"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "medium"
+industry = "교역·직물"
+population = 23
+farming = 400
+commerce = 511
+defense = 770
+pos = [931, 314]
+neighbors = ["W2-272", "W2-274", "W2-279", "W2-280", "W2-281"]
+
+[[city]]
+id = "W2-274"
+name = "서왕모궁"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "medium"
+industry = "교역·직물"
+population = 20
+farming = 400
+commerce = 474
+defense = 368
+pos = [989, 301]
+neighbors = ["W2-267", "W2-273", "W2-281"]
+
+[[city]]
+id = "W2-275"
+name = "천지궁"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "medium"
+industry = "어업·신앙"
+population = 10
+farming = 400
+commerce = 251
+defense = 673
+pos = [700, 342]
+neighbors = ["W2-268", "W2-276", "W2-282"]
+
+[[city]]
+id = "W2-276"
+name = "용문"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "medium"
+industry = "어업·신앙"
+population = 20
+farming = 400
+commerce = 607
+defense = 361
+pos = [752, 357]
+neighbors = ["W2-275", "W2-277", "W2-282", "W2-284"]
+
+[[city]]
+id = "W2-277"
+name = "기린"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "small"
+industry = "광산·신사"
+population = 6
+farming = 250
+commerce = 459
+defense = 368
+pos = [792, 346]
+neighbors = ["W2-270", "W2-271", "W2-276", "W2-284", "W2-285"]
+
+[[city]]
+id = "W2-278"
+name = "봉혈"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "medium"
+industry = "농업·의식"
+population = 17
+farming = 550
+commerce = 553
+defense = 740
+pos = [846, 362]
+neighbors = ["W2-271", "W2-279", "W2-285"]
+
+[[city]]
+id = "W2-279"
+name = "오리궁"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "small"
+industry = "교역·직물"
+population = 6
+farming = 250
+commerce = 190
+defense = 396
+pos = [881, 346]
+neighbors = ["W2-272", "W2-273", "W2-278", "W2-280"]
+
+[[city]]
+id = "W2-280"
+name = "우왕묘"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "small"
+industry = "농업·의식"
+population = 7
+farming = 400
+commerce = 479
+defense = 465
+pos = [942, 360]
+neighbors = ["W2-273", "W2-279", "W2-281"]
+
+[[city]]
+id = "W2-281"
+name = "마고성"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "small"
+industry = "교역·직물"
+population = 8
+farming = 250
+commerce = 225
+defense = 557
+pos = [968, 363]
+neighbors = ["W2-273", "W2-274", "W2-280"]
+
+[[city]]
+id = "W2-282"
+name = "하라궁"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "small"
+industry = "어업·신앙"
+population = 7
+farming = 250
+commerce = 196
+defense = 611
+pos = [703, 387]
+neighbors = ["W2-275", "W2-276", "W2-283"]
+
+[[city]]
+id = "W2-283"
+name = "사천왕원"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "medium"
+industry = "광산·신사"
+population = 11
+farming = 400
+commerce = 591
+defense = 644
+pos = [729, 411]
+neighbors = ["W2-092", "W2-282", "W2-284"]
+
+[[city]]
+id = "W2-284"
+name = "기자성"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "medium"
+industry = "광산·신사"
+population = 10
+farming = 400
+commerce = 443
+defense = 380
+pos = [782, 399]
+neighbors = ["W2-276", "W2-277", "W2-283", "W2-285"]
+
+[[city]]
+id = "W2-285"
+name = "탐라신도"
+country = "동아시아"
+region = "동아시아 신화권"
+grade = "medium"
+industry = "농업·의식"
+population = 14
+farming = 550
+commerce = 385
+defense = 587
+pos = [827, 384]
+neighbors = ["W2-277", "W2-278", "W2-284"]
+
+[[city]]
+id = "W2-286"
+name = "우마"
+country = "메소포타미아"
+region = "메소포타미아 신화권"
+grade = "medium"
+industry = "신전·상업"
+population = 11
+farming = 400
+commerce = 306
+defense = 490
+pos = [759, 630]
+neighbors = ["W2-195", "W2-291", "W2-292"]
+
+[[city]]
+id = "W2-287"
+name = "쿠사"
+country = "메소포타미아"
+region = "메소포타미아 신화권"
+grade = "small"
+industry = "농업·교역"
+population = 3
+farming = 400
+commerce = 564
+defense = 611
+pos = [815, 618]
+neighbors = ["W2-191", "W2-288", "W2-293", "W2-294"]
+
+[[city]]
+id = "W2-288"
+name = "셀레우키아"
+country = "메소포타미아"
+region = "메소포타미아 신화권"
+grade = "medium"
+industry = "농업·교역"
+population = 22
+farming = 550
+commerce = 548
+defense = 518
+pos = [857, 621]
+neighbors = ["W2-287", "W2-289", "W2-294"]
+
+[[city]]
+id = "W2-289"
+name = "바벨"
+country = "메소포타미아"
+region = "메소포타미아 신화권"
+grade = "medium"
+industry = "농업·교역"
+population = 16
+farming = 550
+commerce = 131
+defense = 777
+pos = [898, 618]
+neighbors = ["W2-288", "W2-295", "W2-297"]
+
+[[city]]
+id = "W2-290"
+name = "엘람"
+country = "메소포타미아"
+region = "메소포타미아 신화권"
+grade = "medium"
+industry = "농업·교역"
+population = 20
+farming = 550
+commerce = 242
+defense = 776
+pos = [697, 658]
+neighbors = ["W2-194", "W2-195", "W2-291"]
+
+[[city]]
+id = "W2-291"
+name = "수사"
+country = "메소포타미아"
+region = "메소포타미아 신화권"
+grade = "small"
+industry = "직물·교역"
+population = 2
+farming = 250
+commerce = 391
+defense = 478
+pos = [721, 668]
+neighbors = ["W2-195", "W2-286", "W2-290", "W2-292"]
+
+[[city]]
+id = "W2-292"
+name = "하란"
+country = "메소포타미아"
+region = "메소포타미아 신화권"
+grade = "small"
+industry = "농업·교역"
+population = 4
+farming = 400
+commerce = 329
+defense = 365
+pos = [778, 684]
+neighbors = ["W2-286", "W2-291", "W2-293"]
+
+[[city]]
+id = "W2-293"
+name = "누사"
+country = "메소포타미아"
+region = "메소포타미아 신화권"
+grade = "medium"
+industry = "직물·교역"
+population = 15
+farming = 400
+commerce = 310
+defense = 766
+pos = [813, 657]
+neighbors = ["W2-287", "W2-292", "W2-294"]
+
+[[city]]
+id = "W2-294"
+name = "아카르"
+country = "메소포타미아"
+region = "메소포타미아 신화권"
+grade = "medium"
+industry = "신전·상업"
+population = 14
+farming = 400
+commerce = 370
+defense = 478
+pos = [844, 664]
+neighbors = ["W2-287", "W2-288", "W2-293"]
+
+[[city]]
+id = "W2-295"
+name = "쿠탈"
+country = "메소포타미아"
+region = "메소포타미아 신화권"
+grade = "medium"
+industry = "신전·상업"
+population = 12
+farming = 400
+commerce = 481
+defense = 778
+pos = [901, 663]
+neighbors = ["W2-289", "W2-297", "W2-299"]
+
+[[city]]
+id = "W2-296"
+name = "아케타톤"
+country = "이집트"
+region = "이집트 신화권"
+grade = "medium"
+industry = "장례·상업"
+population = 25
+farming = 400
+commerce = 344
+defense = 624
+pos = [971, 556]
+neighbors = ["W2-193", "W2-199", "W2-200"]
+
+[[city]]
+id = "W2-297"
+name = "카르나크"
+country = "이집트"
+region = "이집트 신화권"
+grade = "medium"
+industry = "관개·농업"
+population = 25
+farming = 550
+commerce = 138
+defense = 526
+pos = [947, 630]
+neighbors = ["W2-289", "W2-295", "W2-298", "W2-299", "W2-300"]
+
+[[city]]
+id = "W2-298"
+name = "엘레판티네"
+country = "이집트"
+region = "이집트 신화권"
+grade = "medium"
+industry = "장례·상업"
+population = 14
+farming = 400
+commerce = 288
+defense = 732
+pos = [968, 628]
+neighbors = ["W2-297", "W2-299", "W2-300"]
+
+[[city]]
+id = "W2-299"
+name = "시우트"
+country = "이집트"
+region = "이집트 신화권"
+grade = "medium"
+industry = "농업·신전"
+population = 23
+farming = 550
+commerce = 501
+defense = 504
+pos = [950, 662]
+neighbors = ["W2-295", "W2-297", "W2-298", "W2-300"]
+
+[[city]]
+id = "W2-300"
+name = "쿠프트"
+country = "이집트"
+region = "이집트 신화권"
+grade = "medium"
+industry = "관개·농업"
+population = 14
+farming = 550
+commerce = 124
+defense = 495
+pos = [988, 670]
+neighbors = ["W2-297", "W2-298", "W2-299"]

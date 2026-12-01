@@ -1,6 +1,12 @@
 [workspace]
 resolver = "2"
-members = ["crates/hero-core", "crates/hero-game", "crates/hero-import", "crates/hero-tools"]
+members = [
+    "crates/hero-core",
+    "crates/hero-game",
+    "crates/hero-import",
+    "crates/hero-tools",
+    "crates/sam2ex-strategy",
+]
 
 [workspace.package]
 version = "0.9.0"

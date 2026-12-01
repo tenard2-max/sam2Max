@@ -42,6 +42,13 @@ USAGE:
         run panics, gets stuck or cannot go on, and with 2 when --choose names an unknown
         scene.
 
+    hero-tools strategy <pack_dir> [--seeds N] [--turns N]
+        Sam2Ex strategy layer: play the world pack's scenario (strategy/*.toml) N times
+        (default 4) with every faction run by the AI, for at most --turns turns each (default
+        200). Reports per seed how the game ended, the cities and officers of the factions
+        left, battles, captures, recruitments and falls; exits with 1 when the strategy data
+        does not load or the AI planned a command the turn refused.
+
     hero-tools info <pack_dir>
         Print a summary of the pack's content.
 
@@ -86,6 +93,9 @@ USAGE:
 /// Default number of seeds per battle for `simulate`.
 pub const DEFAULT_SEEDS: u32 = 4;
 
+/// Default turn limit of one `strategy` game.
+pub const DEFAULT_STRATEGY_TURNS: u32 = 200;
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Command {
     Validate {
@@ -102,6 +112,11 @@ pub enum Command {
         /// Scene id -> option index (0-based) at each choice the scene asks, in order.
         choose: std::collections::BTreeMap<String, Vec<usize>>,
         options: crate::campaign_sim::Options,
+    },
+    Strategy {
+        pack: PathBuf,
+        seeds: u32,
+        turns: u32,
     },
     Info {
         pack: PathBuf,
@@ -149,6 +164,7 @@ pub fn parse(args: &[String]) -> Result<Command, String> {
             pack: only_pack(command, rest)?,
         }),
         "simulate" => parse_simulate(rest),
+        "strategy" => parse_strategy(rest),
         "original" => parse_original(rest),
         other => Err(format!("unknown command `{other}`")),
     }
@@ -248,6 +264,38 @@ fn only_pack(command: &str, rest: &[String]) -> Result<PathBuf, String> {
         }
         _ => Err(format!("`{command}` takes exactly one pack directory")),
     }
+}
+
+fn parse_strategy(rest: &[String]) -> Result<Command, String> {
+    let mut pack = None;
+    let mut seeds = DEFAULT_SEEDS;
+    let mut turns = DEFAULT_STRATEGY_TURNS;
+    let mut args = rest.iter();
+    while let Some(arg) = args.next() {
+        let (name, inline) = split_inline(arg);
+        let mut positive = |what: &str| -> Result<u32, String> {
+            let v = inline
+                .clone()
+                .or_else(|| args.next().cloned())
+                .filter(|v| !v.is_empty())
+                .ok_or_else(|| format!("`{name}` needs {what}"))?;
+            match v.parse::<u32>() {
+                Ok(n) if n > 0 => Ok(n),
+                _ => Err(format!("`{name}` needs a positive number, got `{v}`")),
+            }
+        };
+        match name {
+            "--seeds" => seeds = positive("a number")?,
+            "--turns" => turns = positive("a number")?,
+            flag if flag.starts_with('-') => {
+                return Err(format!("unknown option `{flag}` for `strategy`"))
+            }
+            _ if pack.is_none() => pack = Some(PathBuf::from(arg)),
+            _ => return Err("`strategy` takes exactly one pack directory".into()),
+        }
+    }
+    let pack = pack.ok_or("`strategy` needs a pack directory")?;
+    Ok(Command::Strategy { pack, seeds, turns })
 }
 
 fn parse_simulate(rest: &[String]) -> Result<Command, String> {
@@ -604,6 +652,36 @@ mod tests {
                 ][..],
                 "twice",
             ),
+        ] {
+            let err = parse_str(args).unwrap_err();
+            assert!(err.contains(msg), "{args:?}: {err}");
+        }
+    }
+
+    #[test]
+    fn strategy_options() {
+        assert_eq!(
+            parse_str(&["strategy", "packs/w"]),
+            Ok(Command::Strategy {
+                pack: "packs/w".into(),
+                seeds: DEFAULT_SEEDS,
+                turns: DEFAULT_STRATEGY_TURNS
+            })
+        );
+        assert_eq!(
+            parse_str(&["strategy", "--turns=50", "p", "--seeds", "2"]),
+            Ok(Command::Strategy {
+                pack: "p".into(),
+                seeds: 2,
+                turns: 50
+            })
+        );
+        for (args, msg) in [
+            (&["strategy"][..], "needs a pack directory"),
+            (&["strategy", "p", "--turns", "0"][..], "positive number"),
+            (&["strategy", "p", "--seeds"][..], "needs a number"),
+            (&["strategy", "p", "--fast"][..], "unknown option `--fast`"),
+            (&["strategy", "p", "q"][..], "exactly one pack directory"),
         ] {
             let err = parse_str(args).unwrap_err();
             assert!(err.contains(msg), "{args:?}: {err}");

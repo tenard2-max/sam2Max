@@ -1,5 +1,5 @@
 //! `hero-tools`: command line tools for Eiketsuden Reloaded data packs (`validate`,
-//! `simulate`, `info`, `unused-officers`) and the experimental importer for an owned copy of the original game
+//! `simulate`, `strategy`, `info`, `unused-officers`) and the experimental importer for an owned copy of the original game
 //! (`original probe|extract|pack`). See `hero-tools --help`, `docs/MODDING.md` and
 //! `docs/ORIGINAL_DATA.md`.
 
@@ -8,6 +8,7 @@ mod cli;
 mod info;
 mod original;
 mod simulate;
+mod strategy;
 mod unused;
 mod validate;
 
@@ -59,6 +60,9 @@ fn main() -> ExitCode {
             choose,
             options,
         } => campaign_sim::run(&pack, seeds, &choose, &options),
+        Command::Strategy { pack, seeds, turns } => {
+            strategy::run(&pack, seeds, turns).map_err(Failure::Failed)
+        }
         Command::Info { pack } => info::run(&pack).map_err(Failure::Failed),
         Command::UnusedOfficers { pack } => unused::run(&pack).map_err(Failure::Failed),
         Command::OriginalProbe { dir, out } => {

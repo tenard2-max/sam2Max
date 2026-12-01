@@ -74,7 +74,11 @@ fn ability_rows(o: &OfficerState) -> [(&'static str, i32, i32); 3] {
             ("방어", a.defense_raw(), DEFENSE_RAW_MAX),
             ("책략", a.strategy_raw(), STRATEGY_RAW_MAX),
         ],
-        None => [("무력", o.strength, 100), ("지력", o.int, 100), ("통솔", o.lead, 100)],
+        None => [
+            ("무력", o.strength, 100),
+            ("지력", o.int, 100),
+            ("통솔", o.lead, 100),
+        ],
     }
 }
 

@@ -664,7 +664,9 @@ mod tests {
         assert!(err.contains("replaces"), "{err}");
 
         let neither = legacy.replace("str = 75", "");
-        let err = toml::from_str::<OfficerDef>(&neither).unwrap_err().to_string();
+        let err = toml::from_str::<OfficerDef>(&neither)
+            .unwrap_err()
+            .to_string();
         assert!(err.contains("needs"), "{err}");
     }
 

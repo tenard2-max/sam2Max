@@ -1,0 +1,115 @@
+# 자동 생성 파일: tools/build_packs.py 로 다시 만든다.
+# 배치되지 않은 이 세계의 무장은 모두 재야(등용 대상)로 시작한다.
+id = "world4_default"
+title = "현세 기본 시나리오 (10개 소속)"
+world = 4
+
+[[faction]]
+id = "f01"
+name = "미드나잇 코드"
+leader = "g0825"
+color = "#c0392b"
+
+[[faction]]
+id = "f02"
+name = "오로라 게이트"
+leader = "g0864"
+color = "#2e86c1"
+
+[[faction]]
+id = "f03"
+name = "루넷 에코"
+leader = "g0835"
+color = "#27ae60"
+
+[[faction]]
+id = "f04"
+name = "스카이 펄스"
+leader = "g0883"
+color = "#8e44ad"
+
+[[faction]]
+id = "f05"
+name = "샤인 드리프트"
+leader = "g0855"
+color = "#d68910"
+
+[[faction]]
+id = "f06"
+name = "크리스털 블룸"
+leader = "g0874"
+color = "#17a589"
+
+[[faction]]
+id = "f07"
+name = "플러시 하트"
+leader = "g0846"
+color = "#a04000"
+
+[[faction]]
+id = "f08"
+name = "카멜리아 웨이브"
+leader = "g0815"
+color = "#5d6d7e"
+
+[[faction]]
+id = "f09"
+name = "아크로 시그널"
+leader = "g0809"
+color = "#cb4335"
+
+[[faction]]
+id = "f10"
+name = "네오 루멘"
+leader = "g0792"
+color = "#1f618d"
+
+[[garrison]]
+city = "W4-010"
+faction = "f01"
+officers = ["g0821", "g0822", "g0823", "g0824", "g0825", "g0826", "g0827", "g0828", "g0829", "g0830"]
+
+[[garrison]]
+city = "W4-009"
+faction = "f02"
+officers = ["g0861", "g0862", "g0863", "g0864", "g0865", "g0866", "g0867", "g0868", "g0869", "g0870"]
+
+[[garrison]]
+city = "W4-007"
+faction = "f03"
+officers = ["g0831", "g0832", "g0833", "g0834", "g0835", "g0836", "g0837", "g0838", "g0839", "g0840"]
+
+[[garrison]]
+city = "W4-001"
+faction = "f04"
+officers = ["g0881", "g0882", "g0883", "g0884", "g0885", "g0886", "g0887", "g0888", "g0889", "g0890"]
+
+[[garrison]]
+city = "W4-002"
+faction = "f05"
+officers = ["g0851", "g0852", "g0853", "g0854", "g0855", "g0856", "g0857", "g0858", "g0859", "g0860"]
+
+[[garrison]]
+city = "W4-004"
+faction = "f06"
+officers = ["g0871", "g0872", "g0873", "g0874", "g0875", "g0876", "g0877", "g0878", "g0879", "g0880"]
+
+[[garrison]]
+city = "W4-008"
+faction = "f07"
+officers = ["g0841", "g0842", "g0843", "g0844", "g0845", "g0846", "g0847", "g0848", "g0849", "g0850"]
+
+[[garrison]]
+city = "W4-003"
+faction = "f08"
+officers = ["g0811", "g0812", "g0813", "g0814", "g0815", "g0816", "g0817", "g0818", "g0819", "g0820"]
+
+[[garrison]]
+city = "W4-005"
+faction = "f09"
+officers = ["g0801", "g0802", "g0803", "g0804", "g0805", "g0806", "g0807", "g0808", "g0809", "g0810"]
+
+[[garrison]]
+city = "W4-006"
+faction = "f10"
+officers = ["g0791", "g0792", "g0793", "g0794", "g0795", "g0796", "g0797", "g0798", "g0799", "g0800"]

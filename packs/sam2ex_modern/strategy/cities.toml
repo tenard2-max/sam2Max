@@ -1,0 +1,144 @@
+# 자동 생성 파일: tools/build_packs.py 로 다시 만든다.
+# 현세 도시 10곳 (개발요건서/cities_all.json). 인구는 만 명, 방어·상업·농업은 0~999.
+# pos(지도 좌표)와 neighbors(인접 도시)는 국가·지역으로 묶어 자동으로 만든 값이다.
+map_size = [1000, 700]
+
+[[city]]
+id = "W4-001"
+name = "서울"
+country = "한국"
+region = "수도권"
+grade = "large"
+industry = "금융·IT·서비스"
+population = 940
+farming = 600
+commerce = 980
+defense = 800
+pos = [475, 155]
+neighbors = ["W4-002", "W4-003", "W4-004", "W4-009"]
+
+[[city]]
+id = "W4-002"
+name = "부산"
+country = "한국"
+region = "영남"
+grade = "large"
+industry = "항만·물류·해양"
+population = 330
+farming = 600
+commerce = 760
+defense = 700
+pos = [467, 341]
+neighbors = ["W4-001", "W4-003", "W4-005", "W4-009", "W4-010"]
+
+[[city]]
+id = "W4-003"
+name = "대구"
+country = "한국"
+region = "영남"
+grade = "large"
+industry = "섬유·의료·기계"
+population = 230
+farming = 600
+commerce = 640
+defense = 620
+pos = [628, 314]
+neighbors = ["W4-001", "W4-002", "W4-004", "W4-005", "W4-006", "W4-007", "W4-008"]
+
+[[city]]
+id = "W4-004"
+name = "인천"
+country = "한국"
+region = "수도권"
+grade = "large"
+industry = "항만·물류·제조"
+population = 300
+farming = 600
+commerce = 780
+defense = 680
+pos = [637, 149]
+neighbors = ["W4-001", "W4-003", "W4-007"]
+
+[[city]]
+id = "W4-005"
+name = "광주"
+country = "한국"
+region = "호남"
+grade = "large"
+industry = "광산업·문화·교육"
+population = 140
+farming = 600
+commerce = 560
+defense = 560
+pos = [506, 538]
+neighbors = ["W4-002", "W4-003", "W4-006", "W4-010"]
+
+[[city]]
+id = "W4-006"
+name = "대전"
+country = "한국"
+region = "충청"
+grade = "large"
+industry = "연구개발·과학"
+population = 140
+farming = 600
+commerce = 600
+defense = 580
+pos = [613, 508]
+neighbors = ["W4-003", "W4-005", "W4-008"]
+
+[[city]]
+id = "W4-007"
+name = "도쿄"
+country = "일본"
+region = "간토"
+grade = "large"
+industry = "금융·정치·서비스"
+population = 1400
+farming = 600
+commerce = 990
+defense = 900
+pos = [766, 219]
+neighbors = ["W4-003", "W4-004", "W4-008"]
+
+[[city]]
+id = "W4-008"
+name = "오사카"
+country = "일본"
+region = "간사이"
+grade = "large"
+industry = "상업·제조"
+population = 270
+farming = 600
+commerce = 860
+defense = 720
+pos = [754, 404]
+neighbors = ["W4-003", "W4-006", "W4-007"]
+
+[[city]]
+id = "W4-009"
+name = "베이징"
+country = "중국"
+region = "화북"
+grade = "large"
+industry = "정치·금융·기술"
+population = 2180
+farming = 600
+commerce = 960
+defense = 920
+pos = [92, 234]
+neighbors = ["W4-001", "W4-002", "W4-010"]
+
+[[city]]
+id = "W4-010"
+name = "상하이"
+country = "중국"
+region = "화동"
+grade = "large"
+industry = "금융·무역·제조"
+population = 2480
+farming = 600
+commerce = 990
+defense = 880
+pos = [150, 428]
+neighbors = ["W4-002", "W4-005", "W4-009"]

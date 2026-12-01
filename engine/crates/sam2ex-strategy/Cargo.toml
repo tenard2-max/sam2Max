@@ -1,0 +1,15 @@
+[package]
+name = "sam2ex-strategy"
+description = "Sam2Ex strategy layer: cities, factions, turns, domestic affairs, recruitment, AI and saves"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+hero-core = { path = "../hero-core" }
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+thiserror.workspace = true

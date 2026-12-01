@@ -63,5 +63,31 @@
     "reward_gold": 100,
     "starting_gold": 500,
     "shop": ["scroll_scorch", "wine", "bean"]
+  },
+  "strategy": {
+    "cities": "개발요건서/cities_all.json",
+    "scenarios": {
+      "1": "개발요건서/scenario_world1_default.json",
+      "2": "개발요건서/scenario_world2_default.json",
+      "3": "개발요건서/scenario_world3_default.json"
+    },
+    "modern_scenario": { "id": "world4_default", "title": "현세 기본 시나리오 (10개 소속)" },
+    "map": {
+      "size": [1000, 700],
+      "nearest": 3,
+      "country_rects": {
+        "1": { "중국": [0, 0, 600, 700], "한국": [620, 120, 140, 300], "일본": [780, 40, 220, 640] },
+        "4": { "중국": [0, 150, 380, 400], "한국": [420, 100, 260, 500], "일본": [720, 150, 280, 400] }
+      }
+    },
+    "farming": {
+      "grade_default": { "대도시": 600, "중도시": 400, "소도시": 250 },
+      "agri_keyword": "농",
+      "agri_bonus": 150
+    },
+    "faction_colors": [
+      "#c0392b", "#2e86c1", "#27ae60", "#8e44ad", "#d68910",
+      "#17a589", "#a04000", "#5d6d7e", "#cb4335", "#1f618d"
+    ]
   }
 }

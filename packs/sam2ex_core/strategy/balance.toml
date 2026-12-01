@@ -1,0 +1,143 @@
+# 삼국지2EX 전략 계층 밸런스 (engine/crates/sam2ex-strategy). 손으로 관리하는 파일이다.
+# 세계 팩에 같은 이름의 파일을 두면 그 세계에서는 그 파일이 이 파일을 대신한다.
+#
+# 단위: 능력치 0~999, 민심·치안·충성도 0~100, 도시 개발값(농업·상업·방어) 0~999,
+#       인구는 명(도시 데이터의 만 명 × 10000), 병력은 명, 금·식량은 정수.
+# 능력치의 역할 (사용자 결정):
+#   정치: 내정 개발 증가량 · 금/식량 수입 보정 · 치안·민심 유지
+#   매력: 등용·포로 설득 · 충성도 유지/상승 · 징병 가능량과 징병 시 민심 하락 완화
+#   과학: 기술 개발 · 공성(성벽 보정 감쇄) · 성벽 보수·강화
+#   무력/지력/법술/내공: 전투값(공격·방어·책략)은 hero_core::abilities 의 공식을 따른다.
+
+[start]
+faction_gold = 1500
+faction_food = 20000
+support = 60
+order = 60
+loyalty = 80
+# 시작 병력 (도시 등급별)
+garrison_troops = { large = 12000, medium = 7000, small = 4000 }
+# 무주지(어느 세력도 아닌 도시)의 수비 병력 = 인구(명) × 값
+neutral_troops_per_person = 0.004
+
+[economy]
+# 금 수입 = 상업 × 인구(만) × tax × (1 + 도시 최고 정치/999 × politics_bonus) × 치안/100
+tax = 0.02
+# 식량 수입 = 농업 × 인구(만) × harvest × (1 + 도시 최고 정치/999 × politics_bonus) × 치안/100
+harvest = 0.2
+politics_bonus = 0.5
+# 식량 소비 = 병력 × food_per_troop
+food_per_troop = 0.05
+# 매 턴 치안 감소, 민심은 치안 쪽으로 (치안 − 민심) × support_follow 만큼 움직인다
+order_decay = 2
+support_follow = 0.2
+# 식량이 바닥나면 모든 도시 민심 감소와 병력 이탈 (%)
+famine_support_loss = 10
+famine_desertion = 10
+# 민심이 growth_support 이상이면 인구가 growth_rate(%) 만큼 는다
+growth_support = 60
+growth_rate = 0.5
+
+[domestic]
+cost_gold = 50
+# 농업·상업 증가 = 정치 × 지력 × develop
+develop = 0.00006
+# 치안 증가 = 정치 × order, 민심 증가 = 정치 × order_support (정치 C)
+order = 0.02
+order_support = 0.008
+# 방어(성벽) 증가 = 과학 × 지력 × fortify (과학 C)
+fortify = 0.00006
+# 기술 점수 = 과학 × 지력 × research (과학 A)
+research = 0.0001
+value_max = 999
+
+[conscript]
+gold_per_troop = 0.1
+# 한 번에 뽑을 수 있는 최대 병력 = 인구 × max_ratio × (0.5 + 매력/999 × 0.5) (매력 C)
+max_ratio = 0.01
+# 민심 감소 = support_loss × (뽑은 병력 / 1회 최대) × (1 − 매력/999 × charm_relief) (매력 C)
+support_loss = 8
+charm_relief = 0.75
+# 치안이 이 값 미만이면 징병할 수 없다
+min_order = 20
+
+[recruit]
+cost_gold = 100
+# 성공률 = 매력/999 × charm + 도시 민심/100 × support − 대상 충성도/100 × loyalty (0..1) (매력 A)
+charm = 0.7
+support = 0.2
+loyalty = 0.6
+# 등용·설득된 무장의 충성도 = joined_loyalty + 등용한 무장 매력/999 × joined_charm (매력 B)
+joined_loyalty = 50
+joined_charm = 30
+# 등용에 실패한 대상의 충성도(포로라면 옛 세력에 대한 충성)는 fail_loyalty 만큼 오른다
+fail_loyalty = 3
+
+[loyalty]
+# 매 턴 변화 = (군주 매력/999 − 0.5) × lord_charm + (도시 민심 − 50)/50 × support (매력 B)
+lord_charm = 4
+support = 2
+defeat_penalty = 5
+# 충성도가 이 값 미만이면 매 턴 defect_chance(%) 확률로 떠나 재야가 된다
+defect_below = 30
+defect_chance = 20
+
+[battle]
+# 한 번에 출진할 수 있는 무장 수
+max_officers = 5
+# 공격 배율 = 1 + 상위 3명 공격 원값 평균/999 × officer_attack
+officer_attack = 1.0
+# 수비 배율 = 1 + 상위 3명 방어 원값 평균/1831 × officer_defense
+officer_defense = 1.0
+# 성벽 배율 = 1 + 방어/999 × wall (성벽 안쪽 공방 최대 +50%)
+wall = 0.5
+# 책략 우위: (높은 쪽 최고 책략 − 낮은 쪽 최고 책략)/1998 × strategy 만큼 상대 전투력을 깎는다
+strategy = 0.3
+# 법술 세계: 양쪽 모두 1 + 최고 법술/999 × magic
+magic = 0.3
+magic_worlds = [2, 3]
+# 과학 세계: 공격 측 최고 과학/999 × siege 만큼 성벽 배율의 보너스 부분을 줄인다 (과학 B)
+siege = 0.5
+science_worlds = [1, 4]
+# 각 측 전투력에 곱하는 무작위 폭 (±%)
+spread = 10
+# 승자 손실 = 승자 병력 × winner_loss × min(1, 패자 전투력/승자 전투력), 패자 손실 = 패자 병력 × loser_loss
+winner_loss = 0.3
+loser_loss = 0.6
+# 성을 잃은 수비 무장이 포로가 될 확률(%) = capture × (1 − 내공/999 × stamina_relief)
+capture = 40
+# 패배 측 무장이 부상할 확률(%) = injury × (1 − 내공/999 × stamina_relief), 부상 턴 = injury_turns × (1 − 내공/999 × stamina_relief) 올림
+injury = 30
+injury_turns = 3
+stamina_relief = 0.5
+# 점령 직후 민심 감소
+capture_support_loss = 15
+
+[ai]
+# 예상 전투력이 수비의 attack_ratio 배 이상일 때만 공격한다
+attack_ratio = 1.3
+# 출진 후 도시에 남길 병력 비율
+keep_ratio = 0.3
+# 이 금액 아래로는 등용·기술에 쓰지 않는다
+gold_reserve = 300
+# 전선이 아닌 도시는 병력의 이 비율을 전선 쪽 이웃으로 보낸다
+reinforce_ratio = 0.5
+
+# 기술: 기술 점수가 cost 에 이르면 해금. unlocks 는 전술 전투(M5)에서 쓸 수 있게 되는 병종이다.
+[[tech]]
+id = "crossbow"
+name = "쇠뇌"
+cost = 300
+unlocks = ["crossbow"]
+
+[[tech]]
+id = "heavy_cavalry"
+name = "중장 기병"
+cost = 500
+unlocks = ["heavy_cavalry"]
+
+[[tech]]
+id = "siege"
+name = "공성 병기"
+cost = 800
+unlocks = ["catapult"]

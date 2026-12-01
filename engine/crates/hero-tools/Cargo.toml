@@ -14,6 +14,7 @@ path = "src/main.rs"
 [dependencies]
 hero-core = { path = "../hero-core" }
 hero-import = { path = "../hero-import" }
+sam2ex-strategy = { path = "../sam2ex-strategy" }
 serde_json.workspace = true
 
 [dev-dependencies]

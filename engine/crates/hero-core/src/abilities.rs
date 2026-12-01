@@ -96,7 +96,10 @@ impl Abilities {
     /// Raw defence in sixths (see [`DEFENSE_WEIGHTS_SIXTHS`]); divide by 6 for the value.
     fn defense_raw_sixths(&self) -> i64 {
         let [f, s, i, m] = DEFENSE_WEIGHTS_SIXTHS;
-        f * self.force as i64 + s * self.stamina as i64 + i * self.intel as i64 + m * self.magic as i64
+        f * self.force as i64
+            + s * self.stamina as i64
+            + i * self.intel as i64
+            + m * self.magic as i64
     }
 
     /// Raw defence `무력/2 + 내공/2 + 지력/3 + 법술/2`, rounded down.
@@ -139,10 +142,21 @@ mod tests {
 
     #[test]
     fn extremes_map_to_the_ends_of_the_scale() {
-        assert_eq!(all(0).battle_inputs(), BattleInputs { strength: 0, int: 0, lead: 0 });
+        assert_eq!(
+            all(0).battle_inputs(),
+            BattleInputs {
+                strength: 0,
+                int: 0,
+                lead: 0
+            }
+        );
         assert_eq!(
             all(ABILITY_MAX).battle_inputs(),
-            BattleInputs { strength: 100, int: 100, lead: 100 }
+            BattleInputs {
+                strength: 100,
+                int: 100,
+                lead: 100
+            }
         );
     }
 

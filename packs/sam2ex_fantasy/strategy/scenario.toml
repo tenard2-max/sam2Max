@@ -1,0 +1,69 @@
+# 자동 생성 파일: tools/build_packs.py 로 다시 만든다.
+# 배치되지 않은 이 세계의 무장은 모두 재야(등용 대상)로 시작한다.
+id = "world3_default"
+title = "판타지 세계 기본 시나리오"
+world = 3
+
+[[faction]]
+id = "f01"
+name = "엘포리아 왕국"
+leader = "g0691"
+color = "#c0392b"
+
+[[faction]]
+id = "f02"
+name = "카르단 공국"
+leader = "g0695"
+color = "#2e86c1"
+
+[[faction]]
+id = "f03"
+name = "사헬라 칼리프령"
+leader = "g0697"
+color = "#27ae60"
+
+[[faction]]
+id = "f04"
+name = "루미나 해상연맹"
+leader = "g0701"
+color = "#8e44ad"
+
+[[garrison]]
+city = "W3-001"
+faction = "f01"
+officers = ["g0691"]
+
+[[garrison]]
+city = "W3-002"
+faction = "f01"
+officers = ["g0692"]
+
+[[garrison]]
+city = "W3-026"
+faction = "f02"
+officers = ["g0695"]
+
+[[garrison]]
+city = "W3-027"
+faction = "f02"
+officers = ["g0696"]
+
+[[garrison]]
+city = "W3-051"
+faction = "f03"
+officers = ["g0697"]
+
+[[garrison]]
+city = "W3-052"
+faction = "f03"
+officers = ["g0698"]
+
+[[garrison]]
+city = "W3-076"
+faction = "f04"
+officers = ["g0701"]
+
+[[garrison]]
+city = "W3-077"
+faction = "f04"
+officers = ["g0702"]

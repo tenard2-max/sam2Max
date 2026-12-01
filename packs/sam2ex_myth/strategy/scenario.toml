@@ -1,0 +1,79 @@
+# 자동 생성 파일: tools/build_packs.py 로 다시 만든다.
+# 배치되지 않은 이 세계의 무장은 모두 재야(등용 대상)로 시작한다.
+id = "world2_default"
+title = "신화 세계 기본 시나리오"
+world = 2
+
+[[faction]]
+id = "f01"
+name = "그리스 연합"
+leader = "g0596"
+color = "#c0392b"
+
+[[faction]]
+id = "f02"
+name = "트로이"
+leader = "g0600"
+color = "#2e86c1"
+
+[[faction]]
+id = "f03"
+name = "북유럽 연합"
+leader = "g0667"
+color = "#27ae60"
+
+[[faction]]
+id = "f04"
+name = "동아시아 연합"
+leader = "g0655"
+color = "#8e44ad"
+
+[[garrison]]
+city = "W2-008"
+faction = "f01"
+officers = ["g0596"]
+
+[[garrison]]
+city = "W2-027"
+faction = "f01"
+officers = ["g0592", "g0594", "g0605"]
+
+[[garrison]]
+city = "W2-013"
+faction = "f01"
+officers = ["g0591"]
+
+[[garrison]]
+city = "W2-009"
+faction = "f02"
+officers = ["g0600"]
+
+[[garrison]]
+city = "W2-209"
+faction = "f02"
+officers = ["g0601", "g0602", "g0603"]
+
+[[garrison]]
+city = "W2-031"
+faction = "f03"
+officers = ["g0667"]
+
+[[garrison]]
+city = "W2-034"
+faction = "f03"
+officers = ["g0618", "g0619", "g0620"]
+
+[[garrison]]
+city = "W2-033"
+faction = "f03"
+officers = ["g0621"]
+
+[[garrison]]
+city = "W2-078"
+faction = "f04"
+officers = ["g0655"]
+
+[[garrison]]
+city = "W2-071"
+faction = "f04"
+officers = ["g0650", "g0652", "g0658"]

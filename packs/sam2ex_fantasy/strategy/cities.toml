@@ -1,0 +1,4204 @@
+# 자동 생성 파일: tools/build_packs.py 로 다시 만든다.
+# 판타지 세계 도시 300곳 (개발요건서/cities_all.json). 인구는 만 명, 방어·상업·농업은 0~999.
+# pos(지도 좌표)와 neighbors(인접 도시)는 국가·지역으로 묶어 자동으로 만든 값이다.
+map_size = [1000, 700]
+
+[[city]]
+id = "W3-001"
+name = "서리성"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "모피·사냥"
+population = 18
+farming = 400
+commerce = 406
+defense = 568
+pos = [30, 33]
+neighbors = ["W3-002", "W3-012", "W3-013"]
+
+[[city]]
+id = "W3-002"
+name = "빙하관"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "어업·설탕"
+population = 28
+farming = 400
+commerce = 447
+defense = 596
+pos = [62, 36]
+neighbors = ["W3-001", "W3-003", "W3-013"]
+
+[[city]]
+id = "W3-003"
+name = "은월요새"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "small"
+industry = "목재·교역"
+population = 8
+farming = 250
+commerce = 569
+defense = 755
+pos = [105, 26]
+neighbors = ["W3-002", "W3-004", "W3-014"]
+
+[[city]]
+id = "W3-004"
+name = "눈보라항"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "small"
+industry = "모피·사냥"
+population = 8
+farming = 250
+commerce = 195
+defense = 715
+pos = [169, 31]
+neighbors = ["W3-003", "W3-005", "W3-015"]
+
+[[city]]
+id = "W3-005"
+name = "얼음탑도시"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "목재·교역"
+population = 27
+farming = 400
+commerce = 228
+defense = 696
+pos = [200, 33]
+neighbors = ["W3-004", "W3-006", "W3-016"]
+
+[[city]]
+id = "W3-006"
+name = "하얀숲마을"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "모피·사냥"
+population = 19
+farming = 400
+commerce = 625
+defense = 774
+pos = [248, 19]
+neighbors = ["W3-005", "W3-007", "W3-017"]
+
+[[city]]
+id = "W3-007"
+name = "북풍성"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "모피·사냥"
+population = 26
+farming = 400
+commerce = 129
+defense = 502
+pos = [286, 10]
+neighbors = ["W3-006", "W3-008", "W3-018"]
+
+[[city]]
+id = "W3-008"
+name = "철벽요새"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "모피·사냥"
+population = 24
+farming = 400
+commerce = 415
+defense = 430
+pos = [331, 31]
+neighbors = ["W3-007", "W3-009", "W3-018", "W3-019"]
+
+[[city]]
+id = "W3-009"
+name = "설원왕궁"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "광산·군수"
+population = 19
+farming = 400
+commerce = 531
+defense = 618
+pos = [379, 37]
+neighbors = ["W3-008", "W3-010", "W3-019", "W3-020", "W3-021"]
+
+[[city]]
+id = "W3-010"
+name = "겨울봉"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "small"
+industry = "어업·설탕"
+population = 8
+farming = 250
+commerce = 518
+defense = 532
+pos = [426, 12]
+neighbors = ["W3-009", "W3-011", "W3-021"]
+
+[[city]]
+id = "W3-011"
+name = "빙정"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "목재·교역"
+population = 24
+farming = 400
+commerce = 526
+defense = 359
+pos = [478, 29]
+neighbors = ["W3-010", "W3-022", "W3-051", "W3-062"]
+
+[[city]]
+id = "W3-012"
+name = "서리왕궁"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "small"
+industry = "목재·교역"
+population = 7
+farming = 250
+commerce = 286
+defense = 754
+pos = [18, 74]
+neighbors = ["W3-001", "W3-013", "W3-024"]
+
+[[city]]
+id = "W3-013"
+name = "은빛봉우리"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "모피·사냥"
+population = 22
+farming = 400
+commerce = 592
+defense = 737
+pos = [57, 90]
+neighbors = ["W3-001", "W3-002", "W3-012", "W3-023", "W3-024"]
+
+[[city]]
+id = "W3-014"
+name = "얼음벽"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "목재·교역"
+population = 10
+farming = 400
+commerce = 436
+defense = 489
+pos = [117, 84]
+neighbors = ["W3-003", "W3-015", "W3-025", "W3-101"]
+
+[[city]]
+id = "W3-015"
+name = "설해성"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "어업·설탕"
+population = 12
+farming = 400
+commerce = 463
+defense = 763
+pos = [164, 86]
+neighbors = ["W3-004", "W3-014", "W3-025", "W3-101"]
+
+[[city]]
+id = "W3-016"
+name = "칠흑협곡"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "목재·교역"
+population = 22
+farming = 400
+commerce = 173
+defense = 709
+pos = [216, 80]
+neighbors = ["W3-005", "W3-017", "W3-102", "W3-103"]
+
+[[city]]
+id = "W3-017"
+name = "북극광"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "어업·설탕"
+population = 21
+farming = 400
+commerce = 127
+defense = 405
+pos = [257, 72]
+neighbors = ["W3-006", "W3-016", "W3-018", "W3-103"]
+
+[[city]]
+id = "W3-018"
+name = "얼음항구"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "어업·설탕"
+population = 24
+farming = 400
+commerce = 416
+defense = 441
+pos = [293, 71]
+neighbors = ["W3-007", "W3-008", "W3-017", "W3-104"]
+
+[[city]]
+id = "W3-019"
+name = "빙검도시"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "목재·교역"
+population = 21
+farming = 400
+commerce = 171
+defense = 673
+pos = [353, 76]
+neighbors = ["W3-008", "W3-009", "W3-020", "W3-105"]
+
+[[city]]
+id = "W3-020"
+name = "눈별마을"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "모피·사냥"
+population = 21
+farming = 400
+commerce = 390
+defense = 655
+pos = [374, 88]
+neighbors = ["W3-009", "W3-019", "W3-021", "W3-105", "W3-106"]
+
+[[city]]
+id = "W3-021"
+name = "서리언덕"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "광산·군수"
+population = 15
+farming = 400
+commerce = 249
+defense = 665
+pos = [421, 66]
+neighbors = ["W3-009", "W3-010", "W3-020"]
+
+[[city]]
+id = "W3-022"
+name = "백설기지"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "광산·군수"
+population = 13
+farming = 400
+commerce = 177
+defense = 611
+pos = [478, 64]
+neighbors = ["W3-011", "W3-062", "W3-108"]
+
+[[city]]
+id = "W3-023"
+name = "설영"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "small"
+industry = "광산·군수"
+population = 4
+farming = 250
+commerce = 570
+defense = 756
+pos = [20, 138]
+neighbors = ["W3-013", "W3-024", "W3-109"]
+
+[[city]]
+id = "W3-024"
+name = "늑대골"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "목재·교역"
+population = 23
+farming = 400
+commerce = 582
+defense = 689
+pos = [59, 113]
+neighbors = ["W3-012", "W3-013", "W3-023"]
+
+[[city]]
+id = "W3-025"
+name = "칠흑설원"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "어업·설탕"
+population = 24
+farming = 400
+commerce = 642
+defense = 353
+pos = [127, 116]
+neighbors = ["W3-014", "W3-015", "W3-101"]
+
+[[city]]
+id = "W3-026"
+name = "황야성"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "small"
+industry = "농업·군수"
+population = 3
+farming = 400
+commerce = 143
+defense = 383
+pos = [11, 385]
+neighbors = ["W3-027", "W3-037", "W3-217"]
+
+[[city]]
+id = "W3-027"
+name = "평원왕도"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "대장간·철"
+population = 25
+farming = 400
+commerce = 327
+defense = 618
+pos = [81, 370]
+neighbors = ["W3-026", "W3-028", "W3-038", "W3-218"]
+
+[[city]]
+id = "W3-028"
+name = "기사령"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "직물·교역"
+population = 29
+farming = 400
+commerce = 141
+defense = 594
+pos = [117, 367]
+neighbors = ["W3-027", "W3-029", "W3-219"]
+
+[[city]]
+id = "W3-029"
+name = "금밀밭"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "목축·교역"
+population = 13
+farming = 400
+commerce = 229
+defense = 621
+pos = [162, 389]
+neighbors = ["W3-028", "W3-040", "W3-220"]
+
+[[city]]
+id = "W3-030"
+name = "붉은언덕"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "직물·교역"
+population = 13
+farming = 400
+commerce = 172
+defense = 409
+pos = [217, 378]
+neighbors = ["W3-031", "W3-041", "W3-042", "W3-221"]
+
+[[city]]
+id = "W3-031"
+name = "중원성"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "목축·교역"
+population = 17
+farming = 400
+commerce = 146
+defense = 477
+pos = [254, 371]
+neighbors = ["W3-030", "W3-032", "W3-042", "W3-223"]
+
+[[city]]
+id = "W3-032"
+name = "전쟁관문"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "small"
+industry = "농업·군수"
+population = 8
+farming = 400
+commerce = 195
+defense = 546
+pos = [294, 378]
+neighbors = ["W3-031", "W3-033", "W3-043", "W3-223"]
+
+[[city]]
+id = "W3-033"
+name = "대장간도시"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "농업·군수"
+population = 17
+farming = 550
+commerce = 122
+defense = 432
+pos = [337, 379]
+neighbors = ["W3-032", "W3-034", "W3-043", "W3-044", "W3-224"]
+
+[[city]]
+id = "W3-034"
+name = "평화성"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "대장간·철"
+population = 18
+farming = 400
+commerce = 301
+defense = 383
+pos = [384, 365]
+neighbors = ["W3-033", "W3-224", "W3-225"]
+
+[[city]]
+id = "W3-035"
+name = "청동탑"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "대장간·철"
+population = 29
+farming = 400
+commerce = 581
+defense = 483
+pos = [434, 384]
+neighbors = ["W3-036", "W3-046", "W3-047"]
+
+[[city]]
+id = "W3-036"
+name = "바람시장"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "small"
+industry = "목축·교역"
+population = 3
+farming = 250
+commerce = 244
+defense = 762
+pos = [477, 361]
+neighbors = ["W3-035", "W3-047", "W3-076"]
+
+[[city]]
+id = "W3-037"
+name = "초원요새"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "small"
+industry = "직물·교역"
+population = 7
+farming = 250
+commerce = 542
+defense = 493
+pos = [14, 413]
+neighbors = ["W3-026", "W3-038", "W3-048"]
+
+[[city]]
+id = "W3-038"
+name = "황금목장"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "small"
+industry = "직물·교역"
+population = 8
+farming = 250
+commerce = 495
+defense = 572
+pos = [80, 426]
+neighbors = ["W3-027", "W3-037", "W3-039", "W3-049"]
+
+[[city]]
+id = "W3-039"
+name = "철문도시"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "대장간·철"
+population = 23
+farming = 400
+commerce = 315
+defense = 621
+pos = [111, 435]
+neighbors = ["W3-038", "W3-040", "W3-050"]
+
+[[city]]
+id = "W3-040"
+name = "강변주"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "대장간·철"
+population = 29
+farming = 400
+commerce = 213
+defense = 357
+pos = [168, 426]
+neighbors = ["W3-029", "W3-039", "W3-041", "W3-126"]
+
+[[city]]
+id = "W3-041"
+name = "방패령"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "직물·교역"
+population = 13
+farming = 400
+commerce = 251
+defense = 522
+pos = [201, 427]
+neighbors = ["W3-030", "W3-040", "W3-042", "W3-126", "W3-127"]
+
+[[city]]
+id = "W3-042"
+name = "말발굽성"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "농업·군수"
+population = 18
+farming = 550
+commerce = 265
+defense = 435
+pos = [244, 425]
+neighbors = ["W3-030", "W3-031", "W3-041"]
+
+[[city]]
+id = "W3-043"
+name = "은하도"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "대장간·철"
+population = 10
+farming = 400
+commerce = 318
+defense = 773
+pos = [307, 431]
+neighbors = ["W3-032", "W3-033", "W3-044"]
+
+[[city]]
+id = "W3-044"
+name = "석탑시"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "small"
+industry = "직물·교역"
+population = 9
+farming = 250
+commerce = 525
+defense = 365
+pos = [354, 424]
+neighbors = ["W3-033", "W3-043", "W3-045"]
+
+[[city]]
+id = "W3-045"
+name = "고원마을"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "대장간·철"
+population = 12
+farming = 400
+commerce = 565
+defense = 482
+pos = [381, 427]
+neighbors = ["W3-044", "W3-046", "W3-131"]
+
+[[city]]
+id = "W3-046"
+name = "노을평원"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "농업·군수"
+population = 11
+farming = 550
+commerce = 334
+defense = 452
+pos = [429, 432]
+neighbors = ["W3-035", "W3-045", "W3-047", "W3-132"]
+
+[[city]]
+id = "W3-047"
+name = "사자골"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "small"
+industry = "목축·교역"
+population = 8
+farming = 250
+commerce = 636
+defense = 430
+pos = [468, 420]
+neighbors = ["W3-035", "W3-036", "W3-046", "W3-087"]
+
+[[city]]
+id = "W3-048"
+name = "검은다리"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "농업·군수"
+population = 12
+farming = 550
+commerce = 550
+defense = 354
+pos = [28, 470]
+neighbors = ["W3-037", "W3-049", "W3-134"]
+
+[[city]]
+id = "W3-049"
+name = "철광읍"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "small"
+industry = "목축·교역"
+population = 3
+farming = 250
+commerce = 187
+defense = 624
+pos = [67, 474]
+neighbors = ["W3-038", "W3-048", "W3-050", "W3-135"]
+
+[[city]]
+id = "W3-050"
+name = "북벌성"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "목축·교역"
+population = 12
+farming = 400
+commerce = 619
+defense = 566
+pos = [101, 480]
+neighbors = ["W3-039", "W3-049", "W3-135", "W3-136"]
+
+[[city]]
+id = "W3-051"
+name = "모래왕궁"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "대상·교역"
+population = 14
+farming = 400
+commerce = 162
+defense = 588
+pos = [532, 23]
+neighbors = ["W3-011", "W3-052", "W3-062"]
+
+[[city]]
+id = "W3-052"
+name = "오아시스도시"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "대상·교역"
+population = 26
+farming = 400
+commerce = 532
+defense = 626
+pos = [575, 23]
+neighbors = ["W3-051", "W3-053", "W3-063"]
+
+[[city]]
+id = "W3-053"
+name = "열사성"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "대상·교역"
+population = 26
+farming = 400
+commerce = 176
+defense = 599
+pos = [626, 22]
+neighbors = ["W3-052", "W3-054", "W3-065"]
+
+[[city]]
+id = "W3-054"
+name = "붉은사막항"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "교역·향신료"
+population = 18
+farming = 400
+commerce = 523
+defense = 732
+pos = [671, 27]
+neighbors = ["W3-053", "W3-055", "W3-065"]
+
+[[city]]
+id = "W3-055"
+name = "상인길"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "연금·보석"
+population = 26
+farming = 400
+commerce = 547
+defense = 671
+pos = [705, 19]
+neighbors = ["W3-054", "W3-056", "W3-066"]
+
+[[city]]
+id = "W3-056"
+name = "황금탑"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "교역·향신료"
+population = 20
+farming = 400
+commerce = 623
+defense = 533
+pos = [759, 23]
+neighbors = ["W3-055", "W3-057", "W3-067"]
+
+[[city]]
+id = "W3-057"
+name = "사구마을"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "small"
+industry = "오아시스 농업"
+population = 3
+farming = 400
+commerce = 287
+defense = 696
+pos = [787, 30]
+neighbors = ["W3-056", "W3-058", "W3-068"]
+
+[[city]]
+id = "W3-058"
+name = "별빛사원"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "small"
+industry = "연금·보석"
+population = 8
+farming = 250
+commerce = 624
+defense = 691
+pos = [829, 25]
+neighbors = ["W3-057", "W3-068", "W3-069"]
+
+[[city]]
+id = "W3-059"
+name = "독수리성"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "오아시스 농업"
+population = 16
+farming = 550
+commerce = 502
+defense = 769
+pos = [894, 16]
+neighbors = ["W3-060", "W3-070", "W3-071"]
+
+[[city]]
+id = "W3-060"
+name = "태양신전"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "오아시스 농업"
+population = 20
+farming = 550
+commerce = 587
+defense = 383
+pos = [942, 14]
+neighbors = ["W3-059", "W3-061", "W3-071"]
+
+[[city]]
+id = "W3-061"
+name = "유리모래"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "오아시스 농업"
+population = 12
+farming = 550
+commerce = 219
+defense = 563
+pos = [985, 22]
+neighbors = ["W3-060", "W3-071", "W3-072"]
+
+[[city]]
+id = "W3-062"
+name = "낙타역"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "교역·향신료"
+population = 21
+farming = 400
+commerce = 471
+defense = 753
+pos = [522, 61]
+neighbors = ["W3-011", "W3-022", "W3-051", "W3-063"]
+
+[[city]]
+id = "W3-063"
+name = "신기루도시"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "small"
+industry = "연금·보석"
+population = 9
+farming = 250
+commerce = 145
+defense = 621
+pos = [571, 71]
+neighbors = ["W3-052", "W3-062", "W3-064"]
+
+[[city]]
+id = "W3-064"
+name = "석양상단"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "교역·향신료"
+population = 18
+farming = 400
+commerce = 349
+defense = 444
+pos = [613, 87]
+neighbors = ["W3-063", "W3-065", "W3-075"]
+
+[[city]]
+id = "W3-065"
+name = "불꽃사막"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "연금·보석"
+population = 26
+farming = 400
+commerce = 274
+defense = 474
+pos = [661, 70]
+neighbors = ["W3-053", "W3-054", "W3-064", "W3-066"]
+
+[[city]]
+id = "W3-066"
+name = "금모래항"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "교역·향신료"
+population = 16
+farming = 400
+commerce = 565
+defense = 471
+pos = [696, 84]
+neighbors = ["W3-055", "W3-065", "W3-067", "W3-152"]
+
+[[city]]
+id = "W3-067"
+name = "사막수도"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "오아시스 농업"
+population = 13
+farming = 550
+commerce = 273
+defense = 632
+pos = [747, 80]
+neighbors = ["W3-056", "W3-066", "W3-153"]
+
+[[city]]
+id = "W3-068"
+name = "검은오아시스"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "대상·교역"
+population = 11
+farming = 400
+commerce = 343
+defense = 407
+pos = [804, 65]
+neighbors = ["W3-057", "W3-058", "W3-069"]
+
+[[city]]
+id = "W3-069"
+name = "열풍관"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "small"
+industry = "연금·보석"
+population = 4
+farming = 250
+commerce = 374
+defense = 428
+pos = [852, 83]
+neighbors = ["W3-058", "W3-068", "W3-070", "W3-155"]
+
+[[city]]
+id = "W3-070"
+name = "해골협곡"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "대상·교역"
+population = 26
+farming = 400
+commerce = 503
+defense = 430
+pos = [881, 68]
+neighbors = ["W3-059", "W3-069", "W3-071"]
+
+[[city]]
+id = "W3-071"
+name = "소금호수"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "대상·교역"
+population = 10
+farming = 400
+commerce = 383
+defense = 500
+pos = [933, 63]
+neighbors = ["W3-059", "W3-060", "W3-061", "W3-070", "W3-072", "W3-157"]
+
+[[city]]
+id = "W3-072"
+name = "바람기둥"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "small"
+industry = "교역·향신료"
+population = 9
+farming = 250
+commerce = 363
+defense = 553
+pos = [989, 80]
+neighbors = ["W3-061", "W3-071", "W3-158"]
+
+[[city]]
+id = "W3-073"
+name = "사원도시"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "연금·보석"
+population = 28
+farming = 400
+commerce = 185
+defense = 445
+pos = [531, 129]
+neighbors = ["W3-074", "W3-108", "W3-159"]
+
+[[city]]
+id = "W3-074"
+name = "은빛사막"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "오아시스 농업"
+population = 12
+farming = 550
+commerce = 413
+defense = 640
+pos = [581, 139]
+neighbors = ["W3-073", "W3-075", "W3-160", "W3-161"]
+
+[[city]]
+id = "W3-075"
+name = "탑사헬"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "small"
+industry = "오아시스 농업"
+population = 7
+farming = 400
+commerce = 294
+defense = 634
+pos = [609, 132]
+neighbors = ["W3-064", "W3-074", "W3-151", "W3-161"]
+
+[[city]]
+id = "W3-076"
+name = "해안성"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "진주·염전"
+population = 21
+farming = 400
+commerce = 355
+defense = 557
+pos = [514, 375]
+neighbors = ["W3-036", "W3-087", "W3-267"]
+
+[[city]]
+id = "W3-077"
+name = "진주항"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "항구·상업"
+population = 17
+farming = 400
+commerce = 234
+defense = 587
+pos = [573, 370]
+neighbors = ["W3-078", "W3-088", "W3-268"]
+
+[[city]]
+id = "W3-078"
+name = "등대도시"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "해상교역"
+population = 19
+farming = 400
+commerce = 291
+defense = 424
+pos = [608, 372]
+neighbors = ["W3-077", "W3-089", "W3-269"]
+
+[[city]]
+id = "W3-079"
+name = "산호마을"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "어업·조선"
+population = 12
+farming = 400
+commerce = 475
+defense = 668
+pos = [663, 379]
+neighbors = ["W3-080", "W3-090", "W3-270"]
+
+[[city]]
+id = "W3-080"
+name = "파도성"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "해상교역"
+population = 27
+farming = 400
+commerce = 425
+defense = 522
+pos = [701, 366]
+neighbors = ["W3-079", "W3-081", "W3-091", "W3-271"]
+
+[[city]]
+id = "W3-081"
+name = "자유항"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "large"
+industry = "진주·염전"
+population = 30
+farming = 600
+commerce = 514
+defense = 554
+pos = [755, 371]
+neighbors = ["W3-080", "W3-082", "W3-272"]
+
+[[city]]
+id = "W3-082"
+name = "조개만"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "어업·조선"
+population = 29
+farming = 400
+commerce = 339
+defense = 647
+pos = [787, 379]
+neighbors = ["W3-081", "W3-092", "W3-093"]
+
+[[city]]
+id = "W3-083"
+name = "물결시장"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "large"
+industry = "어업·조선"
+population = 30
+farming = 600
+commerce = 649
+defense = 414
+pos = [850, 379]
+neighbors = ["W3-084", "W3-094", "W3-095"]
+
+[[city]]
+id = "W3-084"
+name = "돛의도시"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "항구·상업"
+population = 23
+farming = 400
+commerce = 465
+defense = 608
+pos = [890, 365]
+neighbors = ["W3-083", "W3-085", "W3-095", "W3-275"]
+
+[[city]]
+id = "W3-085"
+name = "바다요새"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "small"
+industry = "진주·염전"
+population = 9
+farming = 250
+commerce = 419
+defense = 617
+pos = [939, 374]
+neighbors = ["W3-084", "W3-086", "W3-096"]
+
+[[city]]
+id = "W3-086"
+name = "은빛만"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "해상교역"
+population = 13
+farming = 400
+commerce = 392
+defense = 646
+pos = [967, 384]
+neighbors = ["W3-085", "W3-096", "W3-097"]
+
+[[city]]
+id = "W3-087"
+name = "해무섬성"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "해상교역"
+population = 20
+farming = 400
+commerce = 305
+defense = 558
+pos = [522, 420]
+neighbors = ["W3-047", "W3-076", "W3-088", "W3-098"]
+
+[[city]]
+id = "W3-088"
+name = "청록항"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "항구·상업"
+population = 29
+farming = 400
+commerce = 613
+defense = 694
+pos = [571, 427]
+neighbors = ["W3-077", "W3-087", "W3-089", "W3-099"]
+
+[[city]]
+id = "W3-089"
+name = "청어마을"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "진주·염전"
+population = 15
+farming = 400
+commerce = 481
+defense = 422
+pos = [603, 419]
+neighbors = ["W3-078", "W3-088", "W3-090", "W3-099"]
+
+[[city]]
+id = "W3-090"
+name = "용골항"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "해상교역"
+population = 12
+farming = 400
+commerce = 583
+defense = 618
+pos = [662, 412]
+neighbors = ["W3-079", "W3-089", "W3-091"]
+
+[[city]]
+id = "W3-091"
+name = "해돋이도시"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "해상교역"
+population = 25
+farming = 400
+commerce = 284
+defense = 713
+pos = [709, 411]
+neighbors = ["W3-080", "W3-090", "W3-092"]
+
+[[city]]
+id = "W3-092"
+name = "나침반항"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "해상교역"
+population = 14
+farming = 400
+commerce = 162
+defense = 590
+pos = [758, 433]
+neighbors = ["W3-082", "W3-091", "W3-093", "W3-179"]
+
+[[city]]
+id = "W3-093"
+name = "소금항구"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "어업·조선"
+population = 23
+farming = 400
+commerce = 510
+defense = 457
+pos = [803, 416]
+neighbors = ["W3-082", "W3-092", "W3-094", "W3-179"]
+
+[[city]]
+id = "W3-094"
+name = "파랑등"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "어업·조선"
+population = 16
+farming = 400
+commerce = 546
+defense = 648
+pos = [854, 412]
+neighbors = ["W3-083", "W3-093", "W3-095"]
+
+[[city]]
+id = "W3-095"
+name = "해적항"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "large"
+industry = "진주·염전"
+population = 30
+farming = 600
+commerce = 481
+defense = 599
+pos = [877, 422]
+neighbors = ["W3-083", "W3-084", "W3-094"]
+
+[[city]]
+id = "W3-096"
+name = "수정만"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "항구·상업"
+population = 11
+farming = 400
+commerce = 629
+defense = 438
+pos = [937, 427]
+neighbors = ["W3-085", "W3-086", "W3-097"]
+
+[[city]]
+id = "W3-097"
+name = "산호섬"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "small"
+industry = "어업·조선"
+population = 7
+farming = 250
+commerce = 384
+defense = 574
+pos = [981, 418]
+neighbors = ["W3-086", "W3-096", "W3-183"]
+
+[[city]]
+id = "W3-098"
+name = "바람항"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "해상교역"
+population = 21
+farming = 400
+commerce = 322
+defense = 616
+pos = [509, 462]
+neighbors = ["W3-087", "W3-133", "W3-184"]
+
+[[city]]
+id = "W3-099"
+name = "파도탑"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "small"
+industry = "어업·조선"
+population = 3
+farming = 250
+commerce = 256
+defense = 445
+pos = [578, 465]
+neighbors = ["W3-088", "W3-089", "W3-100"]
+
+[[city]]
+id = "W3-100"
+name = "남풍항"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "어업·조선"
+population = 19
+farming = 400
+commerce = 586
+defense = 758
+pos = [605, 485]
+neighbors = ["W3-099", "W3-176", "W3-186"]
+
+[[city]]
+id = "W3-101"
+name = "백설관문"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "어업·설탕"
+population = 29
+farming = 400
+commerce = 547
+defense = 399
+pos = [161, 112]
+neighbors = ["W3-014", "W3-015", "W3-025", "W3-102"]
+
+[[city]]
+id = "W3-102"
+name = "얼음호수도시"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "목재·교역"
+population = 15
+farming = 400
+commerce = 586
+defense = 631
+pos = [205, 118]
+neighbors = ["W3-016", "W3-101", "W3-103"]
+
+[[city]]
+id = "W3-103"
+name = "새벽빙벽"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "어업·설탕"
+population = 16
+farming = 400
+commerce = 295
+defense = 672
+pos = [242, 125]
+neighbors = ["W3-016", "W3-017", "W3-102", "W3-104"]
+
+[[city]]
+id = "W3-104"
+name = "늑대성채"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "small"
+industry = "어업·설탕"
+population = 3
+farming = 250
+commerce = 609
+defense = 668
+pos = [297, 116]
+neighbors = ["W3-018", "W3-103", "W3-115"]
+
+[[city]]
+id = "W3-105"
+name = "서리협곡"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "small"
+industry = "광산·군수"
+population = 8
+farming = 250
+commerce = 386
+defense = 738
+pos = [353, 111]
+neighbors = ["W3-019", "W3-020", "W3-106"]
+
+[[city]]
+id = "W3-106"
+name = "은실마을"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "모피·사냥"
+population = 18
+farming = 400
+commerce = 274
+defense = 771
+pos = [382, 140]
+neighbors = ["W3-020", "W3-105", "W3-117"]
+
+[[city]]
+id = "W3-107"
+name = "빙하왕릉"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "어업·설탕"
+population = 27
+farming = 400
+commerce = 274
+defense = 350
+pos = [445, 132]
+neighbors = ["W3-108", "W3-118", "W3-119"]
+
+[[city]]
+id = "W3-108"
+name = "북극요새"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "목재·교역"
+population = 23
+farming = 400
+commerce = 391
+defense = 576
+pos = [474, 117]
+neighbors = ["W3-022", "W3-073", "W3-107"]
+
+[[city]]
+id = "W3-109"
+name = "설화성"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "목재·교역"
+population = 24
+farming = 400
+commerce = 240
+defense = 621
+pos = [24, 186]
+neighbors = ["W3-023", "W3-110", "W3-120"]
+
+[[city]]
+id = "W3-110"
+name = "겨울항"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "모피·사냥"
+population = 22
+farming = 400
+commerce = 440
+defense = 639
+pos = [79, 185]
+neighbors = ["W3-109", "W3-111", "W3-121", "W3-122"]
+
+[[city]]
+id = "W3-111"
+name = "눈꽃광장"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "목재·교역"
+population = 12
+farming = 400
+commerce = 351
+defense = 635
+pos = [110, 190]
+neighbors = ["W3-110", "W3-121", "W3-122"]
+
+[[city]]
+id = "W3-112"
+name = "얼음숲"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "광산·군수"
+population = 12
+farming = 400
+commerce = 283
+defense = 748
+pos = [171, 184]
+neighbors = ["W3-113", "W3-123", "W3-124"]
+
+[[city]]
+id = "W3-113"
+name = "칼날봉"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "광산·군수"
+population = 16
+farming = 400
+commerce = 557
+defense = 769
+pos = [213, 180]
+neighbors = ["W3-112", "W3-114", "W3-124"]
+
+[[city]]
+id = "W3-114"
+name = "빙결탑"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "광산·군수"
+population = 10
+farming = 400
+commerce = 351
+defense = 583
+pos = [256, 180]
+neighbors = ["W3-113", "W3-115", "W3-125"]
+
+[[city]]
+id = "W3-115"
+name = "백은왕관"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "small"
+industry = "목재·교역"
+population = 9
+farming = 250
+commerce = 358
+defense = 376
+pos = [309, 164]
+neighbors = ["W3-104", "W3-114", "W3-116"]
+
+[[city]]
+id = "W3-116"
+name = "서리샘"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "small"
+industry = "어업·설탕"
+population = 7
+farming = 250
+commerce = 454
+defense = 705
+pos = [329, 182]
+neighbors = ["W3-115", "W3-201", "W3-202"]
+
+[[city]]
+id = "W3-117"
+name = "시린계곡"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "광산·군수"
+population = 26
+farming = 400
+commerce = 311
+defense = 587
+pos = [399, 174]
+neighbors = ["W3-106", "W3-118", "W3-203"]
+
+[[city]]
+id = "W3-118"
+name = "눈보라요새"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "모피·사냥"
+population = 24
+farming = 400
+commerce = 201
+defense = 441
+pos = [433, 185]
+neighbors = ["W3-107", "W3-117", "W3-119", "W3-203", "W3-204"]
+
+[[city]]
+id = "W3-119"
+name = "고요한설원"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "small"
+industry = "어업·설탕"
+population = 9
+farming = 250
+commerce = 640
+defense = 621
+pos = [465, 187]
+neighbors = ["W3-107", "W3-118", "W3-204", "W3-205"]
+
+[[city]]
+id = "W3-120"
+name = "은빛호반"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "large"
+industry = "목재·교역"
+population = 30
+farming = 600
+commerce = 478
+defense = 658
+pos = [28, 239]
+neighbors = ["W3-109", "W3-121", "W3-206", "W3-207"]
+
+[[city]]
+id = "W3-121"
+name = "설령도시"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "small"
+industry = "모피·사냥"
+population = 7
+farming = 250
+commerce = 266
+defense = 414
+pos = [71, 235]
+neighbors = ["W3-110", "W3-111", "W3-120", "W3-122", "W3-207"]
+
+[[city]]
+id = "W3-122"
+name = "북두성"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "어업·설탕"
+population = 25
+farming = 400
+commerce = 142
+defense = 631
+pos = [105, 227]
+neighbors = ["W3-110", "W3-111", "W3-121"]
+
+[[city]]
+id = "W3-123"
+name = "얼음왕좌"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "어업·설탕"
+population = 21
+farming = 400
+commerce = 240
+defense = 738
+pos = [166, 235]
+neighbors = ["W3-112", "W3-124", "W3-209"]
+
+[[city]]
+id = "W3-124"
+name = "빙벽항"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "어업·설탕"
+population = 22
+farming = 400
+commerce = 553
+defense = 423
+pos = [209, 218]
+neighbors = ["W3-112", "W3-113", "W3-123", "W3-125"]
+
+[[city]]
+id = "W3-125"
+name = "서리성채"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "small"
+industry = "광산·군수"
+population = 3
+farming = 250
+commerce = 543
+defense = 551
+pos = [252, 232]
+neighbors = ["W3-114", "W3-124", "W3-201", "W3-212"]
+
+[[city]]
+id = "W3-126"
+name = "장벽도시"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "목축·교역"
+population = 29
+farming = 400
+commerce = 282
+defense = 532
+pos = [163, 471]
+neighbors = ["W3-040", "W3-041", "W3-127"]
+
+[[city]]
+id = "W3-127"
+name = "바람언덕"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "목축·교역"
+population = 10
+farming = 400
+commerce = 150
+defense = 534
+pos = [198, 475]
+neighbors = ["W3-041", "W3-126", "W3-128", "W3-138"]
+
+[[city]]
+id = "W3-128"
+name = "황금밭성"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "small"
+industry = "직물·교역"
+population = 3
+farming = 250
+commerce = 518
+defense = 643
+pos = [237, 488]
+neighbors = ["W3-127", "W3-129", "W3-139"]
+
+[[city]]
+id = "W3-129"
+name = "철교읍"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "직물·교역"
+population = 12
+farming = 400
+commerce = 435
+defense = 616
+pos = [282, 490]
+neighbors = ["W3-128", "W3-139", "W3-140"]
+
+[[city]]
+id = "W3-130"
+name = "전차요새"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "목축·교역"
+population = 17
+farming = 400
+commerce = 650
+defense = 483
+pos = [338, 489]
+neighbors = ["W3-131", "W3-140", "W3-141"]
+
+[[city]]
+id = "W3-131"
+name = "평원사원"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "small"
+industry = "농업·군수"
+population = 7
+farming = 400
+commerce = 177
+defense = 386
+pos = [386, 479]
+neighbors = ["W3-045", "W3-130", "W3-132", "W3-142"]
+
+[[city]]
+id = "W3-132"
+name = "청산성"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "small"
+industry = "목축·교역"
+population = 5
+farming = 250
+commerce = 404
+defense = 362
+pos = [432, 474]
+neighbors = ["W3-046", "W3-131", "W3-133", "W3-143"]
+
+[[city]]
+id = "W3-133"
+name = "말발굽항"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "small"
+industry = "대장간·철"
+population = 3
+farming = 250
+commerce = 585
+defense = 633
+pos = [489, 477]
+neighbors = ["W3-098", "W3-132", "W3-184"]
+
+[[city]]
+id = "W3-134"
+name = "강마루"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "목축·교역"
+population = 26
+farming = 400
+commerce = 261
+defense = 672
+pos = [14, 518]
+neighbors = ["W3-048", "W3-135", "W3-145"]
+
+[[city]]
+id = "W3-135"
+name = "석수도시"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "대장간·철"
+population = 21
+farming = 400
+commerce = 122
+defense = 679
+pos = [79, 513]
+neighbors = ["W3-049", "W3-050", "W3-134", "W3-136", "W3-146"]
+
+[[city]]
+id = "W3-136"
+name = "대풍관"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "직물·교역"
+population = 26
+farming = 400
+commerce = 228
+defense = 530
+pos = [125, 515]
+neighbors = ["W3-050", "W3-135", "W3-137"]
+
+[[city]]
+id = "W3-137"
+name = "노란들판"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "목축·교역"
+population = 21
+farming = 400
+commerce = 351
+defense = 737
+pos = [154, 533]
+neighbors = ["W3-136", "W3-138", "W3-147", "W3-148"]
+
+[[city]]
+id = "W3-138"
+name = "혈전성"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "대장간·철"
+population = 28
+farming = 400
+commerce = 441
+defense = 366
+pos = [191, 528]
+neighbors = ["W3-127", "W3-137", "W3-148"]
+
+[[city]]
+id = "W3-139"
+name = "기마촌"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "직물·교역"
+population = 20
+farming = 400
+commerce = 392
+defense = 444
+pos = [254, 513]
+neighbors = ["W3-128", "W3-129", "W3-140"]
+
+[[city]]
+id = "W3-140"
+name = "용문요새"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "직물·교역"
+population = 28
+farming = 400
+commerce = 374
+defense = 353
+pos = [304, 521]
+neighbors = ["W3-129", "W3-130", "W3-139", "W3-141", "W3-226"]
+
+[[city]]
+id = "W3-141"
+name = "검은평원"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "목축·교역"
+population = 28
+farming = 400
+commerce = 368
+defense = 522
+pos = [337, 511]
+neighbors = ["W3-130", "W3-140", "W3-142"]
+
+[[city]]
+id = "W3-142"
+name = "전승탑"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "직물·교역"
+population = 11
+farming = 400
+commerce = 517
+defense = 477
+pos = [377, 532]
+neighbors = ["W3-131", "W3-141", "W3-143", "W3-228"]
+
+[[city]]
+id = "W3-143"
+name = "백마성"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "대장간·철"
+population = 10
+farming = 400
+commerce = 540
+defense = 428
+pos = [426, 519]
+neighbors = ["W3-132", "W3-142", "W3-229"]
+
+[[city]]
+id = "W3-144"
+name = "강나루읍"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "농업·군수"
+population = 22
+farming = 550
+commerce = 448
+defense = 610
+pos = [476, 538]
+neighbors = ["W3-184", "W3-229", "W3-230"]
+
+[[city]]
+id = "W3-145"
+name = "명장성"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "대장간·철"
+population = 17
+farming = 400
+commerce = 417
+defense = 721
+pos = [9, 572]
+neighbors = ["W3-134", "W3-146", "W3-231"]
+
+[[city]]
+id = "W3-146"
+name = "황토마을"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "small"
+industry = "목축·교역"
+population = 6
+farming = 250
+commerce = 647
+defense = 470
+pos = [79, 575]
+neighbors = ["W3-135", "W3-145", "W3-147", "W3-233"]
+
+[[city]]
+id = "W3-147"
+name = "호루라기성"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "목축·교역"
+population = 17
+farming = 400
+commerce = 595
+defense = 514
+pos = [121, 567]
+neighbors = ["W3-137", "W3-146", "W3-148"]
+
+[[city]]
+id = "W3-148"
+name = "달빛평원"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "대장간·철"
+population = 17
+farming = 400
+commerce = 344
+defense = 603
+pos = [155, 561]
+neighbors = ["W3-137", "W3-138", "W3-147", "W3-234"]
+
+[[city]]
+id = "W3-149"
+name = "사냥터읍"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "농업·군수"
+population = 10
+farming = 550
+commerce = 433
+defense = 407
+pos = [217, 588]
+neighbors = ["W3-150", "W3-235", "W3-236"]
+
+[[city]]
+id = "W3-150"
+name = "북풍진"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "small"
+industry = "직물·교역"
+population = 5
+farming = 250
+commerce = 440
+defense = 728
+pos = [245, 578]
+neighbors = ["W3-149", "W3-226", "W3-236"]
+
+[[city]]
+id = "W3-151"
+name = "붉은사원"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "교역·향신료"
+population = 21
+farming = 400
+commerce = 189
+defense = 547
+pos = [666, 135]
+neighbors = ["W3-075", "W3-152", "W3-162"]
+
+[[city]]
+id = "W3-152"
+name = "열매항"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "대상·교역"
+population = 18
+farming = 400
+commerce = 563
+defense = 468
+pos = [697, 137]
+neighbors = ["W3-066", "W3-151", "W3-153", "W3-162", "W3-163"]
+
+[[city]]
+id = "W3-153"
+name = "석양사막성"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "연금·보석"
+population = 24
+farming = 400
+commerce = 430
+defense = 547
+pos = [748, 122]
+neighbors = ["W3-067", "W3-152", "W3-154"]
+
+[[city]]
+id = "W3-154"
+name = "사구탑"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "대상·교역"
+population = 18
+farming = 400
+commerce = 504
+defense = 690
+pos = [787, 133]
+neighbors = ["W3-153", "W3-164", "W3-165"]
+
+[[city]]
+id = "W3-155"
+name = "금빛낙타역"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "오아시스 농업"
+population = 22
+farming = 550
+commerce = 171
+defense = 670
+pos = [843, 120]
+neighbors = ["W3-069", "W3-156", "W3-166"]
+
+[[city]]
+id = "W3-156"
+name = "열풍골짜기"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "오아시스 농업"
+population = 13
+farming = 550
+commerce = 427
+defense = 740
+pos = [873, 140]
+neighbors = ["W3-155", "W3-157", "W3-166", "W3-167"]
+
+[[city]]
+id = "W3-157"
+name = "달빛오아시스"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "대상·교역"
+population = 21
+farming = 400
+commerce = 456
+defense = 588
+pos = [926, 122]
+neighbors = ["W3-071", "W3-156", "W3-158"]
+
+[[city]]
+id = "W3-158"
+name = "사막사원"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "연금·보석"
+population = 18
+farming = 400
+commerce = 398
+defense = 582
+pos = [983, 113]
+neighbors = ["W3-072", "W3-157", "W3-169"]
+
+[[city]]
+id = "W3-159"
+name = "쌍탑도시"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "교역·향신료"
+population = 21
+farming = 400
+commerce = 627
+defense = 637
+pos = [529, 170]
+neighbors = ["W3-073", "W3-160", "W3-170"]
+
+[[city]]
+id = "W3-160"
+name = "은모래성"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "대상·교역"
+population = 26
+farming = 400
+commerce = 491
+defense = 695
+pos = [579, 179]
+neighbors = ["W3-074", "W3-159", "W3-161", "W3-171"]
+
+[[city]]
+id = "W3-161"
+name = "메마른우물"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "교역·향신료"
+population = 24
+farming = 400
+commerce = 358
+defense = 568
+pos = [608, 163]
+neighbors = ["W3-074", "W3-075", "W3-160"]
+
+[[city]]
+id = "W3-162"
+name = "태양항"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "대상·교역"
+population = 21
+farming = 400
+commerce = 442
+defense = 521
+pos = [662, 168]
+neighbors = ["W3-151", "W3-152", "W3-163"]
+
+[[city]]
+id = "W3-163"
+name = "모래무덤"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "대상·교역"
+population = 15
+farming = 400
+commerce = 324
+defense = 358
+pos = [711, 179]
+neighbors = ["W3-152", "W3-162", "W3-164"]
+
+[[city]]
+id = "W3-164"
+name = "사헬테라"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "small"
+industry = "교역·향신료"
+population = 5
+farming = 250
+commerce = 526
+defense = 701
+pos = [763, 180]
+neighbors = ["W3-154", "W3-163", "W3-165"]
+
+[[city]]
+id = "W3-165"
+name = "잿빛사구"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "오아시스 농업"
+population = 21
+farming = 550
+commerce = 230
+defense = 484
+pos = [794, 183]
+neighbors = ["W3-154", "W3-164", "W3-166", "W3-251"]
+
+[[city]]
+id = "W3-166"
+name = "바람골짜기"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "대상·교역"
+population = 29
+farming = 400
+commerce = 649
+defense = 514
+pos = [832, 170]
+neighbors = ["W3-155", "W3-156", "W3-165"]
+
+[[city]]
+id = "W3-167"
+name = "신비의샘"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "small"
+industry = "오아시스 농업"
+population = 9
+farming = 400
+commerce = 534
+defense = 626
+pos = [891, 182]
+neighbors = ["W3-156", "W3-168", "W3-253"]
+
+[[city]]
+id = "W3-168"
+name = "유황호수"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "대상·교역"
+population = 20
+farming = 400
+commerce = 519
+defense = 683
+pos = [932, 187]
+neighbors = ["W3-167", "W3-169", "W3-254"]
+
+[[city]]
+id = "W3-169"
+name = "물방울마을"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "small"
+industry = "대상·교역"
+population = 8
+farming = 250
+commerce = 224
+defense = 502
+pos = [967, 171]
+neighbors = ["W3-158", "W3-168", "W3-254", "W3-255"]
+
+[[city]]
+id = "W3-170"
+name = "황혼사막"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "오아시스 농업"
+population = 19
+farming = 550
+commerce = 595
+defense = 703
+pos = [522, 221]
+neighbors = ["W3-159", "W3-171", "W3-205"]
+
+[[city]]
+id = "W3-171"
+name = "별의도시"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "오아시스 농업"
+population = 11
+farming = 550
+commerce = 364
+defense = 743
+pos = [572, 216]
+neighbors = ["W3-160", "W3-170", "W3-172"]
+
+[[city]]
+id = "W3-172"
+name = "오렌지협곡"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "small"
+industry = "연금·보석"
+population = 5
+farming = 250
+commerce = 590
+defense = 707
+pos = [619, 222]
+neighbors = ["W3-171", "W3-173", "W3-258", "W3-259"]
+
+[[city]]
+id = "W3-173"
+name = "메아리성"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "연금·보석"
+population = 26
+farming = 400
+commerce = 435
+defense = 670
+pos = [653, 223]
+neighbors = ["W3-172", "W3-174", "W3-259"]
+
+[[city]]
+id = "W3-174"
+name = "도마뱀성"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "교역·향신료"
+population = 23
+farming = 400
+commerce = 132
+defense = 677
+pos = [702, 237]
+neighbors = ["W3-173", "W3-175", "W3-260"]
+
+[[city]]
+id = "W3-175"
+name = "석화마을"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "연금·보석"
+population = 24
+farming = 400
+commerce = 391
+defense = 429
+pos = [748, 234]
+neighbors = ["W3-174", "W3-251", "W3-260", "W3-261"]
+
+[[city]]
+id = "W3-176"
+name = "파랑등항"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "어업·조선"
+population = 29
+farming = 400
+commerce = 439
+defense = 569
+pos = [656, 472]
+neighbors = ["W3-100", "W3-177", "W3-186"]
+
+[[city]]
+id = "W3-177"
+name = "산호궁"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "항구·상업"
+population = 11
+farming = 400
+commerce = 307
+defense = 402
+pos = [691, 490]
+neighbors = ["W3-176", "W3-178", "W3-188"]
+
+[[city]]
+id = "W3-178"
+name = "안개항"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "진주·염전"
+population = 26
+farming = 400
+commerce = 327
+defense = 426
+pos = [740, 486]
+neighbors = ["W3-177", "W3-179", "W3-189"]
+
+[[city]]
+id = "W3-179"
+name = "흰모래만"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "진주·염전"
+population = 17
+farming = 400
+commerce = 450
+defense = 607
+pos = [789, 464]
+neighbors = ["W3-092", "W3-093", "W3-178", "W3-190"]
+
+[[city]]
+id = "W3-180"
+name = "산해관"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "진주·염전"
+population = 18
+farming = 400
+commerce = 182
+defense = 513
+pos = [846, 482]
+neighbors = ["W3-181", "W3-190", "W3-191"]
+
+[[city]]
+id = "W3-181"
+name = "돌고래항"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "항구·상업"
+population = 26
+farming = 400
+commerce = 644
+defense = 496
+pos = [900, 481]
+neighbors = ["W3-180", "W3-182", "W3-192"]
+
+[[city]]
+id = "W3-182"
+name = "깊은만"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "small"
+industry = "해상교역"
+population = 5
+farming = 250
+commerce = 292
+defense = 560
+pos = [937, 485]
+neighbors = ["W3-181", "W3-183", "W3-193"]
+
+[[city]]
+id = "W3-183"
+name = "수정항구"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "항구·상업"
+population = 28
+farming = 400
+commerce = 601
+defense = 389
+pos = [984, 476]
+neighbors = ["W3-097", "W3-182", "W3-194"]
+
+[[city]]
+id = "W3-184"
+name = "바다사원"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "어업·조선"
+population = 26
+farming = 400
+commerce = 625
+defense = 712
+pos = [516, 511]
+neighbors = ["W3-098", "W3-133", "W3-144", "W3-185"]
+
+[[city]]
+id = "W3-185"
+name = "조수마을"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "어업·조선"
+population = 23
+farming = 400
+commerce = 299
+defense = 377
+pos = [557, 532]
+neighbors = ["W3-184", "W3-195", "W3-196"]
+
+[[city]]
+id = "W3-186"
+name = "등대성"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "small"
+industry = "진주·염전"
+population = 8
+farming = 250
+commerce = 411
+defense = 657
+pos = [619, 519]
+neighbors = ["W3-100", "W3-176", "W3-187", "W3-197"]
+
+[[city]]
+id = "W3-187"
+name = "바다별읍"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "small"
+industry = "진주·염전"
+population = 3
+farming = 250
+commerce = 452
+defense = 489
+pos = [659, 535]
+neighbors = ["W3-186", "W3-188", "W3-198"]
+
+[[city]]
+id = "W3-188"
+name = "빛나는만"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "어업·조선"
+population = 13
+farming = 400
+commerce = 483
+defense = 631
+pos = [691, 538]
+neighbors = ["W3-177", "W3-187", "W3-199"]
+
+[[city]]
+id = "W3-189"
+name = "진줏빛항"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "해상교역"
+population = 16
+farming = 400
+commerce = 168
+defense = 733
+pos = [761, 531]
+neighbors = ["W3-178", "W3-190", "W3-276"]
+
+[[city]]
+id = "W3-190"
+name = "소라성"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "해상교역"
+population = 21
+farming = 400
+commerce = 474
+defense = 669
+pos = [799, 512]
+neighbors = ["W3-179", "W3-180", "W3-189", "W3-191"]
+
+[[city]]
+id = "W3-191"
+name = "해초마을"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "large"
+industry = "어업·조선"
+population = 30
+farming = 600
+commerce = 191
+defense = 429
+pos = [832, 511]
+neighbors = ["W3-180", "W3-190", "W3-192"]
+
+[[city]]
+id = "W3-192"
+name = "돛단항"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "large"
+industry = "해상교역"
+population = 30
+farming = 600
+commerce = 357
+defense = 380
+pos = [887, 535]
+neighbors = ["W3-181", "W3-191", "W3-193", "W3-278", "W3-279"]
+
+[[city]]
+id = "W3-193"
+name = "파도의궁"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "진주·염전"
+population = 11
+farming = 400
+commerce = 439
+defense = 372
+pos = [941, 529]
+neighbors = ["W3-182", "W3-192", "W3-194", "W3-279", "W3-280"]
+
+[[city]]
+id = "W3-194"
+name = "청어항"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "어업·조선"
+population = 14
+farming = 400
+commerce = 405
+defense = 602
+pos = [977, 535]
+neighbors = ["W3-183", "W3-193", "W3-279", "W3-280"]
+
+[[city]]
+id = "W3-195"
+name = "노을만"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "해상교역"
+population = 10
+farming = 400
+commerce = 457
+defense = 625
+pos = [529, 565]
+neighbors = ["W3-185", "W3-196", "W3-230"]
+
+[[city]]
+id = "W3-196"
+name = "하얀절벽"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "해상교역"
+population = 25
+farming = 400
+commerce = 349
+defense = 501
+pos = [569, 575]
+neighbors = ["W3-185", "W3-195", "W3-197", "W3-282"]
+
+[[city]]
+id = "W3-197"
+name = "바닷길요새"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "small"
+industry = "해상교역"
+population = 5
+farming = 250
+commerce = 612
+defense = 372
+pos = [612, 570]
+neighbors = ["W3-186", "W3-196", "W3-198"]
+
+[[city]]
+id = "W3-198"
+name = "돌고래만"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "large"
+industry = "어업·조선"
+population = 30
+farming = 600
+commerce = 281
+defense = 732
+pos = [651, 580]
+neighbors = ["W3-187", "W3-197", "W3-199", "W3-284"]
+
+[[city]]
+id = "W3-199"
+name = "고래항"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "진주·염전"
+population = 21
+farming = 400
+commerce = 591
+defense = 682
+pos = [701, 568]
+neighbors = ["W3-188", "W3-198", "W3-200", "W3-285"]
+
+[[city]]
+id = "W3-200"
+name = "해가림성"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "항구·상업"
+population = 24
+farming = 400
+commerce = 203
+defense = 761
+pos = [744, 589]
+neighbors = ["W3-199", "W3-276", "W3-286"]
+
+[[city]]
+id = "W3-201"
+name = "빙하요새"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "목재·교역"
+population = 10
+farming = 400
+commerce = 284
+defense = 368
+pos = [292, 227]
+neighbors = ["W3-116", "W3-125", "W3-202", "W3-212"]
+
+[[city]]
+id = "W3-202"
+name = "눈사슴골"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "어업·설탕"
+population = 11
+farming = 400
+commerce = 506
+defense = 426
+pos = [333, 221]
+neighbors = ["W3-116", "W3-201", "W3-213"]
+
+[[city]]
+id = "W3-203"
+name = "백은광산"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "목재·교역"
+population = 26
+farming = 400
+commerce = 273
+defense = 553
+pos = [393, 213]
+neighbors = ["W3-117", "W3-118", "W3-204"]
+
+[[city]]
+id = "W3-204"
+name = "서리마차역"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "모피·사냥"
+population = 25
+farming = 400
+commerce = 384
+defense = 684
+pos = [434, 213]
+neighbors = ["W3-118", "W3-119", "W3-203"]
+
+[[city]]
+id = "W3-205"
+name = "얼음나루"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "small"
+industry = "광산·군수"
+population = 7
+farming = 250
+commerce = 589
+defense = 426
+pos = [484, 237]
+neighbors = ["W3-119", "W3-170", "W3-215", "W3-216", "W3-256"]
+
+[[city]]
+id = "W3-206"
+name = "설인의봉"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "small"
+industry = "광산·군수"
+population = 8
+farming = 250
+commerce = 567
+defense = 736
+pos = [20, 275]
+neighbors = ["W3-120", "W3-207", "W3-217"]
+
+[[city]]
+id = "W3-207"
+name = "북빛성"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "모피·사냥"
+population = 17
+farming = 400
+commerce = 600
+defense = 766
+pos = [67, 260]
+neighbors = ["W3-120", "W3-121", "W3-206", "W3-208"]
+
+[[city]]
+id = "W3-208"
+name = "빙설수도"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "어업·설탕"
+population = 27
+farming = 400
+commerce = 346
+defense = 732
+pos = [105, 289]
+neighbors = ["W3-207", "W3-209", "W3-218", "W3-219"]
+
+[[city]]
+id = "W3-209"
+name = "냉정의탑"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "small"
+industry = "광산·군수"
+population = 3
+farming = 250
+commerce = 477
+defense = 756
+pos = [145, 284]
+neighbors = ["W3-123", "W3-208", "W3-219"]
+
+[[city]]
+id = "W3-210"
+name = "은늑대성"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "모피·사냥"
+population = 12
+farming = 400
+commerce = 493
+defense = 529
+pos = [218, 278]
+neighbors = ["W3-211", "W3-221", "W3-222"]
+
+[[city]]
+id = "W3-211"
+name = "흰이슬마을"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "모피·사냥"
+population = 22
+farming = 400
+commerce = 642
+defense = 525
+pos = [253, 288]
+neighbors = ["W3-210", "W3-212", "W3-222"]
+
+[[city]]
+id = "W3-212"
+name = "늑골협곡"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "어업·설탕"
+population = 23
+farming = 400
+commerce = 555
+defense = 354
+pos = [293, 262]
+neighbors = ["W3-125", "W3-201", "W3-211", "W3-213"]
+
+[[city]]
+id = "W3-213"
+name = "천설항"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "광산·군수"
+population = 18
+farming = 400
+commerce = 591
+defense = 740
+pos = [354, 269]
+neighbors = ["W3-202", "W3-212", "W3-214"]
+
+[[city]]
+id = "W3-214"
+name = "얼음종각"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "모피·사냥"
+population = 21
+farming = 400
+commerce = 269
+defense = 732
+pos = [393, 284]
+neighbors = ["W3-213", "W3-215", "W3-225"]
+
+[[city]]
+id = "W3-215"
+name = "차가운석성"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "small"
+industry = "모피·사냥"
+population = 6
+farming = 250
+commerce = 529
+defense = 435
+pos = [440, 265]
+neighbors = ["W3-205", "W3-214", "W3-216"]
+
+[[city]]
+id = "W3-216"
+name = "북별관"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "small"
+industry = "광산·군수"
+population = 5
+farming = 250
+commerce = 413
+defense = 393
+pos = [468, 287]
+neighbors = ["W3-205", "W3-215", "W3-256"]
+
+[[city]]
+id = "W3-217"
+name = "서리숲촌"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "목재·교역"
+population = 26
+farming = 400
+commerce = 618
+defense = 614
+pos = [20, 334]
+neighbors = ["W3-026", "W3-206", "W3-218"]
+
+[[city]]
+id = "W3-218"
+name = "빙벽사원"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "목재·교역"
+population = 15
+farming = 400
+commerce = 182
+defense = 584
+pos = [76, 324]
+neighbors = ["W3-027", "W3-208", "W3-217", "W3-219"]
+
+[[city]]
+id = "W3-219"
+name = "백조만"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "목재·교역"
+population = 23
+farming = 400
+commerce = 460
+defense = 459
+pos = [120, 312]
+neighbors = ["W3-028", "W3-208", "W3-209", "W3-218", "W3-220"]
+
+[[city]]
+id = "W3-220"
+name = "겨울시장"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "small"
+industry = "목재·교역"
+population = 9
+farming = 250
+commerce = 611
+defense = 420
+pos = [168, 339]
+neighbors = ["W3-029", "W3-219", "W3-221"]
+
+[[city]]
+id = "W3-221"
+name = "설탑도시"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "small"
+industry = "모피·사냥"
+population = 7
+farming = 250
+commerce = 490
+defense = 608
+pos = [213, 333]
+neighbors = ["W3-030", "W3-210", "W3-220", "W3-222"]
+
+[[city]]
+id = "W3-222"
+name = "안개설원"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "small"
+industry = "광산·군수"
+population = 5
+farming = 250
+commerce = 331
+defense = 428
+pos = [247, 314]
+neighbors = ["W3-210", "W3-211", "W3-221", "W3-223"]
+
+[[city]]
+id = "W3-223"
+name = "냉수궁"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "광산·군수"
+population = 14
+farming = 400
+commerce = 274
+defense = 541
+pos = [290, 338]
+neighbors = ["W3-031", "W3-032", "W3-222"]
+
+[[city]]
+id = "W3-224"
+name = "북호성"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "모피·사냥"
+population = 22
+farming = 400
+commerce = 222
+defense = 699
+pos = [344, 337]
+neighbors = ["W3-033", "W3-034", "W3-225"]
+
+[[city]]
+id = "W3-225"
+name = "눈바람관"
+country = "엘포리아"
+region = "엘포리아 (북부 설원)"
+grade = "medium"
+industry = "목재·교역"
+population = 24
+farming = 400
+commerce = 320
+defense = 524
+pos = [381, 325]
+neighbors = ["W3-034", "W3-214", "W3-224"]
+
+[[city]]
+id = "W3-226"
+name = "청동성문"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "직물·교역"
+population = 11
+farming = 400
+commerce = 497
+defense = 490
+pos = [304, 571]
+neighbors = ["W3-140", "W3-150", "W3-227"]
+
+[[city]]
+id = "W3-227"
+name = "황금말성"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "직물·교역"
+population = 25
+farming = 400
+commerce = 263
+defense = 474
+pos = [352, 581]
+neighbors = ["W3-226", "W3-228", "W3-238", "W3-239"]
+
+[[city]]
+id = "W3-228"
+name = "노을초원"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "small"
+industry = "직물·교역"
+population = 8
+farming = 250
+commerce = 632
+defense = 509
+pos = [377, 586]
+neighbors = ["W3-142", "W3-227", "W3-229", "W3-239"]
+
+[[city]]
+id = "W3-229"
+name = "검은나루"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "small"
+industry = "직물·교역"
+population = 4
+farming = 250
+commerce = 343
+defense = 464
+pos = [429, 561]
+neighbors = ["W3-143", "W3-144", "W3-228"]
+
+[[city]]
+id = "W3-230"
+name = "돌다리읍"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "농업·군수"
+population = 27
+farming = 550
+commerce = 395
+defense = 361
+pos = [491, 575]
+neighbors = ["W3-144", "W3-195", "W3-241"]
+
+[[city]]
+id = "W3-231"
+name = "기사학교도시"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "대장간·철"
+population = 26
+farming = 400
+commerce = 513
+defense = 688
+pos = [12, 624]
+neighbors = ["W3-145", "W3-232", "W3-242"]
+
+[[city]]
+id = "W3-232"
+name = "평원시장"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "농업·군수"
+population = 23
+farming = 550
+commerce = 324
+defense = 530
+pos = [76, 637]
+neighbors = ["W3-231", "W3-233", "W3-242", "W3-243", "W3-244"]
+
+[[city]]
+id = "W3-233"
+name = "바람탑"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "대장간·철"
+population = 13
+farming = 400
+commerce = 515
+defense = 725
+pos = [114, 624]
+neighbors = ["W3-146", "W3-232", "W3-234", "W3-244"]
+
+[[city]]
+id = "W3-234"
+name = "대들판성"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "small"
+industry = "직물·교역"
+population = 9
+farming = 250
+commerce = 152
+defense = 480
+pos = [154, 616]
+neighbors = ["W3-148", "W3-233", "W3-245"]
+
+[[city]]
+id = "W3-235"
+name = "북서관문"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "목축·교역"
+population = 14
+farming = 400
+commerce = 425
+defense = 596
+pos = [213, 638]
+neighbors = ["W3-149", "W3-236", "W3-246"]
+
+[[city]]
+id = "W3-236"
+name = "대지의샘"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "small"
+industry = "직물·교역"
+population = 5
+farming = 250
+commerce = 167
+defense = 550
+pos = [247, 610]
+neighbors = ["W3-149", "W3-150", "W3-235", "W3-237"]
+
+[[city]]
+id = "W3-237"
+name = "쇠뿔마을"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "목축·교역"
+population = 24
+farming = 400
+commerce = 337
+defense = 553
+pos = [286, 629]
+neighbors = ["W3-236", "W3-247", "W3-248", "W3-249"]
+
+[[city]]
+id = "W3-238"
+name = "수확의성"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "농업·군수"
+population = 22
+farming = 550
+commerce = 191
+defense = 577
+pos = [344, 635]
+neighbors = ["W3-227", "W3-239", "W3-249"]
+
+[[city]]
+id = "W3-239"
+name = "철벽평야"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "small"
+industry = "직물·교역"
+population = 3
+farming = 250
+commerce = 634
+defense = 604
+pos = [386, 620]
+neighbors = ["W3-227", "W3-228", "W3-238", "W3-240", "W3-250"]
+
+[[city]]
+id = "W3-240"
+name = "깃발항"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "직물·교역"
+population = 24
+farming = 400
+commerce = 122
+defense = 564
+pos = [420, 637]
+neighbors = ["W3-239", "W3-241", "W3-250"]
+
+[[city]]
+id = "W3-241"
+name = "금빛언덕성"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "목축·교역"
+population = 22
+farming = 400
+commerce = 127
+defense = 438
+pos = [475, 635]
+neighbors = ["W3-230", "W3-240", "W3-281"]
+
+[[city]]
+id = "W3-242"
+name = "군마촌"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "직물·교역"
+population = 24
+farming = 400
+commerce = 429
+defense = 408
+pos = [10, 662]
+neighbors = ["W3-231", "W3-232", "W3-243"]
+
+[[city]]
+id = "W3-243"
+name = "전쟁기념탑"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "large"
+industry = "목축·교역"
+population = 30
+farming = 600
+commerce = 504
+defense = 773
+pos = [55, 684]
+neighbors = ["W3-232", "W3-242", "W3-244"]
+
+[[city]]
+id = "W3-244"
+name = "푸른숲성"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "small"
+industry = "농업·군수"
+population = 5
+farming = 400
+commerce = 537
+defense = 358
+pos = [107, 671]
+neighbors = ["W3-232", "W3-233", "W3-243", "W3-245"]
+
+[[city]]
+id = "W3-245"
+name = "성스러운들"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "목축·교역"
+population = 29
+farming = 400
+commerce = 562
+defense = 645
+pos = [159, 665]
+neighbors = ["W3-234", "W3-244", "W3-246"]
+
+[[city]]
+id = "W3-246"
+name = "백양관"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "목축·교역"
+population = 22
+farming = 400
+commerce = 346
+defense = 387
+pos = [213, 665]
+neighbors = ["W3-235", "W3-245", "W3-247"]
+
+[[city]]
+id = "W3-247"
+name = "쌍강도시"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "농업·군수"
+population = 27
+farming = 550
+commerce = 365
+defense = 564
+pos = [264, 669]
+neighbors = ["W3-237", "W3-246", "W3-248"]
+
+[[city]]
+id = "W3-248"
+name = "중원관문"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "small"
+industry = "목축·교역"
+population = 6
+farming = 250
+commerce = 310
+defense = 767
+pos = [291, 677]
+neighbors = ["W3-237", "W3-247", "W3-249"]
+
+[[city]]
+id = "W3-249"
+name = "석두성"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "대장간·철"
+population = 25
+farming = 400
+commerce = 258
+defense = 632
+pos = [332, 661]
+neighbors = ["W3-237", "W3-238", "W3-248", "W3-250"]
+
+[[city]]
+id = "W3-250"
+name = "말뚝마을"
+country = "카르단"
+region = "카르단 (중앙 평원)"
+grade = "medium"
+industry = "직물·교역"
+population = 13
+farming = 400
+commerce = 525
+defense = 678
+pos = [388, 681]
+neighbors = ["W3-239", "W3-240", "W3-249"]
+
+[[city]]
+id = "W3-251"
+name = "금빛사원"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "오아시스 농업"
+population = 17
+farming = 550
+commerce = 293
+defense = 535
+pos = [806, 224]
+neighbors = ["W3-165", "W3-175", "W3-252"]
+
+[[city]]
+id = "W3-252"
+name = "모래의왕좌"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "교역·향신료"
+population = 22
+farming = 400
+commerce = 466
+defense = 426
+pos = [847, 224]
+neighbors = ["W3-251", "W3-253", "W3-264"]
+
+[[city]]
+id = "W3-253"
+name = "쌍월오아시스"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "교역·향신료"
+population = 12
+farming = 400
+commerce = 626
+defense = 575
+pos = [875, 226]
+neighbors = ["W3-167", "W3-252", "W3-264"]
+
+[[city]]
+id = "W3-254"
+name = "독수리탑"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "small"
+industry = "대상·교역"
+population = 7
+farming = 250
+commerce = 397
+defense = 377
+pos = [945, 225]
+neighbors = ["W3-168", "W3-169", "W3-255", "W3-266"]
+
+[[city]]
+id = "W3-255"
+name = "붉은등성"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "오아시스 농업"
+population = 13
+farming = 550
+commerce = 358
+defense = 421
+pos = [990, 212]
+neighbors = ["W3-169", "W3-254", "W3-266"]
+
+[[city]]
+id = "W3-256"
+name = "사막의눈"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "연금·보석"
+population = 17
+farming = 400
+commerce = 628
+defense = 690
+pos = [516, 285]
+neighbors = ["W3-205", "W3-216", "W3-257", "W3-267"]
+
+[[city]]
+id = "W3-257"
+name = "열풍항"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "연금·보석"
+population = 23
+farming = 400
+commerce = 296
+defense = 440
+pos = [575, 279]
+neighbors = ["W3-256", "W3-258", "W3-268"]
+
+[[city]]
+id = "W3-258"
+name = "은실시장"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "교역·향신료"
+population = 19
+farming = 400
+commerce = 195
+defense = 689
+pos = [618, 263]
+neighbors = ["W3-172", "W3-257", "W3-259"]
+
+[[city]]
+id = "W3-259"
+name = "낙타마을"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "교역·향신료"
+population = 17
+farming = 400
+commerce = 610
+defense = 725
+pos = [649, 268]
+neighbors = ["W3-172", "W3-173", "W3-258"]
+
+[[city]]
+id = "W3-260"
+name = "황혼광장"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "small"
+industry = "교역·향신료"
+population = 3
+farming = 250
+commerce = 610
+defense = 749
+pos = [717, 276]
+neighbors = ["W3-174", "W3-175", "W3-261", "W3-271"]
+
+[[city]]
+id = "W3-261"
+name = "신전도시"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "small"
+industry = "연금·보석"
+population = 6
+farming = 250
+commerce = 307
+defense = 548
+pos = [746, 270]
+neighbors = ["W3-175", "W3-260", "W3-272"]
+
+[[city]]
+id = "W3-262"
+name = "검은모래항"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "연금·보석"
+population = 27
+farming = 400
+commerce = 521
+defense = 481
+pos = [805, 287]
+neighbors = ["W3-263", "W3-273", "W3-274"]
+
+[[city]]
+id = "W3-263"
+name = "오렌지샘"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "교역·향신료"
+population = 25
+farming = 400
+commerce = 529
+defense = 621
+pos = [836, 281]
+neighbors = ["W3-262", "W3-264", "W3-274"]
+
+[[city]]
+id = "W3-264"
+name = "태양의문"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "오아시스 농업"
+population = 29
+farming = 550
+commerce = 340
+defense = 578
+pos = [877, 264]
+neighbors = ["W3-252", "W3-253", "W3-263", "W3-265", "W3-275"]
+
+[[city]]
+id = "W3-265"
+name = "메마른성"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "오아시스 농업"
+population = 16
+farming = 550
+commerce = 609
+defense = 737
+pos = [922, 287]
+neighbors = ["W3-264", "W3-266", "W3-275"]
+
+[[city]]
+id = "W3-266"
+name = "사구왕국"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "small"
+industry = "오아시스 농업"
+population = 8
+farming = 400
+commerce = 433
+defense = 466
+pos = [971, 261]
+neighbors = ["W3-254", "W3-255", "W3-265"]
+
+[[city]]
+id = "W3-267"
+name = "사헬 나루"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "large"
+industry = "교역·향신료"
+population = 30
+farming = 600
+commerce = 562
+defense = 724
+pos = [523, 321]
+neighbors = ["W3-076", "W3-256", "W3-268"]
+
+[[city]]
+id = "W3-268"
+name = "모래폭포"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "오아시스 농업"
+population = 19
+farming = 550
+commerce = 208
+defense = 560
+pos = [572, 335]
+neighbors = ["W3-077", "W3-257", "W3-267", "W3-269"]
+
+[[city]]
+id = "W3-269"
+name = "잿빛오아시스"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "오아시스 농업"
+population = 13
+farming = 550
+commerce = 409
+defense = 356
+pos = [618, 328]
+neighbors = ["W3-078", "W3-268", "W3-270"]
+
+[[city]]
+id = "W3-270"
+name = "태양금고"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "small"
+industry = "교역·향신료"
+population = 4
+farming = 250
+commerce = 382
+defense = 743
+pos = [652, 332]
+neighbors = ["W3-079", "W3-269", "W3-271"]
+
+[[city]]
+id = "W3-271"
+name = "바람의탑"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "small"
+industry = "오아시스 농업"
+population = 5
+farming = 400
+commerce = 401
+defense = 361
+pos = [693, 328]
+neighbors = ["W3-080", "W3-260", "W3-270"]
+
+[[city]]
+id = "W3-272"
+name = "별빛항"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "large"
+industry = "연금·보석"
+population = 30
+farming = 600
+commerce = 134
+defense = 708
+pos = [758, 320]
+neighbors = ["W3-081", "W3-261", "W3-273"]
+
+[[city]]
+id = "W3-273"
+name = "사막의길"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "medium"
+industry = "교역·향신료"
+population = 26
+farming = 400
+commerce = 580
+defense = 720
+pos = [789, 311]
+neighbors = ["W3-262", "W3-272", "W3-274"]
+
+[[city]]
+id = "W3-274"
+name = "유리도시"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "small"
+industry = "교역·향신료"
+population = 5
+farming = 250
+commerce = 125
+defense = 586
+pos = [840, 310]
+neighbors = ["W3-262", "W3-263", "W3-273", "W3-275"]
+
+[[city]]
+id = "W3-275"
+name = "달무덤성"
+country = "사헬라"
+region = "사헬라 (남부 사막)"
+grade = "small"
+industry = "교역·향신료"
+population = 7
+farming = 250
+commerce = 490
+defense = 600
+pos = [878, 317]
+neighbors = ["W3-084", "W3-264", "W3-265", "W3-274"]
+
+[[city]]
+id = "W3-276"
+name = "진홍등대"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "해상교역"
+population = 23
+farming = 400
+commerce = 225
+defense = 756
+pos = [797, 572]
+neighbors = ["W3-189", "W3-200", "W3-277"]
+
+[[city]]
+id = "W3-277"
+name = "산호촌"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "small"
+industry = "해상교역"
+population = 5
+farming = 250
+commerce = 639
+defense = 370
+pos = [836, 585]
+neighbors = ["W3-276", "W3-278", "W3-287", "W3-288"]
+
+[[city]]
+id = "W3-278"
+name = "은물결항"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "항구·상업"
+population = 20
+farming = 400
+commerce = 458
+defense = 506
+pos = [880, 566]
+neighbors = ["W3-192", "W3-277", "W3-279", "W3-289"]
+
+[[city]]
+id = "W3-279"
+name = "바다꽃성"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "해상교역"
+population = 19
+farming = 400
+commerce = 503
+defense = 764
+pos = [929, 568]
+neighbors = ["W3-192", "W3-193", "W3-194", "W3-278", "W3-280", "W3-290"]
+
+[[city]]
+id = "W3-280"
+name = "해무관문"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "어업·조선"
+population = 10
+farming = 400
+commerce = 279
+defense = 689
+pos = [980, 563]
+neighbors = ["W3-193", "W3-194", "W3-279", "W3-291"]
+
+[[city]]
+id = "W3-281"
+name = "파도시장"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "항구·상업"
+population = 22
+farming = 400
+commerce = 212
+defense = 416
+pos = [527, 635]
+neighbors = ["W3-241", "W3-282", "W3-292"]
+
+[[city]]
+id = "W3-282"
+name = "조가비마을"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "진주·염전"
+population = 29
+farming = 400
+commerce = 536
+defense = 569
+pos = [562, 620]
+neighbors = ["W3-196", "W3-281", "W3-292", "W3-293"]
+
+[[city]]
+id = "W3-283"
+name = "청옥만"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "small"
+industry = "항구·상업"
+population = 3
+farming = 250
+commerce = 359
+defense = 612
+pos = [625, 636]
+neighbors = ["W3-284", "W3-294", "W3-295"]
+
+[[city]]
+id = "W3-284"
+name = "용의바다성"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "어업·조선"
+population = 28
+farming = 400
+commerce = 213
+defense = 557
+pos = [668, 620]
+neighbors = ["W3-198", "W3-283", "W3-285"]
+
+[[city]]
+id = "W3-285"
+name = "빛의항구"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "어업·조선"
+population = 29
+farming = 400
+commerce = 489
+defense = 718
+pos = [692, 625]
+neighbors = ["W3-199", "W3-284", "W3-286", "W3-296"]
+
+[[city]]
+id = "W3-286"
+name = "수평선성"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "small"
+industry = "항구·상업"
+population = 9
+farming = 250
+commerce = 550
+defense = 379
+pos = [751, 613]
+neighbors = ["W3-200", "W3-285", "W3-287", "W3-297"]
+
+[[city]]
+id = "W3-287"
+name = "산호왕궁"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "small"
+industry = "해상교역"
+population = 3
+farming = 250
+commerce = 487
+defense = 755
+pos = [805, 628]
+neighbors = ["W3-277", "W3-286", "W3-288", "W3-298", "W3-299"]
+
+[[city]]
+id = "W3-288"
+name = "진주만촌"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "small"
+industry = "해상교역"
+population = 5
+farming = 250
+commerce = 303
+defense = 471
+pos = [848, 612]
+neighbors = ["W3-277", "W3-287", "W3-289"]
+
+[[city]]
+id = "W3-289"
+name = "바람의만"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "진주·염전"
+population = 17
+farming = 400
+commerce = 624
+defense = 599
+pos = [897, 620]
+neighbors = ["W3-278", "W3-288", "W3-290", "W3-291", "W3-300"]
+
+[[city]]
+id = "W3-290"
+name = "해돋이항"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "어업·조선"
+population = 23
+farming = 400
+commerce = 214
+defense = 536
+pos = [929, 618]
+neighbors = ["W3-279", "W3-289", "W3-291", "W3-300"]
+
+[[city]]
+id = "W3-291"
+name = "물안개성"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "small"
+industry = "항구·상업"
+population = 5
+farming = 250
+commerce = 464
+defense = 418
+pos = [969, 631]
+neighbors = ["W3-280", "W3-289", "W3-290"]
+
+[[city]]
+id = "W3-292"
+name = "은빛절벽항"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "항구·상업"
+population = 20
+farming = 400
+commerce = 534
+defense = 753
+pos = [531, 670]
+neighbors = ["W3-281", "W3-282", "W3-293"]
+
+[[city]]
+id = "W3-293"
+name = "파란항구관"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "small"
+industry = "항구·상업"
+population = 6
+farming = 250
+commerce = 347
+defense = 465
+pos = [570, 673]
+neighbors = ["W3-282", "W3-292", "W3-294"]
+
+[[city]]
+id = "W3-294"
+name = "청류포구"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "진주·염전"
+population = 29
+farming = 400
+commerce = 270
+defense = 627
+pos = [611, 667]
+neighbors = ["W3-283", "W3-293", "W3-295"]
+
+[[city]]
+id = "W3-295"
+name = "고요한만"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "진주·염전"
+population = 11
+farming = 400
+commerce = 370
+defense = 645
+pos = [655, 674]
+neighbors = ["W3-283", "W3-294", "W3-296"]
+
+[[city]]
+id = "W3-296"
+name = "바다요정항"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "진주·염전"
+population = 12
+farming = 400
+commerce = 334
+defense = 776
+pos = [693, 689]
+neighbors = ["W3-285", "W3-295", "W3-297"]
+
+[[city]]
+id = "W3-297"
+name = "파도소리읍"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "항구·상업"
+population = 17
+farming = 400
+commerce = 624
+defense = 461
+pos = [745, 667]
+neighbors = ["W3-286", "W3-296", "W3-298"]
+
+[[city]]
+id = "W3-298"
+name = "화산섬항"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "small"
+industry = "진주·염전"
+population = 4
+farming = 250
+commerce = 135
+defense = 559
+pos = [797, 663]
+neighbors = ["W3-287", "W3-297", "W3-299"]
+
+[[city]]
+id = "W3-299"
+name = "섬등대"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "항구·상업"
+population = 16
+farming = 400
+commerce = 626
+defense = 353
+pos = [840, 687]
+neighbors = ["W3-287", "W3-298", "W3-300"]
+
+[[city]]
+id = "W3-300"
+name = "남빛만"
+country = "루미나"
+region = "루미나 (동부 해안)"
+grade = "medium"
+industry = "어업·조선"
+population = 21
+farming = 400
+commerce = 172
+defense = 468
+pos = [890, 681]
+neighbors = ["W3-289", "W3-290", "W3-299"]
