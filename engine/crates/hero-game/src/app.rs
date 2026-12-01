@@ -78,6 +78,8 @@ pub struct Ctx {
     pub pack: Option<Rc<Pack>>,
     /// The campaign being played (`None` on the title screen).
     pub session: Option<Session>,
+    /// The strategy game being played (`None` outside the strategy screens).
+    pub strategy: Option<crate::strategy::StrategyGame>,
     pub options: LaunchOptions,
     pub data_root: DataRoot,
     /// Seconds since the previous frame (clamped to [`MAX_FRAME_TIME`]).
@@ -112,6 +114,7 @@ impl Ctx {
             toasts: Toasts::default(),
             pack: None,
             session: None,
+            strategy: None,
             options,
             data_root,
             dt: 0.0,

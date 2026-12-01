@@ -19,6 +19,7 @@ path = "src/main.rs"
 
 [dependencies]
 hero-core = { path = "../hero-core" }
+sam2ex-strategy = { path = "../sam2ex-strategy" }
 macroquad = { version = "0.4.16", features = ["audio"] }
 serde.workspace = true
 serde_json.workspace = true

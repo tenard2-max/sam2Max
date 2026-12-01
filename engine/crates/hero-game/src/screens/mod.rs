@@ -16,4 +16,5 @@ pub mod loading;
 pub mod original;
 pub mod saveload;
 pub mod settings;
+pub mod strategy;
 pub mod title;

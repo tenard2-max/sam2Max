@@ -69,6 +69,16 @@ pub enum Flow {
     /// Load the data pack again from the start (ends the session): the original mode was
     /// switched on or off, or its folder changed. Drops the pack converted in memory.
     Reload,
+    /// The Sam2Ex strategy game: a new one or a saved one ([`crate::strategy`]).
+    Strategy(StrategyStart),
+}
+
+/// How a strategy game begins.
+pub enum StrategyStart {
+    /// A new game in which the player commands `faction`.
+    New { faction: String, seed: u64 },
+    /// A saved game.
+    Saved(Box<sam2ex_strategy::state::GameState>),
 }
 
 /// The campaign being played.
@@ -184,12 +194,82 @@ pub fn autosave(ctx: &mut Ctx) {
     }
 }
 
+/// The strategy screen for a new or saved game of `pack` (an error screen when the pack's
+/// strategy data cannot be played).
+fn start_strategy(ctx: &mut Ctx, pack: &Pack, start: StrategyStart) -> Box<dyn Screen> {
+    use crate::strategy::{load_world, StrategyGame};
+    let world = match load_world(pack) {
+        Ok(world) => Rc::new(world),
+        Err(e) => {
+            return Box::new(ErrorScreen::recoverable(
+                "전략 데이터를 읽을 수 없습니다",
+                vec![e],
+            ))
+        }
+    };
+    let game = match start {
+        StrategyStart::New { faction, seed } => {
+            match StrategyGame::new(world, &pack.manifest.id, seed, &faction) {
+                Ok(game) => game,
+                Err(e) => {
+                    return Box::new(ErrorScreen::recoverable(
+                        "새 게임을 시작할 수 없습니다",
+                        vec![e],
+                    ))
+                }
+            }
+        }
+        StrategyStart::Saved(state) => StrategyGame::resume(world, &pack.manifest.id, *state),
+    };
+    let screen = crate::screens::strategy::StrategyScreen::new(&game);
+    ctx.strategy = Some(game);
+    Box::new(screen)
+}
+
+/// `--start strategy[:<faction>]`: a strategy game right after loading (dev option).
+fn dev_start(ctx: &mut Ctx, start: &str) -> Option<Box<dyn Screen>> {
+    let pack = ctx.pack.clone()?;
+    let faction = match start.split_once(':') {
+        Some(("strategy", faction)) => faction.to_string(),
+        None if start == "strategy" => crate::strategy::load_world(&pack)
+            .ok()?
+            .scenario
+            .faction
+            .first()?
+            .id
+            .clone(),
+        _ => {
+            macroquad::logging::warn!("--start {start}: unknown, showing the title screen");
+            return None;
+        }
+    };
+    let seed = unix_now();
+    Some(start_strategy(
+        ctx,
+        &pack,
+        StrategyStart::New { faction, seed },
+    ))
+}
+
 /// Turn a flow step into the new root screen.
 pub fn enter(flow: Flow, ctx: &mut Ctx) -> Box<dyn Screen> {
     match flow {
         Flow::Title => {
             ctx.session = None;
+            ctx.strategy = None;
+            if let Some(start) = ctx.options.start.take() {
+                if let Some(screen) = dev_start(ctx, &start) {
+                    return screen;
+                }
+            }
             Box::new(TitleScreen::new())
+        }
+        Flow::Strategy(start) => {
+            let Some(pack) = ctx.pack.clone() else {
+                return no_pack();
+            };
+            ctx.session = None;
+            start_strategy(ctx, &pack, start)
         }
         Flow::NewGame(options) => {
             let Some(pack) = ctx.pack.clone() else {

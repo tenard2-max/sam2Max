@@ -17,6 +17,7 @@
 //! | [`saves`] | save slots (autosave, quick save, manual) on top of the storage |
 //! | [`quicksave`] | quick save / load (F5 / F9) at any moment, incl. mid-scene and mid-battle |
 //! | [`settings`] | player settings persisted as JSON |
+//! | [`strategy`] | the Sam2Ex strategy game being played and its save slots |
 //! | [`screens`] | loading, error, title, save/load, settings, controls, credits, game over, UI gallery |
 //! | [`secret`] | the original's hidden command ("금단의 비법", tapping the lord's portrait) |
 //!
@@ -37,4 +38,5 @@ pub mod saves;
 pub mod screens;
 pub mod secret;
 pub mod settings;
+pub mod strategy;
 pub mod ui;

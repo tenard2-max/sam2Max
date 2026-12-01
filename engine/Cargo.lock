@@ -321,6 +321,7 @@ dependencies = [
  "hero-core",
  "hero-import",
  "macroquad",
+ "sam2ex-strategy",
  "sapp-jsutils",
  "serde",
  "serde_json",
