@@ -16,6 +16,7 @@
 
 pub mod map;
 pub mod orders;
+pub mod turn;
 
 use self::map::{MapEvent, StrategyMap};
 use self::orders::{CommandFlow, FlowEvent, Kind};
@@ -333,6 +334,7 @@ impl StrategyScreen {
                 Transition::None
             }
             Action::Settings => Transition::push(crate::screens::settings::SettingsScreen::new()),
+            Action::Orders => Transition::push(turn::OrderListScreen::new()),
             _ => {
                 ctx.sfx(sfx::ERROR);
                 ctx.toast(format!("{}: 준비 중입니다.", action.label()));
@@ -346,7 +348,7 @@ impl StrategyScreen {
             Confirm::Title => Transition::Flow(Flow::Title),
             Confirm::EndTurn => {
                 self.end_turn(ctx, game);
-                Transition::None
+                Transition::push(turn::TurnReportScreen::new(game))
             }
         }
     }
@@ -369,21 +371,10 @@ impl StrategyScreen {
         }
     }
 
-    /// Play the turn, write the automatic save and tell what happened to the player.
+    /// Play the turn and write the automatic save (the report is shown after).
     fn end_turn(&mut self, ctx: &mut Ctx, game: &mut StrategyGame) {
         game.end_turn();
-        let player = game.player();
-        let Some(report) = game.last_report.as_ref() else {
-            return;
-        };
-        let mine = report
-            .events
-            .iter()
-            .filter(|e| text::event_concerns(&game.state, e, player))
-            .count();
-        let summary = format!("제{}턴 종료: 아군 관련 소식 {mine}건", report.turn);
         let saved = crate::strategy::save(ctx.storage.as_mut(), crate::strategy::Slot::Auto, game);
-        ctx.toast(summary);
         if let Err(e) = saved {
             macroquad::logging::error!("strategy autosave failed: {e}");
             ctx.toast(format!("자동 기록 실패: {e}"));
@@ -590,7 +581,8 @@ impl StrategyScreen {
             serving.len()
         };
         for officer in serving.iter().take(shown) {
-            let state = &game.state.officers[*officer];
+            // This turn's status: the saved state still marks last turn's commands as acted.
+            let state = &game.plan.projected().officers[*officer];
             let (status, color) = if ours && game.plan.is_busy(officer) {
                 ("명령", theme::TEXT_GOOD)
             } else if !state.is_active() {
