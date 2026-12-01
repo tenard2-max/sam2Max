@@ -1,0 +1,24 @@
+# Base data pack of Eiketsuden Reloaded (`PackManifest` in crates/hero-core/src/pack.rs).
+# Every text file the engine reads is listed here; media files are looked up by key (docs/ASSETS.md).
+
+id = "base"
+name = "영걸전 Reloaded 기본 팩"
+version = "0.3.0"
+authors = ["Eiketsuden Reloaded contributors"]
+license = "CC-BY-SA-4.0 (text) / see CREDITS.md (media)"
+description = "원작의 PC판 규칙을 따르는 기본 규칙과 무장 명단, 엔진이 쓰는 그림·음악·폰트, 그리고 엔진을 시험하는 사수관 전투 하나. 이야기와 캠페인은 원작 모드가 사용자의 원작에서 변환한다."
+
+officers = "officers.toml"
+campaign = "campaign.toml"
+battles = [
+  # The test battle (DECISIONS D21: the story is the original's, converted by the original mode).
+  "battles/p1_sishui.toml",
+]
+dramas = ["dramas/sishui.drama"]
+
+[rules]
+game = "rules/game.toml"
+terrain = "rules/terrain.toml"
+classes = "rules/classes.toml"
+strategies = "rules/strategies.toml"
+items = "rules/items.toml"
