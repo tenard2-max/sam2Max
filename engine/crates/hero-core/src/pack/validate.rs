@@ -2,6 +2,7 @@
 //! `docs/MODDING.md` ("Validation"); keep the two in sync.
 
 use super::{Issue, Pack, Severity};
+use crate::abilities::ABILITY_MAX;
 use crate::battledef::{AiMode, BattleDef, Condition, EventAction, Side, Trigger, UnitSpawn};
 use crate::campaign::Node;
 use crate::data::{
@@ -611,9 +612,21 @@ impl<'a> Validator<'a> {
             if !self.level_ok(o.level) {
                 self.error(&ctx, format!("level {} is outside 1..={cap}", o.level));
             }
-            for (stat, value) in [("str", o.strength), ("int", o.int), ("lead", o.lead)] {
-                if !(0..=100).contains(&value) {
-                    self.warn(&ctx, format!("{stat} {value} should be within 0..=100"));
+            match &o.abilities {
+                Some(abilities) => {
+                    for (ability, value) in abilities.out_of_range() {
+                        self.error(
+                            &ctx,
+                            format!("abilities.{ability} {value} is outside 0..={ABILITY_MAX}"),
+                        );
+                    }
+                }
+                None => {
+                    for (stat, value) in [("str", o.strength), ("int", o.int), ("lead", o.lead)] {
+                        if !(0..=100).contains(&value) {
+                            self.warn(&ctx, format!("{stat} {value} should be within 0..=100"));
+                        }
+                    }
                 }
             }
             self.equipment(&ctx, &o.equip, family);

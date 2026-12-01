@@ -33,6 +33,7 @@ use crate::ui::theme;
 use crate::ui::window::{
     draw_divider, draw_highlight, draw_icon, draw_side_arrow, draw_window_ex, inset, WindowStyle,
 };
+use hero_core::abilities::{ATTACK_RAW_MAX, DEFENSE_RAW_MAX, STRATEGY_RAW_MAX};
 use hero_core::campaign::{Ability, OfficerState};
 use hero_core::data::ItemKind;
 use hero_core::pack::{Pack, StatusFrame};
@@ -60,6 +61,21 @@ pub fn strategy_list(pack: &Pack, officer: &OfficerState) -> Vec<(String, i32)> 
             None => (id.clone(), 0),
         })
         .collect()
+}
+
+/// The three ability rows of the detail page as (label, value, gauge maximum).
+///
+/// Officers with Sam2Ex `abilities` show the raw 0..=999-based attack, defence and strategy they
+/// joined with (`hero_core::abilities`); others show 무력/지력/통솔 on the original 0..=100 scale.
+fn ability_rows(o: &OfficerState) -> [(&'static str, i32, i32); 3] {
+    match &o.abilities {
+        Some(a) => [
+            ("공격", a.attack_raw(), ATTACK_RAW_MAX),
+            ("방어", a.defense_raw(), DEFENSE_RAW_MAX),
+            ("책략", a.strategy_raw(), STRATEGY_RAW_MAX),
+        ],
+        None => [("무력", o.strength, 100), ("지력", o.int, 100), ("통솔", o.lead, 100)],
+    }
 }
 
 /// Row `i` (무력, 지력, 통솔) of the abilities on the detail page.
@@ -419,10 +435,7 @@ impl OfficersScreen {
             draw_highlight(ability_rect(gfx.size(), row), true, ctx.time);
         }
         let by = y + 120.0;
-        for (i, (label, v)) in [("무력", o.strength), ("지력", o.int), ("통솔", o.lead)]
-            .into_iter()
-            .enumerate()
-        {
+        for (i, (label, v, max)) in ability_rows(o).into_iter().enumerate() {
             let ry = by + i as f32 * 14.0;
             gfx.text(label, cx, ry, small);
             gfx.text_aligned(
@@ -436,7 +449,7 @@ impl OfficersScreen {
             draw_gauge(
                 Rect::new(cx + 28.0, ry + 4.0, cw - 56.0, 5.0),
                 v as f32,
-                100.0,
+                max as f32,
                 GaugeKind::Custom(theme::TEXT_ACCENT),
             );
             if self.edit == Some(i) {

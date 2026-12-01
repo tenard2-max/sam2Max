@@ -603,7 +603,8 @@ portrait = "jianyong"              # uses gfx/portraits/jianyong.png
 | `courtesy` | string | `""` | Courtesy name (字). |
 | `class` | class id | required | Class when the officer joins or appears. |
 | `level` | 1..=`level_cap` | required | Level when the officer joins (player) or appears (enemy/ally default). |
-| `str` / `int` / `lead` | 0..=100 | required | 무력 (attack, counter chance), 지력 (MP, strategies), 통솔 (defence). |
+| `str` / `int` / `lead` | 0..=100 | required unless `abilities` | 무력 (attack, counter chance), 지력 (MP, strategies), 통솔 (defence). |
+| `abilities` | `{ force, intel, politics, charm, magic, science, stamina }`, each 0..=999 | none | Sam2Ex abilities (무력·지력·정치·매력·법술·과학·내공). Replaces `str`/`int`/`lead` (an officer may not list both): attack = 무력, defence = 무력/2 + 내공/2 + 지력/3 + 법술/2, strategy = 지력 + 법술, each divided by its maximum (999, 1831.5, 1998) and scaled to 0..=100 for the battle rules. 정치·매력·과학 are not battle inputs. |
 | `portrait` | string | the id | Portrait key: `gfx/portraits/<key>.png`. |
 | `equip` | `{ weapon, armor, accessory }` | empty | Starting equipment; each item must be of the slot's kind. |
 | `lord` | bool | `false` | The player's lord: always deployed (unless a battle forbids them), and the battle is lost if they retreat. The campaign needs at least one lord among its starting officers. |

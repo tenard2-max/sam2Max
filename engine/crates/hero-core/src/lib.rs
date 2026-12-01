@@ -2,6 +2,7 @@
 //! scripting, campaign state and the battle rules. No graphics, audio or OS access
 //! (except the optional [`pack::DirSource`]), so it runs natively, in WebAssembly and in tests.
 
+pub mod abilities;
 pub mod battle;
 pub mod battledef;
 pub mod campaign;

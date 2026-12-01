@@ -3783,6 +3783,7 @@ pub fn original_officers(
             strength: stat(p.war),
             int: stat(p.intelligence),
             lead: stat(p.leadership),
+            abilities: None,
             portrait: None,
             equip,
             lord: false,

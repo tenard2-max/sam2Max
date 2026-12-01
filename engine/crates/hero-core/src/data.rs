@@ -6,6 +6,7 @@
 //! families, elements) is a plain `String` id that [`crate::pack::Pack::validate`] cross-checks.
 //! The formulas that use these numbers are described in `docs/RULES.md`.
 
+pub use crate::abilities::Abilities;
 use crate::geom::Pos;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -448,38 +449,131 @@ impl Equipment {
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(try_from = "OfficerDefToml", into = "OfficerDefToml")]
 pub struct OfficerDef {
     pub id: Id,
     /// Display name (Korean), e.g. `유비`.
     pub name: String,
-    #[serde(default)]
     pub hanja: String,
     /// Courtesy name (字), e.g. `현덕`.
-    #[serde(default)]
     pub courtesy: String,
     pub class: Id,
     /// Level when the officer first appears (enemy/ally default, or join level).
     pub level: u32,
-    /// 무력 — drives attack and counter chance.
-    #[serde(rename = "str")]
+    /// 무력 — drives attack and counter chance. Derived from `abilities` when it is set.
     pub strength: i32,
-    /// 지력 — drives MP and strategy power/resistance.
+    /// 지력 — drives MP and strategy power/resistance. Derived from `abilities` when it is set.
     pub int: i32,
-    /// 통솔 — drives defense.
+    /// 통솔 — drives defense. Derived from `abilities` when it is set.
     pub lead: i32,
+    /// Sam2Ex abilities (`0..=999`). When set, `str`/`int`/`lead` are not written in the file and
+    /// the three fields above are derived from them ([`Abilities::battle_inputs`]).
+    pub abilities: Option<Abilities>,
     /// Portrait key (defaults to the officer id).
-    #[serde(default)]
     pub portrait: Option<String>,
-    #[serde(default)]
     pub equip: Equipment,
     /// The player's lord: if this unit retreats the battle is lost.
-    #[serde(default)]
     pub lord: bool,
     /// Cannot use class-change items (Liu Bei in the original).
-    #[serde(default)]
     pub fixed_class: bool,
-    #[serde(default)]
     pub bio: String,
+}
+
+/// `[[officer]]` as written in `officers.toml`: either `str`/`int`/`lead` or `abilities`.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+struct OfficerDefToml {
+    id: Id,
+    name: String,
+    #[serde(default)]
+    hanja: String,
+    #[serde(default)]
+    courtesy: String,
+    class: Id,
+    level: u32,
+    #[serde(rename = "str", default, skip_serializing_if = "Option::is_none")]
+    strength: Option<i32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    int: Option<i32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    lead: Option<i32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    abilities: Option<Abilities>,
+    #[serde(default)]
+    portrait: Option<String>,
+    #[serde(default)]
+    equip: Equipment,
+    #[serde(default)]
+    lord: bool,
+    #[serde(default)]
+    fixed_class: bool,
+    #[serde(default)]
+    bio: String,
+}
+
+impl TryFrom<OfficerDefToml> for OfficerDef {
+    type Error = String;
+
+    fn try_from(t: OfficerDefToml) -> Result<Self, Self::Error> {
+        let (strength, int, lead) = match (t.abilities, t.strength, t.int, t.lead) {
+            (Some(a), None, None, None) => {
+                let b = a.battle_inputs();
+                (b.strength, b.int, b.lead)
+            }
+            (Some(_), _, _, _) => {
+                return Err(format!(
+                    "officer `{}`: `abilities` replaces `str`/`int`/`lead`, remove them",
+                    t.id
+                ))
+            }
+            (None, Some(s), Some(i), Some(l)) => (s, i, l),
+            (None, _, _, _) => {
+                return Err(format!(
+                    "officer `{}` needs `str`, `int` and `lead` (or `abilities`)",
+                    t.id
+                ))
+            }
+        };
+        Ok(OfficerDef {
+            id: t.id,
+            name: t.name,
+            hanja: t.hanja,
+            courtesy: t.courtesy,
+            class: t.class,
+            level: t.level,
+            strength,
+            int,
+            lead,
+            abilities: t.abilities,
+            portrait: t.portrait,
+            equip: t.equip,
+            lord: t.lord,
+            fixed_class: t.fixed_class,
+            bio: t.bio,
+        })
+    }
+}
+
+impl From<OfficerDef> for OfficerDefToml {
+    fn from(d: OfficerDef) -> Self {
+        let legacy = |v: i32| d.abilities.is_none().then_some(v);
+        OfficerDefToml {
+            strength: legacy(d.strength),
+            int: legacy(d.int),
+            lead: legacy(d.lead),
+            id: d.id,
+            name: d.name,
+            hanja: d.hanja,
+            courtesy: d.courtesy,
+            class: d.class,
+            level: d.level,
+            abilities: d.abilities,
+            portrait: d.portrait,
+            equip: d.equip,
+            lord: d.lord,
+            fixed_class: d.fixed_class,
+            bio: d.bio,
+        }
+    }
 }
 
 impl ItemDef {
@@ -523,6 +617,55 @@ mod tests {
         assert_eq!(GameRules::exp_lookup(&t, -1), 1);
         assert_eq!(GameRules::exp_lookup(&t, 0), 6);
         assert_eq!(GameRules::exp_lookup(&t, 30), 12);
+    }
+
+    const ABILITY_OFFICER: &str = r#"
+        id = "g0001"
+        name = "조조"
+        class = "short_infantry"
+        level = 1
+        abilities = { force = 780, intel = 920, politics = 950, charm = 860, magic = 600, science = 720, stamina = 700 }
+    "#;
+
+    #[test]
+    fn officer_with_abilities_derives_battle_inputs() {
+        let o: OfficerDef = toml::from_str(ABILITY_OFFICER).unwrap();
+        assert_eq!((o.strength, o.int, o.lead), (78, 76, 74));
+        assert_eq!(o.abilities.map(|a| a.politics), Some(950));
+    }
+
+    #[test]
+    fn officer_with_abilities_round_trips_without_str_int_lead() {
+        let o: OfficerDef = toml::from_str(ABILITY_OFFICER).unwrap();
+        let text = toml::to_string(&o).unwrap();
+        assert!(!text.contains("str ="), "{text}");
+        assert!(!text.contains("lead ="), "{text}");
+        assert_eq!(toml::from_str::<OfficerDef>(&text).unwrap(), o);
+    }
+
+    #[test]
+    fn officer_needs_str_int_lead_or_abilities_but_not_both() {
+        let legacy = r#"
+            id = "liu_bei"
+            name = "유비"
+            class = "short_infantry"
+            level = 1
+            str = 75
+            int = 64
+            lead = 91
+        "#;
+        let o: OfficerDef = toml::from_str(legacy).unwrap();
+        assert_eq!((o.strength, o.int, o.lead, o.abilities), (75, 64, 91, None));
+        let text = toml::to_string(&o).unwrap();
+        assert_eq!(toml::from_str::<OfficerDef>(&text).unwrap(), o);
+
+        let both = format!("{ABILITY_OFFICER}\nstr = 10");
+        let err = toml::from_str::<OfficerDef>(&both).unwrap_err().to_string();
+        assert!(err.contains("replaces"), "{err}");
+
+        let neither = legacy.replace("str = 75", "");
+        let err = toml::from_str::<OfficerDef>(&neither).unwrap_err().to_string();
+        assert!(err.contains("needs"), "{err}");
     }
 
     #[test]

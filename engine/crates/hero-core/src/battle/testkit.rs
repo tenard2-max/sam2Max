@@ -320,6 +320,7 @@ fn officer(id: &str, class: &str, level: u32, stats: [i32; 3], lord: bool) -> Of
         strength: stats[0],
         int: stats[1],
         lead: stats[2],
+        abilities: None,
         portrait: None,
         equip: Equipment::default(),
         lord,
@@ -508,6 +509,7 @@ pub fn officer_state(pack: &Pack, id: &str) -> OfficerState {
         strength: o.strength,
         int: o.int,
         lead: o.lead,
+        abilities: o.abilities,
         equip: o.equip.clone(),
         away: false,
     }

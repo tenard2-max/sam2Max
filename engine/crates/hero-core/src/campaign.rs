@@ -2,7 +2,7 @@
 
 use crate::battle::{BattleState, Outcome};
 use crate::battledef::Side;
-use crate::data::{Effect, Equipment, Id, ItemDef, ItemKind, OfficerDef};
+use crate::data::{Abilities, Effect, Equipment, Id, ItemDef, ItemKind, OfficerDef};
 use crate::pack::Pack;
 use crate::script::{cmp_field, Compare};
 use serde::{Deserialize, Serialize};
@@ -173,6 +173,10 @@ pub struct OfficerState {
     pub strength: i32,
     pub int: i32,
     pub lead: i32,
+    /// Sam2Ex abilities (`0..=999`) the officer joined with; `str`/`int`/`lead` above are derived
+    /// from them at join time and then grow on their own (items, story).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub abilities: Option<Abilities>,
     pub equip: Equipment,
     /// Away from the army for now (`@away`): kept with all their progress but not deployed,
     /// until `@join` brings them back.
@@ -240,6 +244,7 @@ impl OfficerState {
             strength: def.strength,
             int: def.int,
             lead: def.lead,
+            abilities: def.abilities,
             equip: def.equip.clone(),
             away: false,
         }
