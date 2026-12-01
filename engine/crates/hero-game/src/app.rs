@@ -29,7 +29,7 @@
 use crate::assets::Media;
 use crate::audio::{sfx, Audio};
 use crate::flow::{Flow, Session};
-use crate::gfx::{fill_rect, Gfx, TextStyle};
+use crate::gfx::{canvas_size, fill_rect, Gfx, TextStyle, DEFAULT_CANVAS};
 use crate::input::Input;
 use crate::platform::storage::KeyValueStore;
 use crate::platform::{DataRoot, LaunchOptions};
@@ -138,6 +138,32 @@ impl Ctx {
         self.pack.as_deref().map(|p| p.manifest.id.as_str())
     }
 
+    /// Set the zoom of the canvas and the input together (see [`crate::gfx`]); returns the
+    /// previous zoom. Drawing needs the canvas begun again ([`Ctx::zoomed_draw`] does it).
+    pub fn set_zoom(&self, zoom: u32) -> u32 {
+        self.input.set_zoom(zoom);
+        self.gfx.canvas.set_zoom(zoom)
+    }
+
+    /// Run `f` (an update or a layout) at `zoom`, then go back to the zoom before.
+    pub fn zoomed<R>(&mut self, zoom: u32, f: impl FnOnce(&mut Ctx) -> R) -> R {
+        let before = self.set_zoom(zoom);
+        let result = f(self);
+        self.set_zoom(before);
+        result
+    }
+
+    /// Draw with `f` at `zoom`, then go back to the zoom before; begins the canvas at each
+    /// switch so what is drawn lands at the right scale.
+    pub fn zoomed_draw<R>(&self, zoom: u32, f: impl FnOnce(&Ctx) -> R) -> R {
+        let before = self.set_zoom(zoom);
+        self.gfx.canvas.begin();
+        let result = f(self);
+        self.set_zoom(before);
+        self.gfx.canvas.begin();
+        result
+    }
+
     /// Apply the current settings (volumes, fullscreen) and persist them. Storage failures are
     /// reported with a toast.
     pub fn commit_settings(&mut self) {
@@ -211,6 +237,20 @@ pub trait Screen {
         false
     }
 
+    /// Canvas size of this screen when it is not the pack's ([`crate::gfx::canvas_size`]):
+    /// the app switches the canvas when the screen comes up and back when a screen without
+    /// one replaces it. Overlays keep the canvas of the screen below them.
+    fn canvas_size(&self) -> Option<Vec2> {
+        None
+    }
+
+    /// Zoom ([`crate::gfx::Canvas::set_zoom`]) this screen, the overlays above it and the
+    /// toasts are updated and drawn at, for a large [`Screen::canvas_size`]; parts drawn in full
+    /// detail switch back to 1 with [`Ctx::zoomed_draw`]. Ignored for overlays.
+    fn ui_zoom(&self) -> u32 {
+        1
+    }
+
     /// Where this screen is, for a quick save ([`crate::quicksave`]). Called on **every** screen
     /// of the stack, bottom to top; the default reports nothing, which is right for every screen
     /// whose state is fully in the session's campaign (camp, menus, settings). A screen with
@@ -252,10 +292,44 @@ fn in_camp_view<R>(ctx: &mut Ctx, framed: bool, f: impl FnOnce(&mut Ctx) -> R) -
     result
 }
 
-/// [`Screen::on_enter`] in the camp frame's view for a camp screen.
-fn enter_screen(ctx: &mut Ctx, screen: &mut dyn Screen, how: Enter) {
+/// [`Screen::on_enter`] at the stack's `zoom`, in the camp frame's view for a camp screen.
+fn enter_screen(ctx: &mut Ctx, screen: &mut dyn Screen, how: Enter, zoom: u32) {
     let framed = screen.in_camp_frame();
-    in_camp_view(ctx, framed, |ctx| screen.on_enter(ctx, how));
+    ctx.zoomed(zoom, |ctx| {
+        in_camp_view(ctx, framed, |ctx| screen.on_enter(ctx, how))
+    });
+}
+
+/// The base screen of a stack: the topmost one that is not an overlay (the bottom one when all
+/// are), whose canvas and zoom the screens above it share.
+fn base_index(stack: &[Box<dyn Screen>]) -> usize {
+    stack.iter().rposition(|s| !s.is_overlay()).unwrap_or(0)
+}
+
+/// [`Screen::ui_zoom`] of the stack's base screen.
+fn stack_zoom(stack: &[Box<dyn Screen>]) -> u32 {
+    stack.get(base_index(stack)).map_or(1, |s| s.ui_zoom())
+}
+
+/// Give the canvas the size `base` asks for ([`Screen::canvas_size`]), or the pack's again when
+/// it asks for none and the canvas was switched for a screen before it. `switched` remembers
+/// that, so screens that size the canvas themselves (loading, the UI gallery) keep their size.
+fn fit_canvas(ctx: &mut Ctx, switched: &mut bool, base: &dyn Screen) {
+    match base.canvas_size() {
+        Some(size) => {
+            ctx.gfx.canvas.set_size(size);
+            *switched = true;
+        }
+        None if *switched => {
+            let size = ctx
+                .pack
+                .as_deref()
+                .map_or(DEFAULT_CANVAS, |p| canvas_size(&p.manifest.presentation));
+            ctx.gfx.canvas.set_size(size);
+            *switched = false;
+        }
+        None => {}
+    }
 }
 
 enum Fade {
@@ -272,14 +346,25 @@ pub struct App {
     quit: bool,
     presented: bool,
     show_fps: bool,
+    /// The canvas has the size of a screen's [`Screen::canvas_size`], not the pack's.
+    own_canvas: bool,
+    /// Frames the stack has been still for, counted for `--screenshot`.
+    settled_frames: u32,
 }
+
+/// Frames the screen must be still (no fade, no loading, no media pending) before
+/// `--screenshot` captures it, so entrance animations have played.
+const SCREENSHOT_SETTLE_FRAMES: u32 = 30;
 
 impl App {
     pub fn new(mut ctx: Ctx, mut first: Box<dyn Screen>) -> App {
         if ctx.settings.fullscreen && crate::platform::can_toggle_fullscreen() {
             set_fullscreen(true);
         }
-        enter_screen(&mut ctx, first.as_mut(), Enter::Fresh);
+        let mut own_canvas = false;
+        fit_canvas(&mut ctx, &mut own_canvas, first.as_ref());
+        let zoom = first.ui_zoom();
+        enter_screen(&mut ctx, first.as_mut(), Enter::Fresh, zoom);
         App {
             ctx,
             stack: vec![first],
@@ -287,7 +372,35 @@ impl App {
             quit: false,
             presented: false,
             show_fps: false,
+            own_canvas,
+            settled_frames: 0,
         }
+    }
+
+    /// `--screenshot`: write the canvas once the screen has settled, then quit.
+    fn take_screenshot(&mut self) {
+        let Some(path) = self.ctx.options.screenshot.clone() else {
+            return;
+        };
+        let still = matches!(self.fade, Fade::Idle)
+            && self.ctx.media.pending() == 0
+            && !self.stack.iter().any(|s| s.name() == "loading");
+        self.settled_frames = if still { self.settled_frames + 1 } else { 0 };
+        if self.settled_frames < SCREENSHOT_SETTLE_FRAMES {
+            return;
+        }
+        if let Some(dir) = path.parent().filter(|d| !d.as_os_str().is_empty()) {
+            if let Err(e) = std::fs::create_dir_all(dir) {
+                macroquad::logging::error!("screenshot: cannot create {}: {}", dir.display(), e);
+            }
+        }
+        self.ctx
+            .gfx
+            .canvas
+            .capture()
+            .export_png(&path.to_string_lossy());
+        macroquad::logging::info!("screenshot written to {}", path.display());
+        self.quit = true;
     }
 
     /// Run one frame: input, update, draw. Returns `false` when the game should exit.
@@ -339,15 +452,19 @@ impl App {
                 }
             }
             Fade::Idle => {
+                let zoom = stack_zoom(&self.stack);
                 if let Some(top) = self.stack.last_mut() {
                     let framed = top.in_camp_frame();
-                    let transition = in_camp_view(&mut self.ctx, framed, |ctx| top.update(ctx));
+                    let transition = self
+                        .ctx
+                        .zoomed(zoom, |ctx| in_camp_view(ctx, framed, |ctx| top.update(ctx)));
                     self.handle(transition);
                 }
             }
         }
 
         self.draw();
+        self.take_screenshot();
         if !self.presented {
             self.presented = true;
             crate::platform::notify_ready();
@@ -504,39 +621,53 @@ impl App {
     }
 
     fn apply(&mut self, transition: Transition) {
-        let ctx = &mut self.ctx;
         match transition {
             Transition::None | Transition::Quit => {}
             // Both are resolved in `handle` before a transition can be applied.
             Transition::QuickSave | Transition::QuickLoad => {}
-            Transition::Push(mut screen) => {
-                enter_screen(ctx, screen.as_mut(), Enter::Fresh);
-                self.stack.push(screen);
-            }
+            Transition::Push(screen) => self.push(screen),
             Transition::Pop => {
                 if self.stack.len() <= 1 {
                     macroquad::logging::error!("screen stack: cannot pop the last screen");
                     return;
                 }
                 self.stack.pop();
+                let base = base_index(&self.stack);
+                fit_canvas(
+                    &mut self.ctx,
+                    &mut self.own_canvas,
+                    self.stack[base].as_ref(),
+                );
+                let zoom = stack_zoom(&self.stack);
                 if let Some(top) = self.stack.last_mut() {
-                    enter_screen(ctx, top.as_mut(), Enter::Resumed);
+                    enter_screen(&mut self.ctx, top.as_mut(), Enter::Resumed, zoom);
                 }
             }
-            Transition::Replace(mut screen) => {
+            Transition::Replace(screen) => {
                 self.stack.pop();
-                enter_screen(ctx, screen.as_mut(), Enter::Fresh);
-                self.stack.push(screen);
+                self.push(screen);
             }
             Transition::Flow(flow) => {
-                let mut screen = crate::flow::enter(flow, ctx);
+                let screen = crate::flow::enter(flow, &mut self.ctx);
                 self.stack.clear();
-                enter_screen(ctx, screen.as_mut(), Enter::Fresh);
-                self.stack.push(screen);
+                self.push(screen);
             }
         }
         // The new top screen starts with a clean input frame.
-        ctx.input.consume();
+        self.ctx.input.consume();
+    }
+
+    /// Put `screen` on top: a screen that is not an overlay gets its canvas first, so its
+    /// `on_enter` lays out on it.
+    fn push(&mut self, mut screen: Box<dyn Screen>) {
+        let zoom = if screen.is_overlay() {
+            stack_zoom(&self.stack)
+        } else {
+            fit_canvas(&mut self.ctx, &mut self.own_canvas, screen.as_ref());
+            screen.ui_zoom()
+        };
+        enter_screen(&mut self.ctx, screen.as_mut(), Enter::Fresh, zoom);
+        self.stack.push(screen);
     }
 
     fn draw(&mut self) {
@@ -544,7 +675,9 @@ impl App {
         let stack = &self.stack;
         ctx.gfx.canvas.begin();
         clear_background(BLACK);
-        let base = stack.iter().rposition(|s| !s.is_overlay()).unwrap_or(0);
+        let base = base_index(stack);
+        ctx.set_zoom(stack_zoom(stack));
+        ctx.gfx.canvas.begin();
         let frame = ctx
             .pack
             .as_deref()
@@ -590,6 +723,7 @@ impl App {
             );
             ctx.gfx.text(&text, 3.0, 0.0, TextStyle::small(theme::TEXT));
         }
+        ctx.set_zoom(1);
         ctx.gfx.canvas.present(theme::LETTERBOX);
     }
 }

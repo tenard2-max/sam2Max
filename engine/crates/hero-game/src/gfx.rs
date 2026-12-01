@@ -22,6 +22,15 @@
 //! Mouse and touch positions are converted with [`Canvas::screen_to_virtual`] (done once per
 //! frame by [`crate::input::Input`]).
 //!
+//! # Zoom
+//!
+//! A screen on a large canvas (the strategy screens' 1920×1080) draws its widgets at an integer
+//! **zoom** ([`Canvas::set_zoom`]): one virtual pixel is then `zoom` canvas pixels, so
+//! [`Gfx::size`] shrinks by `zoom`, text is rasterised at `zoom` times its size (still one glyph
+//! texel per real pixel) and widgets laid out for small canvases keep a readable size, while
+//! the screen's own art (a map) is drawn at zoom 1 in full detail. The input follows the same
+//! zoom ([`crate::input::Input::set_zoom`]); [`crate::app::Ctx::zoomed`] switches both.
+//!
 //! # Text
 //!
 //! [`Gfx::text`] draws a single line whose **top-left** corner is `(x, y)`; the line box is
@@ -34,6 +43,7 @@
 use hero_core::pack::Presentation;
 use macroquad::color::hsl_to_rgb;
 use macroquad::prelude::*;
+use std::cell::Cell;
 
 /// Canvas size before a pack is loaded and for packs without `[presentation] canvas`: the base
 /// pack's 480×270 (`hero_core::pack::DEFAULT_CANVAS`).
@@ -82,9 +92,11 @@ pub fn present_rect(screen_w: f32, screen_h: f32, canvas: Vec2, scale: u32) -> R
 pub struct Canvas {
     size: Vec2,
     target: RenderTarget,
-    camera: Camera2D,
     /// A part of the canvas screens draw into as if it were the whole canvas ([`Canvas::set_view`]).
     view: Option<Rect>,
+    /// Canvas pixels per virtual pixel ([`Canvas::set_zoom`]); a cell so drawing code, which
+    /// only borrows the canvas, can switch it.
+    zoom: Cell<u32>,
     scale: u32,
     present: Rect,
     screen: (f32, f32),
@@ -95,12 +107,11 @@ impl Canvas {
     pub fn new(size: Vec2) -> Canvas {
         let (sw, sh) = (screen_width(), screen_height());
         let scale = integer_scale(sw, sh, size);
-        let (target, camera) = Self::make_target(size, scale);
         let canvas = Canvas {
             size,
-            target,
-            camera,
+            target: Self::make_target(size, scale),
             view: None,
+            zoom: Cell::new(1),
             scale,
             present: present_rect(sw, sh, size, scale),
             screen: (sw, sh),
@@ -109,19 +120,34 @@ impl Canvas {
         canvas
     }
 
-    fn make_target(size: Vec2, scale: u32) -> (RenderTarget, Camera2D) {
-        let target = render_target(size.x as u32 * scale, size.y as u32 * scale);
-        let mut camera = Camera2D::from_display_rect(Rect::new(0.0, 0.0, size.x, size.y));
-        camera.render_target = Some(target.clone());
-        (target, camera)
+    fn make_target(size: Vec2, scale: u32) -> RenderTarget {
+        render_target(size.x as u32 * scale, size.y as u32 * scale)
     }
 
-    /// Virtual canvas size in pixels; the size of the view while one is set.
+    /// The camera for the current view and zoom: virtual position `p` lands on canvas pixel
+    /// `view corner + p · zoom`.
+    fn make_camera(&self) -> Camera2D {
+        let area = self
+            .view
+            .unwrap_or(Rect::new(0.0, 0.0, self.size.x, self.size.y));
+        let z = self.zoom() as f32;
+        let mut camera = Camera2D::from_display_rect(Rect::new(
+            -area.x / z,
+            -area.y / z,
+            self.size.x / z,
+            self.size.y / z,
+        ));
+        camera.render_target = Some(self.target.clone());
+        camera
+    }
+
+    /// Virtual canvas size in pixels: the size of the view while one is set, divided by the
+    /// zoom.
     pub fn size(&self) -> Vec2 {
-        self.view.map_or(self.size, |v| v.size())
+        self.view.map_or(self.size, |v| v.size()) / self.zoom() as f32
     }
 
-    /// Size of the whole canvas, whether or not a view is set.
+    /// Size of the whole canvas in canvas pixels, whatever the view and the zoom.
     pub fn full_size(&self) -> Vec2 {
         self.size
     }
@@ -132,11 +158,18 @@ impl Canvas {
     /// whole canvas. Takes effect at once when drawing into the canvas.
     pub fn set_view(&mut self, view: Option<Rect>) {
         self.view = view;
-        let area = view.unwrap_or(Rect::new(0.0, 0.0, self.size.x, self.size.y));
-        let mut camera =
-            Camera2D::from_display_rect(Rect::new(-area.x, -area.y, self.size.x, self.size.y));
-        camera.render_target = Some(self.target.clone());
-        self.camera = camera;
+    }
+
+    /// Canvas pixels per virtual pixel (1 unless a screen zooms its widgets, see the module
+    /// docs).
+    pub fn zoom(&self) -> u32 {
+        self.zoom.get().max(1)
+    }
+
+    /// Draw at `zoom` canvas pixels per virtual pixel (0 counts as 1); returns the previous
+    /// zoom. Takes effect with the next [`Canvas::begin`].
+    pub fn set_zoom(&self, zoom: u32) -> u32 {
+        self.zoom.replace(zoom.max(1)).max(1)
     }
 
     /// Switch to another virtual size (a pack's presentation profile); recreates the render
@@ -148,9 +181,7 @@ impl Canvas {
         let (sw, sh) = self.screen;
         self.size = size;
         self.scale = integer_scale(sw, sh, size);
-        let (target, camera) = Self::make_target(size, self.scale);
-        self.target = target;
-        self.camera = camera;
+        self.target = Self::make_target(size, self.scale);
         self.view = None;
         self.present = present_rect(sw, sh, size, self.scale);
         self.apply_present_filter();
@@ -179,9 +210,7 @@ impl Canvas {
         let scale = integer_scale(sw, sh, self.size);
         let changed = scale != self.scale;
         if changed {
-            let (target, camera) = Self::make_target(self.size, scale);
-            self.target = target;
-            self.camera = camera;
+            self.target = Self::make_target(self.size, scale);
             self.scale = scale;
         }
         self.present = present_rect(sw, sh, self.size, self.scale);
@@ -189,9 +218,14 @@ impl Canvas {
         changed
     }
 
-    /// Integer scale `S` (real pixels per virtual pixel in the render target).
+    /// Integer scale `S` (render target pixels per canvas pixel).
     pub fn scale(&self) -> u32 {
         self.scale
+    }
+
+    /// Render target pixels per virtual pixel: `S` times the zoom.
+    pub fn pixel_scale(&self) -> u32 {
+        self.scale * self.zoom()
     }
 
     /// Where the canvas appears in the window, in window pixels.
@@ -199,9 +233,9 @@ impl Canvas {
         self.present
     }
 
-    /// Route drawing into the canvas (virtual coordinates).
+    /// Route drawing into the canvas (virtual coordinates at the current view and zoom).
     pub fn begin(&self) {
-        set_camera(&self.camera);
+        set_camera(&self.make_camera());
     }
 
     /// Draw the canvas to the window, filling the letterbox area with `letterbox`.
@@ -221,7 +255,14 @@ impl Canvas {
         );
     }
 
-    /// Window pixel position -> virtual position (may lie outside the canvas).
+    /// What has been drawn into the render target so far, bottom row first (as
+    /// [`Image::export_png`] expects).
+    pub fn capture(&self) -> Image {
+        self.target.texture.get_texture_data()
+    }
+
+    /// Window pixel position -> canvas position (may lie outside the canvas); zoom and view
+    /// are applied by [`crate::input::Input`].
     pub fn screen_to_virtual(&self, p: Vec2) -> Vec2 {
         screen_to_virtual(self.present, self.size, p)
     }
@@ -424,9 +465,9 @@ impl Gfx {
         }
     }
 
-    /// Integer canvas scale `S`.
+    /// Render target pixels per virtual pixel: the integer canvas scale `S` times the zoom.
     pub fn scale(&self) -> u32 {
-        self.canvas.scale()
+        self.canvas.pixel_scale()
     }
 
     /// Virtual canvas size in pixels (the loaded pack's presentation profile).

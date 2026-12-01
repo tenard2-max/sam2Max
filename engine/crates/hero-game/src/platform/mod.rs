@@ -1,7 +1,7 @@
 //! Platform layer: everything that differs between the native build and the browser build.
 //!
-//! * [`LaunchOptions`] — command line (`--data <dir>`, `--original <dir>`, `--gallery`) natively,
-//!   the URL hash (`#gallery`) on the web.
+//! * [`LaunchOptions`] — command line (`--data <dir>`, `--original <dir>`, `--gallery`, dev
+//!   option `--screenshot <file>`) natively, the URL hash (`#gallery`) on the web.
 //! * [`DataRoot`] — where the data pack lives. Natively it is resolved from `--data`, the
 //!   `EIKETSUDEN_DATA` environment variable, `<exe dir>/data/base` and `./data/base` (first match
 //!   wins); on the web it is the relative URL `data/base/` next to `index.html`. Text files of the
@@ -52,6 +52,9 @@ pub struct LaunchOptions {
     pub original_dir: Option<PathBuf>,
     /// Start the UI gallery dev screen instead of the game (`--gallery` / `#gallery`).
     pub gallery: bool,
+    /// Dev option (`--screenshot <file.png>`), native only: once the first screen after the
+    /// loading screen has settled, write the canvas to this PNG file and quit.
+    pub screenshot: Option<PathBuf>,
     /// Problems found while parsing the options (unknown flags, ...). Logged at startup.
     pub warnings: Vec<String>,
 }
@@ -88,11 +91,19 @@ impl LaunchOptions {
                         .warnings
                         .push("--original needs a directory argument".into()),
                 },
+                "--screenshot" => match args.next() {
+                    Some(file) => opts.screenshot = Some(PathBuf::from(file)),
+                    None => opts
+                        .warnings
+                        .push("--screenshot needs a file argument".into()),
+                },
                 other => {
                     if let Some(dir) = other.strip_prefix("--data=") {
                         opts.data_dir = Some(PathBuf::from(dir));
                     } else if let Some(dir) = other.strip_prefix("--original=") {
                         opts.original_dir = Some(PathBuf::from(dir));
+                    } else if let Some(file) = other.strip_prefix("--screenshot=") {
+                        opts.screenshot = Some(PathBuf::from(file));
                     } else {
                         opts.warnings
                             .push(format!("unknown argument `{other}` ignored"));
@@ -561,6 +572,13 @@ mod tests {
         let o = LaunchOptions::parse_args(args(&["--original"]));
         assert_eq!(o.original_dir, None);
         assert_eq!(o.warnings, vec!["--original needs a directory argument"]);
+
+        let o = LaunchOptions::parse_args(args(&["--screenshot", "shot.png"]));
+        assert_eq!(o.screenshot, Some(PathBuf::from("shot.png")));
+        let o = LaunchOptions::parse_args(args(&["--screenshot=a/b.png"]));
+        assert_eq!(o.screenshot, Some(PathBuf::from("a/b.png")));
+        let o = LaunchOptions::parse_args(args(&["--screenshot"]));
+        assert_eq!(o.warnings, vec!["--screenshot needs a file argument"]);
     }
 
     #[test]

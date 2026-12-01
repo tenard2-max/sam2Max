@@ -18,12 +18,14 @@
 
 use crate::gfx::Canvas;
 use macroquad::prelude::*;
+use std::cell::Cell;
 
 /// Delay before a held direction key starts repeating, in seconds.
 pub const REPEAT_DELAY: f32 = 0.32;
 /// Interval between repeats of a held direction key, in seconds.
 pub const REPEAT_RATE: f32 = 0.075;
-/// Pointer movement (virtual pixels) that turns a press into a drag.
+/// Pointer movement (pixels of the default 480-wide canvas) that turns a press into a drag; a
+/// wider canvas scales it up so a tap stays as easy to land ([`drag_threshold`]).
 pub const DRAG_THRESHOLD: f32 = 4.0;
 
 const CONFIRM_KEYS: [KeyCode; 4] = [KeyCode::Z, KeyCode::Enter, KeyCode::Space, KeyCode::KpEnter];
@@ -141,6 +143,9 @@ pub struct Input {
     /// Size of the canvas the pointer positions refer to (zero before the first update, when
     /// no pointer position is known yet).
     canvas: Vec2,
+    /// Canvas pixels per virtual pixel of the positions handed out ([`Input::set_zoom`]); the
+    /// positions are kept in canvas pixels. A cell so drawing code can switch it.
+    zoom: Cell<u32>,
 }
 
 impl Input {
@@ -167,6 +172,16 @@ impl Input {
         self.canvas = canvas;
     }
 
+    /// Hand out positions at `zoom` canvas pixels per virtual pixel, matching
+    /// [`crate::gfx::Canvas::set_zoom`] (0 counts as 1); returns the previous zoom.
+    pub fn set_zoom(&self, zoom: u32) -> u32 {
+        self.zoom.replace(zoom.max(1)).max(1)
+    }
+
+    fn zoom(&self) -> f32 {
+        self.zoom.get().max(1) as f32
+    }
+
     fn shift(&mut self, by: Vec2) {
         self.pointer += by;
         self.prev_pointer += by;
@@ -185,7 +200,8 @@ impl Input {
     /// Read macroquad's input state for this frame. Called by the app once per frame.
     pub fn update(&mut self, dt: f32, canvas: &Canvas) {
         self.consumed = false;
-        self.canvas = canvas.size();
+        self.canvas = canvas.full_size();
+        let threshold = drag_threshold(self.canvas);
         let any_key = |keys: &[KeyCode]| keys.iter().any(|k| is_key_pressed(*k));
         self.confirm_key = any_key(&CONFIRM_KEYS);
         self.cancel_key = any_key(&CANCEL_KEYS);
@@ -214,7 +230,7 @@ impl Input {
             });
         }
         if let Some(press) = self.press.as_mut() {
-            if !press.dragging && press.origin.distance(pointer) > DRAG_THRESHOLD {
+            if !press.dragging && press.origin.distance(pointer) > threshold {
                 press.dragging = true;
             }
             if press.dragging {
@@ -300,7 +316,7 @@ impl Input {
 
     /// Pointer position in virtual pixels, `None` when outside the canvas.
     pub fn pointer(&self) -> Option<Vec2> {
-        in_canvas(self.pointer, self.canvas).then_some(self.pointer)
+        in_canvas(self.pointer, self.canvas).then_some(self.pointer / self.zoom())
     }
 
     /// The pointer moved this frame (hover highlighting should follow only real movement, so a
@@ -322,7 +338,7 @@ impl Input {
     /// A click or tap completed this frame, at this virtual position.
     pub fn tap(&self) -> Option<Vec2> {
         if self.live() {
-            self.tap
+            self.tap.map(|t| t / self.zoom())
         } else {
             None
         }
@@ -353,11 +369,15 @@ impl Input {
 
     /// The current drag gesture, if the pointer is held and has moved past the threshold.
     pub fn drag(&self) -> Option<Drag> {
-        if self.live() {
-            self.drag
-        } else {
-            None
+        if !self.live() {
+            return None;
         }
+        let z = self.zoom();
+        self.drag.map(|d| Drag {
+            origin: d.origin / z,
+            pos: d.pos / z,
+            delta: d.delta / z,
+        })
     }
 
     /// Any key, button or touch was pressed this frame (used to unlock web audio).
@@ -369,6 +389,12 @@ impl Input {
 /// Whether `p` lies on a `canvas` sized canvas.
 fn in_canvas(p: Vec2, canvas: Vec2) -> bool {
     p.x >= 0.0 && p.y >= 0.0 && p.x < canvas.x && p.y < canvas.y
+}
+
+/// [`DRAG_THRESHOLD`] in pixels of a `canvas` sized canvas: as many as on the default canvas
+/// shown at the same window size, never fewer.
+pub fn drag_threshold(canvas: Vec2) -> f32 {
+    DRAG_THRESHOLD * (canvas.x / crate::gfx::DEFAULT_CANVAS.x).max(1.0)
 }
 
 #[cfg(test)]
@@ -394,6 +420,46 @@ mod tests {
         input.tap = Some(vec2(600.0, 50.0));
         input.enter_view(view);
         assert_eq!((input.pointer(), input.tap()), (None, None));
+    }
+
+    #[test]
+    fn a_zoom_divides_the_positions_handed_out() {
+        let mut input = Input {
+            pointer: vec2(1000.0, 500.0),
+            tap: Some(vec2(1000.0, 500.0)),
+            drag: Some(Drag {
+                origin: vec2(100.0, 100.0),
+                pos: vec2(140.0, 120.0),
+                delta: vec2(4.0, 2.0),
+            }),
+            canvas: vec2(1920.0, 1080.0),
+            ..Input::default()
+        };
+        assert_eq!(input.set_zoom(2), 1);
+        assert_eq!(input.pointer(), Some(vec2(500.0, 250.0)));
+        assert!(input.tapped(Rect::new(490.0, 240.0, 20.0, 20.0)));
+        let d = input.drag().unwrap();
+        assert_eq!(
+            (d.origin, d.pos, d.delta),
+            (vec2(50.0, 50.0), vec2(70.0, 60.0), vec2(2.0, 1.0))
+        );
+        // Off the canvas stays off whatever the zoom; zoom 0 counts as 1.
+        input.pointer = vec2(1930.0, 10.0);
+        assert_eq!(input.pointer(), None);
+        assert_eq!(input.set_zoom(0), 2);
+        input.pointer = vec2(10.0, 10.0);
+        assert_eq!(input.pointer(), Some(vec2(10.0, 10.0)));
+        // A view and a zoom combine: the view moves canvas pixels, the zoom divides the rest.
+        input.set_zoom(2);
+        input.enter_view(Rect::new(4.0, 4.0, 400.0, 400.0));
+        assert_eq!(input.pointer(), Some(vec2(3.0, 3.0)));
+    }
+
+    #[test]
+    fn the_drag_threshold_grows_with_wide_canvases() {
+        assert_eq!(drag_threshold(crate::gfx::DEFAULT_CANVAS), DRAG_THRESHOLD);
+        assert_eq!(drag_threshold(vec2(320.0, 200.0)), DRAG_THRESHOLD);
+        assert_eq!(drag_threshold(vec2(1920.0, 1080.0)), DRAG_THRESHOLD * 4.0);
     }
 
     #[test]
