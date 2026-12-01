@@ -1,0 +1,16 @@
+{
+  "hasCanvas": true,
+  "rec": {
+    "x": 60,
+    "y": 84.875,
+    "width": 1280,
+    "height": 720,
+    "top": 84.875,
+    "right": 1340,
+    "bottom": 804.875,
+    "left": 60
+  },
+  "cc": true,
+  "scene": "WorldSelect",
+  "bodyText": "Sam2Ex\n\nCreated with Cocos Creator"
+}

@@ -1,0 +1,282 @@
+{
+  "version": 1,
+  "basePath": "assets/resources/",
+  "images": [
+    {
+      "id": "ui.world_select.bg",
+      "path": "textures/ui/world_select_bg.png",
+      "description": "세계 선택 배경",
+      "status": "placeholder"
+    },
+    {
+      "id": "ui.world_select.btn",
+      "path": "textures/ui/world_button.png",
+      "description": "세계 선택 버튼",
+      "status": "placeholder"
+    },
+    {
+      "id": "map.world1.overview",
+      "path": "textures/maps/world1_overview.png",
+      "description": "세계1 메인지도",
+      "status": "placeholder"
+    },
+    {
+      "id": "map.world1.mountain_icon",
+      "path": "textures/worldmap/mountain_icon.png",
+      "description": "세계1 산 hex 오버레이 (오리지널 이소메트릭)",
+      "status": "ready"
+    },
+    {
+      "id": "map.world1.mountain_ridge",
+      "path": "textures/worldmap/mountain_ridge.png",
+      "description": "세계1 산맥 능선 클러스터 (오리지널)",
+      "status": "ready"
+    },
+    {
+      "id": "map.world1.road_tile",
+      "path": "textures/worldmap/road_tile.png",
+      "description": "세계1 흙길 도로 타일 + 중앙 가이드 (오리지널)",
+      "status": "ready"
+    },
+    {
+      "id": "battle.hex.tile",
+      "path": "textures/battle/hex_tile.png",
+      "description": "육각 전투 기본 타일",
+      "status": "placeholder"
+    },
+    {
+      "id": "portrait.general.1",
+      "path": "textures/portraits/portrait_1.png",
+      "description": "초상 조조 (공개 도메인 繡像 가공본)",
+      "status": "ready"
+    },
+    {
+      "id": "portrait.general.2",
+      "path": "textures/portraits/portrait_2.png",
+      "description": "초상 유비 (공개 도메인 繡像 가공본)",
+      "status": "ready"
+    },
+    {
+      "id": "portrait.general.4",
+      "path": "textures/portraits/portrait_4.png",
+      "description": "초상 관우 (공개 도메인 繡像 가공본)",
+      "status": "ready"
+    },
+    {
+      "id": "portrait.general.5",
+      "path": "textures/portraits/portrait_5.png",
+      "description": "초상 장비 (공개 도메인 繡像 가공본)",
+      "status": "ready"
+    },
+    {
+      "id": "portrait.general.6",
+      "path": "textures/portraits/portrait_6.png",
+      "description": "초상 조운 (공개 도메인 繡像 가공본)",
+      "status": "ready"
+    },
+    {
+      "id": "portrait.general.7",
+      "path": "textures/portraits/portrait_7.png",
+      "description": "초상 제갈량 (공개 도메인 繡像 가공본)",
+      "status": "ready"
+    },
+    {
+      "id": "portrait.general.10",
+      "path": "textures/portraits/portrait_10.png",
+      "description": "초상 여포 (공개 도메인 繡像 가공본)",
+      "status": "ready"
+    },
+    {
+      "id": "portrait.general.12",
+      "path": "textures/portraits/portrait_12.png",
+      "description": "초상 강유 (공개 도메인 繡像 가공본)",
+      "status": "ready"
+    },
+    {
+      "id": "portrait.general.13",
+      "path": "textures/portraits/portrait_13.png",
+      "description": "초상 하후돈 (공개 도메인 繡像 가공본)",
+      "status": "ready"
+    },
+    {
+      "id": "portrait.general.14",
+      "path": "textures/portraits/portrait_14.png",
+      "description": "초상 하후연 (공개 도메인 繡像 가공본)",
+      "status": "ready"
+    },
+    {
+      "id": "portrait.general.15",
+      "path": "textures/portraits/portrait_15.png",
+      "description": "초상 장료 (공개 도메인 繡像 가공본)",
+      "status": "ready"
+    },
+    {
+      "id": "portrait.general.17",
+      "path": "textures/portraits/portrait_17.png",
+      "description": "초상 황충 (공개 도메인 繡像 가공본)",
+      "status": "ready"
+    },
+    {
+      "id": "portrait.general.18",
+      "path": "textures/portraits/portrait_18.png",
+      "description": "초상 마초 (공개 도메인 繡像 가공본)",
+      "status": "ready"
+    },
+    {
+      "id": "portrait.general.19",
+      "path": "textures/portraits/portrait_19.png",
+      "description": "초상 방통 (공개 도메인 繡像 가공본)",
+      "status": "ready"
+    },
+    {
+      "id": "portrait.general.21",
+      "path": "textures/portraits/portrait_21.png",
+      "description": "초상 곽가 (공개 도메인 繡像 가공본)",
+      "status": "ready"
+    },
+    {
+      "id": "portrait.general.22",
+      "path": "textures/portraits/portrait_22.png",
+      "description": "초상 순욱 (공개 도메인 繡像 가공본)",
+      "status": "ready"
+    },
+    {
+      "id": "portrait.general.23",
+      "path": "textures/portraits/portrait_23.png",
+      "description": "초상 장합 (공개 도메인 繡像 가공본)",
+      "status": "ready"
+    },
+    {
+      "id": "portrait.general.24",
+      "path": "textures/portraits/portrait_24.png",
+      "description": "초상 위연 (공개 도메인 繡像 가공본)",
+      "status": "ready"
+    },
+    {
+      "id": "portrait.general.26",
+      "path": "textures/portraits/portrait_26.png",
+      "description": "초상 감녕 (공개 도메인 繡像 가공본)",
+      "status": "ready"
+    },
+    {
+      "id": "portrait.general.27",
+      "path": "textures/portraits/portrait_27.png",
+      "description": "초상 태사자 (공개 도메인 繡像 가공본)",
+      "status": "ready"
+    },
+    {
+      "id": "portrait.general.32",
+      "path": "textures/portraits/portrait_32.png",
+      "description": "초상 원소 (공개 도메인 繡像 가공본)",
+      "status": "ready"
+    },
+    {
+      "id": "portrait.general.33",
+      "path": "textures/portraits/portrait_33.png",
+      "description": "초상 원술 (공개 도메인 繡像 가공본)",
+      "status": "ready"
+    },
+    {
+      "id": "portrait.general.34",
+      "path": "textures/portraits/portrait_34.png",
+      "description": "초상 공손찬 (공개 도메인 繡像 가공본)",
+      "status": "ready"
+    },
+    {
+      "id": "portrait.general.95",
+      "path": "textures/portraits/portrait_95.png",
+      "description": "초상 조인 (공개 도메인 繡像 가공본)",
+      "status": "ready"
+    },
+    {
+      "id": "portrait.general.96",
+      "path": "textures/portraits/portrait_96.png",
+      "description": "초상 조홍 (공개 도메인 繡像 가공본)",
+      "status": "ready"
+    },
+    {
+      "id": "portrait.general.99",
+      "path": "textures/portraits/portrait_99.png",
+      "description": "초상 허저 (공개 도메인 繡像 가공본)",
+      "status": "ready"
+    },
+    {
+      "id": "portrait.general.107",
+      "path": "textures/portraits/portrait_107.png",
+      "description": "초상 순유 (공개 도메인 繡像 가공본)",
+      "status": "ready"
+    },
+    {
+      "id": "portrait.general.111",
+      "path": "textures/portraits/portrait_111.png",
+      "description": "초상 서서 (공개 도메인 繡像 가공본)",
+      "status": "ready"
+    },
+    {
+      "id": "portrait.general.113",
+      "path": "textures/portraits/portrait_113.png",
+      "description": "초상 관평 (공개 도메인 繡像 가공본)",
+      "status": "ready"
+    },
+    {
+      "id": "portrait.general.116",
+      "path": "textures/portraits/portrait_116.png",
+      "description": "초상 마대 (공개 도메인 繡像 가공본)",
+      "status": "ready"
+    },
+    {
+      "id": "portrait.general.117",
+      "path": "textures/portraits/portrait_117.png",
+      "description": "초상 요화 (공개 도메인 繡像 가공본)",
+      "status": "ready"
+    },
+    {
+      "id": "portrait.general.129",
+      "path": "textures/portraits/portrait_129.png",
+      "description": "초상 법정 (공개 도메인 繡像 가공본)",
+      "status": "ready"
+    },
+    {
+      "id": "portrait.general.130",
+      "path": "textures/portraits/portrait_130.png",
+      "description": "초상 엄안 (공개 도메인 繡像 가공본)",
+      "status": "ready"
+    },
+    {
+      "id": "portrait.general.143",
+      "path": "textures/portraits/portrait_143.png",
+      "description": "초상 정봉 (공개 도메인 繡像 가공본)",
+      "status": "ready"
+    },
+    {
+      "id": "portrait.unknown",
+      "path": "textures/portraits/portrait_unknown.png",
+      "description": "초상 폴백 (공개 도메인 eiketsuden-reloaded _unknown.png)",
+      "status": "ready"
+    }
+  ],
+  "audio": [
+    {
+      "id": "bgm.world_select",
+      "path": "audio/bgm/world_select.ogg",
+      "description": "세계 선택 BGM",
+      "loop": true,
+      "status": "placeholder"
+    },
+    {
+      "id": "sfx.ui.click",
+      "path": "audio/sfx/ui_click.ogg",
+      "description": "UI 클릭",
+      "loop": false,
+      "status": "placeholder"
+    },
+    {
+      "id": "bgm.battle",
+      "path": "audio/bgm/battle.ogg",
+      "description": "세부전투 BGM",
+      "loop": true,
+      "status": "placeholder"
+    }
+  ],
+  "note": "바이너리 파일은 basePath 아래 path에 두고, 코드에는 id만 참조한다. status=placeholder는 아직 실파일이 없음."
+}

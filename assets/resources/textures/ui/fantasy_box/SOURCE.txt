@@ -1,0 +1,7 @@
+Fantasy UI Box (CC0) — StumpyStrust
+https://opengameart.org/content/fantasy-ui-box
+
+Source archive (box.zip) kept at:
+  docs/fantasy_ui_box_source.zip
+
+PNG files in this folder are the extracted UI boxes used as 9-slice HUD chrome.

@@ -1,0 +1,103 @@
+{
+  "scene": "WorldSelect",
+  "rec": {
+    "x": 60,
+    "y": 84.875,
+    "width": 1280,
+    "height": 720
+  },
+  "status": "세계를 선택한 뒤 [다음]을 누르십시오.",
+  "title": "세계 선택",
+  "help": "1) 세계를 고른 뒤 [다음]. 2) [새로 시작하기]로 도시·무장 선택 후 새 게임. 3) 저장된 진행이 있으면 [로드]로 이어서 플레이합니다.",
+  "buttons": [
+    {
+      "path": "WorldSelect/Canvas/ButtonRoot",
+      "name": "ButtonRoot",
+      "x": 0,
+      "y": 20,
+      "box": {
+        "w": 380,
+        "h": 360,
+        "wx": 640,
+        "wy": 380,
+        "left": 450,
+        "bottom": 200,
+        "right": 830,
+        "top": 560
+      }
+    },
+    {
+      "path": "WorldSelect/Canvas/ButtonRoot/WorldButton_History",
+      "name": "WorldButton_History",
+      "x": 0,
+      "y": 110,
+      "box": {
+        "w": 360,
+        "h": 48,
+        "wx": 640,
+        "wy": 490,
+        "left": 460,
+        "bottom": 466,
+        "right": 820,
+        "top": 514
+      }
+    },
+    {
+      "path": "WorldSelect/Canvas/ButtonRoot/WorldButton_Myth",
+      "name": "WorldButton_Myth",
+      "x": 0,
+      "y": 54,
+      "box": {
+        "w": 360,
+        "h": 48,
+        "wx": 640,
+        "wy": 434,
+        "left": 460,
+        "bottom": 410,
+        "right": 820,
+        "top": 458
+      }
+    },
+    {
+      "path": "WorldSelect/Canvas/ButtonRoot/WorldButton_Fantasy",
+      "name": "WorldButton_Fantasy",
+      "x": 0,
+      "y": -2,
+      "box": {
+        "w": 360,
+        "h": 48,
+        "wx": 640,
+        "wy": 378,
+        "left": 460,
+        "bottom": 354,
+        "right": 820,
+        "top": 402
+      }
+    },
+    {
+      "path": "WorldSelect/Canvas/ButtonRoot/NextButton",
+      "name": "NextButton",
+      "x": 0,
+      "y": -90,
+      "box": {
+        "w": 360,
+        "h": 48,
+        "wx": 640,
+        "wy": 290,
+        "left": 460,
+        "bottom": 266,
+        "right": 820,
+        "top": 314
+      }
+    }
+  ],
+  "phase": "world",
+  "selected": null,
+  "log": [
+    {
+      "fn": "loadScene",
+      "name": "db://assets/scenes/WorldSelect.scene",
+      "t": 1794810864697
+    }
+  ]
+}

@@ -1,0 +1,605 @@
+{
+  "seed": 20261116,
+  "examples": [
+    {
+      "title": "자유풀 표준 (매력860, 민심60, 충성50, 상성70, 명성50, 지력920)",
+      "rate": 0.5914
+    },
+    {
+      "title": "자유풀 저매력 (매력200, 민심40, 충성50, 상성30, 명성50, 지력200)",
+      "rate": 0.1451
+    },
+    {
+      "title": "현재식 동일 조건 매력860/민심60/충성50",
+      "rate": 0.5104
+    },
+    {
+      "title": "현재식 최상 매력999/민심100/충성0",
+      "rate": 0.8
+    },
+    {
+      "title": "현재식 최악 매력0/민심0/충성100",
+      "rate": 0
+    },
+    {
+      "title": "타세력 내응 충성65 상성50",
+      "rate": 0.2623
+    },
+    {
+      "title": "타세력 내응 충성85 (거부)",
+      "rate": 0.0
+    },
+    {
+      "title": "포로 설득 충성70 상성80 세력잔존",
+      "rate": 0.6463
+    },
+    {
+      "title": "포로 설득 충성40 상성90 세력멸망",
+      "rate": 0.9
+    },
+    {
+      "title": "군주 포로 설득 (비활성=0)",
+      "rate": 0.0
+    },
+    {
+      "title": "탐색 지력920 매력860 민심60",
+      "rate": 0.8447
+    },
+    {
+      "title": "포획 공수 무력 동등, 부상",
+      "rate": 0.45
+    },
+    {
+      "title": "탈출 무력780 지력400 방어600",
+      "rate": 0.1771
+    }
+  ],
+  "distributions_n": 10000,
+  "distributions": {
+    "proposed_recruit": {
+      "n": 10000,
+      "mean": 0.4057,
+      "p10": 0.2359,
+      "p50": 0.4073,
+      "p90": 0.5727,
+      "min": 0.0436,
+      "max": 0.768,
+      "histogram": [
+        {
+          "bin": "0.00–0.10",
+          "count": 27,
+          "share": 0.0027
+        },
+        {
+          "bin": "0.10–0.20",
+          "count": 477,
+          "share": 0.0477
+        },
+        {
+          "bin": "0.20–0.30",
+          "count": 1746,
+          "share": 0.1746
+        },
+        {
+          "bin": "0.30–0.40",
+          "count": 2529,
+          "share": 0.2529
+        },
+        {
+          "bin": "0.40–0.50",
+          "count": 2686,
+          "share": 0.2686
+        },
+        {
+          "bin": "0.50–0.60",
+          "count": 1901,
+          "share": 0.1901
+        },
+        {
+          "bin": "0.60–0.70",
+          "count": 582,
+          "share": 0.0582
+        },
+        {
+          "bin": "0.70–0.80",
+          "count": 52,
+          "share": 0.0052
+        },
+        {
+          "bin": "0.80–0.90",
+          "count": 0,
+          "share": 0.0
+        },
+        {
+          "bin": "0.90–1.00",
+          "count": 0,
+          "share": 0.0
+        }
+      ],
+      "zero_share": 0.0
+    },
+    "current_recruit": {
+      "n": 10000,
+      "mean": 0.3535,
+      "p10": 0.1556,
+      "p50": 0.3539,
+      "p90": 0.5506,
+      "min": 0,
+      "max": 0.7134,
+      "histogram": [
+        {
+          "bin": "0.00–0.10",
+          "count": 387,
+          "share": 0.0387
+        },
+        {
+          "bin": "0.10–0.20",
+          "count": 1307,
+          "share": 0.1307
+        },
+        {
+          "bin": "0.20–0.30",
+          "count": 2151,
+          "share": 0.2151
+        },
+        {
+          "bin": "0.30–0.40",
+          "count": 2189,
+          "share": 0.2189
+        },
+        {
+          "bin": "0.40–0.50",
+          "count": 2122,
+          "share": 0.2122
+        },
+        {
+          "bin": "0.50–0.60",
+          "count": 1393,
+          "share": 0.1393
+        },
+        {
+          "bin": "0.60–0.70",
+          "count": 447,
+          "share": 0.0447
+        },
+        {
+          "bin": "0.70–0.80",
+          "count": 4,
+          "share": 0.0004
+        },
+        {
+          "bin": "0.80–0.90",
+          "count": 0,
+          "share": 0.0
+        },
+        {
+          "bin": "0.90–1.00",
+          "count": 0,
+          "share": 0.0
+        }
+      ],
+      "zero_share": 0.0002
+    },
+    "poach": {
+      "n": 10000,
+      "mean": 0.0969,
+      "p10": 0.0,
+      "p50": 0.0,
+      "p90": 0.2739,
+      "min": 0.0,
+      "max": 0.4694,
+      "histogram": [
+        {
+          "bin": "0.00–0.10",
+          "count": 5849,
+          "share": 0.5849
+        },
+        {
+          "bin": "0.10–0.20",
+          "count": 1753,
+          "share": 0.1753
+        },
+        {
+          "bin": "0.20–0.30",
+          "count": 1725,
+          "share": 0.1725
+        },
+        {
+          "bin": "0.30–0.40",
+          "count": 642,
+          "share": 0.0642
+        },
+        {
+          "bin": "0.40–0.50",
+          "count": 31,
+          "share": 0.0031
+        },
+        {
+          "bin": "0.50–0.60",
+          "count": 0,
+          "share": 0.0
+        },
+        {
+          "bin": "0.60–0.70",
+          "count": 0,
+          "share": 0.0
+        },
+        {
+          "bin": "0.70–0.80",
+          "count": 0,
+          "share": 0.0
+        },
+        {
+          "bin": "0.80–0.90",
+          "count": 0,
+          "share": 0.0
+        },
+        {
+          "bin": "0.90–1.00",
+          "count": 0,
+          "share": 0.0
+        }
+      ],
+      "zero_share": 0.5035
+    },
+    "persuade": {
+      "n": 10000,
+      "mean": 0.4927,
+      "p10": 0.3003,
+      "p50": 0.4878,
+      "p90": 0.6924,
+      "min": 0.0942,
+      "max": 0.9,
+      "histogram": [
+        {
+          "bin": "0.00–0.10",
+          "count": 2,
+          "share": 0.0002
+        },
+        {
+          "bin": "0.10–0.20",
+          "count": 190,
+          "share": 0.019
+        },
+        {
+          "bin": "0.20–0.30",
+          "count": 804,
+          "share": 0.0804
+        },
+        {
+          "bin": "0.30–0.40",
+          "count": 1878,
+          "share": 0.1878
+        },
+        {
+          "bin": "0.40–0.50",
+          "count": 2449,
+          "share": 0.2449
+        },
+        {
+          "bin": "0.50–0.60",
+          "count": 2267,
+          "share": 0.2267
+        },
+        {
+          "bin": "0.60–0.70",
+          "count": 1477,
+          "share": 0.1477
+        },
+        {
+          "bin": "0.70–0.80",
+          "count": 655,
+          "share": 0.0655
+        },
+        {
+          "bin": "0.80–0.90",
+          "count": 219,
+          "share": 0.0219
+        },
+        {
+          "bin": "0.90–1.00",
+          "count": 59,
+          "share": 0.0059
+        }
+      ],
+      "zero_share": 0.0
+    },
+    "search": {
+      "n": 10000,
+      "mean": 0.5621,
+      "p10": 0.3313,
+      "p50": 0.5644,
+      "p90": 0.791,
+      "min": 0.1454,
+      "max": 0.95,
+      "histogram": [
+        {
+          "bin": "0.00–0.10",
+          "count": 0,
+          "share": 0.0
+        },
+        {
+          "bin": "0.10–0.20",
+          "count": 58,
+          "share": 0.0058
+        },
+        {
+          "bin": "0.20–0.30",
+          "count": 587,
+          "share": 0.0587
+        },
+        {
+          "bin": "0.30–0.40",
+          "count": 1379,
+          "share": 0.1379
+        },
+        {
+          "bin": "0.40–0.50",
+          "count": 1774,
+          "share": 0.1774
+        },
+        {
+          "bin": "0.50–0.60",
+          "count": 1880,
+          "share": 0.188
+        },
+        {
+          "bin": "0.60–0.70",
+          "count": 1893,
+          "share": 0.1893
+        },
+        {
+          "bin": "0.70–0.80",
+          "count": 1554,
+          "share": 0.1554
+        },
+        {
+          "bin": "0.80–0.90",
+          "count": 758,
+          "share": 0.0758
+        },
+        {
+          "bin": "0.90–1.00",
+          "count": 117,
+          "share": 0.0117
+        }
+      ],
+      "zero_share": 0.0
+    },
+    "capture": {
+      "n": 10000,
+      "mean": 0.3999,
+      "p10": 0.317,
+      "p50": 0.3998,
+      "p90": 0.4827,
+      "min": 0.2617,
+      "max": 0.5393,
+      "histogram": [
+        {
+          "bin": "0.00–0.10",
+          "count": 0,
+          "share": 0.0
+        },
+        {
+          "bin": "0.10–0.20",
+          "count": 0,
+          "share": 0.0
+        },
+        {
+          "bin": "0.20–0.30",
+          "count": 504,
+          "share": 0.0504
+        },
+        {
+          "bin": "0.30–0.40",
+          "count": 4506,
+          "share": 0.4506
+        },
+        {
+          "bin": "0.40–0.50",
+          "count": 4517,
+          "share": 0.4517
+        },
+        {
+          "bin": "0.50–0.60",
+          "count": 473,
+          "share": 0.0473
+        },
+        {
+          "bin": "0.60–0.70",
+          "count": 0,
+          "share": 0.0
+        },
+        {
+          "bin": "0.70–0.80",
+          "count": 0,
+          "share": 0.0
+        },
+        {
+          "bin": "0.80–0.90",
+          "count": 0,
+          "share": 0.0
+        },
+        {
+          "bin": "0.90–1.00",
+          "count": 0,
+          "share": 0.0
+        }
+      ],
+      "zero_share": 0.0
+    },
+    "escape": {
+      "n": 10000,
+      "mean": 0.1682,
+      "p10": 0.1015,
+      "p50": 0.1685,
+      "p90": 0.2341,
+      "min": 0.03,
+      "max": 0.3022,
+      "histogram": [
+        {
+          "bin": "0.00–0.10",
+          "count": 934,
+          "share": 0.0934
+        },
+        {
+          "bin": "0.10–0.20",
+          "count": 6264,
+          "share": 0.6264
+        },
+        {
+          "bin": "0.20–0.30",
+          "count": 2800,
+          "share": 0.28
+        },
+        {
+          "bin": "0.30–0.40",
+          "count": 2,
+          "share": 0.0002
+        },
+        {
+          "bin": "0.40–0.50",
+          "count": 0,
+          "share": 0.0
+        },
+        {
+          "bin": "0.50–0.60",
+          "count": 0,
+          "share": 0.0
+        },
+        {
+          "bin": "0.60–0.70",
+          "count": 0,
+          "share": 0.0
+        },
+        {
+          "bin": "0.70–0.80",
+          "count": 0,
+          "share": 0.0
+        },
+        {
+          "bin": "0.80–0.90",
+          "count": 0,
+          "share": 0.0
+        },
+        {
+          "bin": "0.90–1.00",
+          "count": 0,
+          "share": 0.0
+        }
+      ],
+      "zero_share": 0.0
+    }
+  },
+  "placements": [
+    {
+      "tag": "owned_cities_w1_like",
+      "cities": 7,
+      "pool": 572,
+      "need_min3": 21,
+      "per_hex": false,
+      "seed_deterministic": true,
+      "size_min": 3,
+      "size_max": 12,
+      "size_mean": 7.86,
+      "cities_under_3": 0,
+      "cities_over_12": 0,
+      "cities_under_1": 0,
+      "leftover": 517,
+      "hex_capped_cities": 0,
+      "all_owned_ok_3_12": true
+    },
+    {
+      "tag": "owned_cities_w1_per_hex",
+      "cities": 7,
+      "pool": 572,
+      "need_min3": 21,
+      "per_hex": true,
+      "seed_deterministic": true,
+      "size_min": 4,
+      "size_max": 12,
+      "size_mean": 8.14,
+      "cities_under_3": 0,
+      "cities_over_12": 0,
+      "cities_under_1": 0,
+      "leftover": 515,
+      "hex_capped_cities": 0,
+      "all_owned_ok_3_12": true
+    },
+    {
+      "tag": "all_300_w1_insufficient",
+      "cities": 300,
+      "pool": 590,
+      "need_min3": 900,
+      "per_hex": false,
+      "seed_deterministic": true,
+      "size_min": 0,
+      "size_max": 12,
+      "size_mean": 1.97,
+      "cities_under_3": 219,
+      "cities_over_12": 0,
+      "cities_under_1": 218,
+      "leftover": 0,
+      "hex_capped_cities": 0,
+      "all_owned_ok_3_12": false
+    },
+    {
+      "tag": "all_300_w2_insufficient",
+      "cities": 300,
+      "pool": 100,
+      "need_min3": 900,
+      "per_hex": false,
+      "seed_deterministic": true,
+      "size_min": 0,
+      "size_max": 12,
+      "size_mean": 0.33,
+      "cities_under_3": 286,
+      "cities_over_12": 0,
+      "cities_under_1": 286,
+      "leftover": 0,
+      "hex_capped_cities": 0,
+      "all_owned_ok_3_12": false
+    },
+    {
+      "tag": "all_300_w3_ok",
+      "cities": 300,
+      "pool": 2210,
+      "need_min3": 900,
+      "per_hex": false,
+      "seed_deterministic": true,
+      "size_min": 0,
+      "size_max": 12,
+      "size_mean": 7.37,
+      "cities_under_3": 5,
+      "cities_over_12": 0,
+      "cities_under_1": 5,
+      "leftover": 0,
+      "hex_capped_cities": 0,
+      "all_owned_ok_3_12": false
+    },
+    {
+      "tag": "all_300_w3_per_hex",
+      "cities": 300,
+      "pool": 2210,
+      "need_min3": 900,
+      "per_hex": true,
+      "seed_deterministic": true,
+      "size_min": 0,
+      "size_max": 12,
+      "size_mean": 7.37,
+      "cities_under_3": 58,
+      "cities_over_12": 0,
+      "cities_under_1": 58,
+      "leftover": 0,
+      "hex_capped_cities": 0,
+      "all_owned_ok_3_12": false
+    }
+  ],
+  "seed_determinism_same_seed": true,
+  "seed_determinism_diff_seed": true,
+  "notes": {
+    "current_vs_proposed": "기존식은 상성·명성·지력 없음. 제안식은 평균이 비슷하거나 조금 낮고, 상성·명성으로 분산이 커진다.",
+    "poach_zero": "충성>70이면 내응 확률 0.",
+    "world_pool": "세계1 590명/300성, 세계2 100명/300성은 전 도시 최소 3명(900) 불가. 세계3 2210명은 가능."
+  }
+}

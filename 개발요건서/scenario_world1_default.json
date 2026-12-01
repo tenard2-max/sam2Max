@@ -1,0 +1,135 @@
+{
+  "scenario_id": "world1_default",
+  "title": "역사 세계 기본 시나리오 (삼국 초기)",
+  "world": 1,
+  "start_year_note": "[추정] 삼국 초기 구도 재현용 샘플, 실제 연도 없음",
+  "factions": [
+    {
+      "id": "f01",
+      "name": "위",
+      "leader_code": 1,
+      "cities": [
+        "W1-001",
+        "W1-002",
+        "W1-003",
+        "W1-004",
+        "W1-005"
+      ]
+    },
+    {
+      "id": "f02",
+      "name": "촉",
+      "leader_code": 2,
+      "cities": [
+        "W1-006",
+        "W1-007"
+      ]
+    },
+    {
+      "id": "f03",
+      "name": "오",
+      "leader_code": 3,
+      "cities": [
+        "W1-009",
+        "W1-027",
+        "W1-028"
+      ]
+    },
+    {
+      "id": "f04",
+      "name": "군벌",
+      "leader_code": 10,
+      "cities": [
+        "W1-013"
+      ]
+    }
+  ],
+  "city_assignments": [
+    {
+      "city_code": "W1-001",
+      "faction": "f01",
+      "generals": [
+        1,
+        21,
+        22
+      ]
+    },
+    {
+      "city_code": "W1-002",
+      "faction": "f01",
+      "generals": [
+        13
+      ]
+    },
+    {
+      "city_code": "W1-003",
+      "faction": "f01",
+      "generals": [
+        95
+      ]
+    },
+    {
+      "city_code": "W1-004",
+      "faction": "f01",
+      "generals": [
+        15
+      ]
+    },
+    {
+      "city_code": "W1-005",
+      "faction": "f01",
+      "generals": [
+        16
+      ]
+    },
+    {
+      "city_code": "W1-006",
+      "faction": "f02",
+      "generals": [
+        2,
+        7
+      ]
+    },
+    {
+      "city_code": "W1-007",
+      "faction": "f02",
+      "generals": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "city_code": "W1-009",
+      "faction": "f03",
+      "generals": [
+        3,
+        11
+      ]
+    },
+    {
+      "city_code": "W1-027",
+      "faction": "f03",
+      "generals": [
+        9,
+        25
+      ]
+    },
+    {
+      "city_code": "W1-028",
+      "faction": "f03",
+      "generals": [
+        26
+      ]
+    },
+    {
+      "city_code": "W1-013",
+      "faction": "f04",
+      "generals": [
+        10
+      ]
+    }
+  ],
+  "unassigned_generals_note": "[추정] 나머지 무장은 세계 1 자유 등용 풀에 포함 (시나리오 로드 시 자동 배정 규칙은 TBD)",
+  "rules_note": "[추정] 같은 무장은 한 도시에만 배정. 세력 leader_code는 반드시 세력 소속 도시 중 하나에 배정되어야 함"
+}

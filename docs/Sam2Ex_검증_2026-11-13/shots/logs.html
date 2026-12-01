@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><style>
+body{margin:0;background:#0d1117;color:#e6edf3;font-family:ui-monospace,monospace;}
+h1{font-family:sans-serif;font-size:18px;background:#161b22;margin:0;padding:10px 16px;border-bottom:1px solid #30363d;}
+pre{padding:16px;font-size:12px;line-height:1.45;white-space:pre-wrap;}
+.err{color:#ff7b72} .ok{color:#3fb950}
+</style></head><body>
+<section style="width:1280px;min-height:720px" id="log1">
+<h1>npm test — 14 스위트 전부 통과, PASS 374, FAIL 0 (종료코드 0)</h1>
+<pre>
+> sam2ex@1.0.0 test
+> npx --yes tsx tests/run_smoke.ts && npx --yes tsx tests/run_dataloader_tests.ts && npx --yes tsx tests/run_gamestate_tests.ts && npx --yes tsx tests/run_turn_tests.ts && npx --yes tsx tests/run_domestic_tests.ts && npx --yes tsx tests/run_recruit_tests.ts && npx --yes tsx tests/run_battle_tests.ts && npx --yes tsx tests/run_save_tests.ts && npx --yes tsx tests/run_persist_save_tests.ts && npx --yes tsx tests/run_ui_tests.ts && npx --yes tsx tests/run_map_style_tests.ts && npx --yes tsx tests/run_worldmap_tests.ts && npx --yes tsx tests/run_ai_tests.ts && npx --yes tsx tests/integration/run_integration_tests.ts
+
+PASS: EventBus emits worldSelected
+PASS: EventBus ignores missing listeners
+PASS: ui_strings.json loaded (single file)
+PASS: worlds.json has 4 worlds
+...
+PASS: adjacent within distance
+PASS: not adjacent far codes
+PASS: different world prefix
+PASS: player faction excluded
+PASS: AI factions
+PASS: same state → same AI plans
+PASS: low defense → 방어강화
+PASS: after 50 turns turn=51
+PASS: factions still present
+PASS: same seed AI 5 turns reproducible
+AI tests passed.
+PASS: catalog load
+PASS: no W1 cities leaked into W2
+PASS: W2 catalog only myth generals
+PASS: W2 catalog only W2 cities
+PASS: W3 catalog only fantasy generals
+PASS: W3 catalog only W3 cities
+PASS: world ids History/Myth/Fantasy
+PASS: world1 isolation ()
+PASS: world1 has factions
+PASS: world1 scenario id
+PASS: world1 save/load turn
+PASS: world1 save/load snapshot
+PASS: world1 reached end condition turn=51 unified=false
+PASS: world1 still has factions at end
+PASS: world2 isolation ()
+PASS: world2 has factions
+PASS: world2 scenario id
+PASS: world2 save/load turn
+PASS: world2 save/load snapshot
+PASS: world2 reached end condition turn=51 unified=false
+PASS: world2 still has factions at end
+PASS: world3 isolation ()
+PASS: world3 has factions
+PASS: world3 scenario id
+PASS: world3 save/load turn
+PASS: world3 save/load snapshot
+PASS: world3 reached end condition turn=51 unified=false
+PASS: world3 still has factions at end
+Integration tests passed.</pre>
+</section>
+<section style="width:1280px;min-height:720px" id="log2">
+<h1>python tools/validate_data.py (저장소 루트 그대로) — 종료코드 1, ERROR 46</h1>
+<pre>scenario_world2_default.json: factions=4 assigned_cities=10 assigned_generals=18
+---
+ERRORS: 46
+ERROR: missing file: generals_all_3000.json
+ERROR: missing file: cities_all.json
+ERROR: missing file: scenario_world1_default.json
+ERROR: scenario_world2_default.json: faction f01 unknown city W2-008
+ERROR: scenario_world2_default.json: faction f01 unknown city W2-027
+ERROR: scenario_world2_default.json: faction f01 unknown city W2-013
+ERROR: scenario_world2_default.json: faction f01 unknown leader_code 596
+ERROR: scenario_world2_default.json: faction f02 unknown city W2-009
+ERROR: scenario_world2_default.json: faction f02 unknown city W2-209
+ERROR: scenario_world2_default.json: faction f02 unknown leader_code 600
+ERROR: scenario_world2_default.json: faction f03 unknown city W2-031
+ERROR: scenario_world2_default.json: faction f03 unknown city W2-034
+ERROR: scenario_world2_default.json: faction f03 unknown city W2-033
+ERROR: scenario_world2_default.json: faction f03 unknown leader_code 667
+ERROR: scenario_world2_default.json: faction f04 unknown city W2-078
+ERROR: scenario_world2_default.json: faction f04 unknown city W2-071
+ERROR: scenario_world2_default.json: faction f04 unknown leader_code 655
+ERROR: scenario_world2_default.json: assignment unknown city W2-008
+ERROR: scenario_world2_default.json: unknown general 596 in W2-008
+ERROR: scenario_world2_default.json: assignment unknown city W2-027
+ERROR: scenario_world2_default.json: unknown general 592 in W2-027
+ERROR: scenario_world2_default.json: unknown general 594 in W2-027
+ERROR: scenario_world2_default.json: unknown general 605 in W2-027
+ERROR: scenario_world2_default.json: assignment unknown city W2-013
+ERROR: scenario_world2_default.json: unknown general 591 in W2-013
+ERROR: scenario_world2_default.json: assignment unknown city W2-009
+ERROR: scenario_world2_default.json: unknown general 600 in W2-009
+ERROR: scenario_world2_default.json: assignment unknown city W2-209
+ERROR: scenario_world2_default.json: unknown general 601 in W2-209
+ERROR: scenario_world2_default.json: unknown general 602 in W2-209
+ERROR: scenario_world2_default.json: unknown general 603 in W2-209
+ERROR: scenario_world2_default.json: assignment unknown city W2-031
+ERROR: scenario_world2_default.json: unknown general 667 in W2-031
+ERROR: scenario_world2_default.json: assignment unknown city W2-034
+ERROR: scenario_world2_default.json: unknown general 618 in W2-034
+ERROR: scenario_world2_default.json: unknown general 619 in W2-034
+ERROR: scenario_world2_default.json: unknown general 620 in W2-034
+ERROR: scenario_world2_default.json: assignment unknown city W2-033
+ERROR: scenario_world2_default.json: unknown general 621 in W2-033
+ERROR: scenario_world2_default.json: assignment unknown city W2-078
+ERROR: scenario_world2_default.json: unknown general 655 in W2-078
+ERROR: scenario_world2_default.json: assignment unknown city W2-071
+ERROR: scenario_world2_default.json: unknown general 650 in W2-071
+ERROR: scenario_world2_default.json: unknown general 652 in W2-071
+ERROR: scenario_world2_default.json: unknown general 658 in W2-071
+ERROR: missing file: scenario_world3_default.json
+WARNINGS: 0
+</pre>
+</section>
+</body></html>

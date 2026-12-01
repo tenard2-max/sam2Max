@@ -1,0 +1,1 @@
+[1,0,0,[["cc.JsonAsset",["_name","json"],1]],[[0,0,1,3]],[[0,"world_rules",{"defaultGeneralWorld":1,"generalWorldPriority":[{"field":"소속","world":4},{"field":"출처","world":2},{"field":"대륙","world":3},{"field":"국적","world":1}],"cityCodePrefix":{"W1":1,"W2":2,"W3":3,"W4":4},"originFieldByWorld":{"1":"국적","2":"출처","3":"대륙","4":"소속"}}]],0,0,[],[],[]]

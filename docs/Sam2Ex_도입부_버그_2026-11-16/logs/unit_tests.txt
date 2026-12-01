@@ -1,0 +1,45 @@
+PASS: current History/Myth do not overlap
+PASS: current History/Myth gap is 8px (got 8)
+PASS: current Myth vs Confirm overlap is 42px (click-through zone)
+PASS: current Next vs Back overlap is 18px
+PASS: current History vs Confirm do not overlap (2px gap at canvas space after +20)
+PASS: canvas-local History/Confirm gap is 2px (got 2)
+PASS: fixed world buttons 0/1 do not overlap
+PASS: fixed world buttons 0/2 do not overlap
+PASS: fixed world buttons 1/2 do not overlap
+PASS: fixed mode buttons 0/1 do not overlap
+PASS: fixed mode buttons 0/2 do not overlap
+PASS: fixed mode buttons 1/2 do not overlap
+PASS: fixed world[0] vs mode[0] do not overlap (leftover-click safe)
+PASS: fixed world[0] vs mode[1] do not overlap (leftover-click safe)
+PASS: fixed world[0] vs mode[2] do not overlap (leftover-click safe)
+PASS: fixed world[1] vs mode[0] do not overlap (leftover-click safe)
+PASS: fixed world[1] vs mode[1] do not overlap (leftover-click safe)
+PASS: fixed world[1] vs mode[2] do not overlap (leftover-click safe)
+PASS: fixed world[2] vs mode[0] do not overlap (leftover-click safe)
+PASS: fixed world[2] vs mode[1] do not overlap (leftover-click safe)
+PASS: fixed world[2] vs mode[2] do not overlap (leftover-click safe)
+PASS: fixed History/Myth gap >= 22px (got 32)
+PASS: naive+no-guard leftover UP on Myth emits WorldSelected(2)
+PASS: naive+no-guard fires Confirm once
+PASS: naive+pressedNode leftover UP does not emit
+PASS: naive+pressedNode still enters mode for Myth
+PASS: naive+pressedNode + 2nd click on Myth emits 2 (proven in browser)
+PASS: click at History-bottom/Myth-top (local 75) starts Myth
+PASS: fixed policy + 80ms second click does not emit
+PASS: fixed policy still opens Myth mode screen
+PASS: History click opens History mode, no emit
+PASS: starts in world phase
+PASS: selectWorld does not emit
+PASS: confirm blocked in world phase
+PASS: no emit before goModePhase
+PASS: goModePhase after History
+PASS: phase is mode
+PASS: selection stays History
+PASS: confirm in mode emits
+PASS: emitted world is History (1), not Myth (2)
+PASS: mode for Myth
+PASS: confirm Myth
+PASS: emitted world is Myth only when Myth was selected
+
+All world-select click-through tests passed.

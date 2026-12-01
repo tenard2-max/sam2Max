@@ -1,0 +1,448 @@
+{
+  "buttons": [
+    {
+      "id": "B01",
+      "scene": "WorldSelect (런타임)",
+      "node": "ButtonRoot/WorldButton_1",
+      "label": "역사 세계",
+      "handler": "WorldSelectScene.onWorldPressed → EventBus WorldSelected → GameBootstrap.onWorldSelected → director.loadScene('Map')",
+      "exists": "Y",
+      "result": "PASS",
+      "ev": "WorldSelectLogic+핸들러 테스트: 선택 이벤트 발생. 씬 파일에는 버튼 없음(런타임 생성). 실제 씬 전환은 Cocos 미실행으로 UNTESTABLE에 가깝지만 로직은 통과."
+    },
+    {
+      "id": "B02",
+      "scene": "WorldSelect (런타임)",
+      "node": "ButtonRoot/WorldButton_2",
+      "label": "신화 세계",
+      "handler": "동일 onWorldPressed(Myth)",
+      "exists": "Y",
+      "result": "PASS",
+      "ev": "listButtons에 world=2 포함. 핸들러 테스트에서 신화 선택·이벤트 확인."
+    },
+    {
+      "id": "B03",
+      "scene": "WorldSelect (런타임)",
+      "node": "ButtonRoot/WorldButton_3",
+      "label": "판타지 세계",
+      "handler": "동일 onWorldPressed(Fantasy)",
+      "exists": "Y",
+      "result": "PASS",
+      "ev": "listButtons에 world=3 포함. 현세(4)는 버튼 자체가 없음(의도)."
+    },
+    {
+      "id": "B04",
+      "scene": "WorldSelect",
+      "node": "(없음) 확정 버튼",
+      "label": "확정",
+      "handler": "없음. 세계 버튼 클릭이 즉시 캠페인 시작",
+      "exists": "N",
+      "result": "PARTIAL",
+      "ev": "ui_strings.worldSelect.help는 '확정 후 메인 지도로 이동합니다'이나 별도 확정 버튼·핸들러가 없다."
+    },
+    {
+      "id": "B05",
+      "scene": "Map (런타임)",
+      "node": "AdviceLogTabs/adviceTab",
+      "label": "조언",
+      "handler": "MapScene.setAdviceLogTab('advice')",
+      "exists": "Y",
+      "result": "UNTESTABLE",
+      "ev": "bindControlButton으로 연결됨(MapScene.ts:273). 탭 전환 픽셀은 Cocos 미실행."
+    },
+    {
+      "id": "B06",
+      "scene": "Map",
+      "node": "AdviceLogTabs/logTab",
+      "label": "로그(탭)",
+      "handler": "setAdviceLogTab('log')",
+      "exists": "Y",
+      "result": "UNTESTABLE",
+      "ev": "MapScene.ts:274 바인딩. 레일 로그 버튼과 동일 핸들러."
+    },
+    {
+      "id": "B07",
+      "scene": "Map",
+      "node": "AdviceExpandButton",
+      "label": "… (조언 확장)",
+      "handler": "openAdviceExpand → openStubPanel",
+      "exists": "Y",
+      "result": "PARTIAL",
+      "ev": "MapScene.ts:352. 스텁 패널로 조언/로그 본문을 연다. 닫기는 StubOverlay Close."
+    },
+    {
+      "id": "B08",
+      "scene": "Map",
+      "node": "EndTurnButton",
+      "label": "진행",
+      "handler": "onEndTurnClicked → GameSession.endTurn",
+      "exists": "Y",
+      "result": "PASS",
+      "ev": "MapScene.ts:477, 2451. npm/핸들러 테스트에서 endTurn·정산 동작. 기본 mode=none이면 항상 진행."
+    },
+    {
+      "id": "B09",
+      "scene": "Map 좌측 레일 0",
+      "node": "EnterCityButton",
+      "label": "임면",
+      "handler": "onEnterCityClicked",
+      "exists": "Y",
+      "result": "PASS",
+      "ev": "MapScene.ts:476, 1816. 아군만 내정 모드, 아니면 enterDeniedHint. 세션 소유권 테스트 통과."
+    },
+    {
+      "id": "B10",
+      "scene": "Map 레일 1",
+      "node": "ForeignAction_march",
+      "label": "계략/전행",
+      "handler": "onForeignCityAction('march')",
+      "exists": "Y",
+      "result": "PASS",
+      "ev": "홈 도시 무장이 있으면 출진 대기열 등록. 핸들러 테스트에서 addCommand 출진 성공. 선택 없거나 아군 도시면 early return."
+    },
+    {
+      "id": "B11",
+      "scene": "Map 레일 2",
+      "node": "ForeignAction_diplomacy",
+      "label": "외교",
+      "handler": "onForeignCityAction('diplomacy')",
+      "exists": "Y",
+      "result": "PARTIAL",
+      "ev": "핸들러 존재하나 스텁 패널만. 외교 엔진·명령 없음(요건 5.4 TBD)."
+    },
+    {
+      "id": "B12",
+      "scene": "Map 레일 3",
+      "node": "ForeignAction_recruit",
+      "label": "인재",
+      "handler": "onForeignCityAction('recruit')",
+      "exists": "Y",
+      "result": "PARTIAL",
+      "ev": "스텁. 실제 등용은 내정 패널. 타 세력 등용은 엔진이 거부(테스트 확인)."
+    },
+    {
+      "id": "B13",
+      "scene": "Map 레일 4",
+      "node": "ForeignAction_info",
+      "label": "정보",
+      "handler": "onForeignCityAction('info')",
+      "exists": "Y",
+      "result": "PASS",
+      "ev": "cityPanelView 실데이터를 스텁 패널에 표시. 엔진 연동은 읽기 전용."
+    },
+    {
+      "id": "B14",
+      "scene": "Map 레일 5",
+      "node": "LogRailButton",
+      "label": "로그",
+      "handler": "setAdviceLogTab('log')",
+      "exists": "Y",
+      "result": "UNTESTABLE",
+      "ev": "MapScene.ts:523 바인딩. 시각 전환 미실행."
+    },
+    {
+      "id": "B15",
+      "scene": "Map CityContextCard",
+      "node": "CloseButton",
+      "label": "X",
+      "handler": "selectCity(null)+closeAll",
+      "exists": "Y",
+      "result": "UNTESTABLE",
+      "ev": "MapScene.ts:277–284. 핸들러 존재."
+    },
+    {
+      "id": "B16",
+      "scene": "Map CityContextCard",
+      "node": "CtxAct_enter / ownedActionButtons",
+      "label": "도시 진입(내정)",
+      "handler": "onEnterCityClicked (레일 임면과 동일)",
+      "exists": "Y",
+      "result": "PASS",
+      "ev": "MapScene.ts:287. 아군 컨텍스트에서만 활성화."
+    },
+    {
+      "id": "B17-20",
+      "scene": "Map CityContextCard",
+      "node": "foreignActionButtons[0..3]",
+      "label": "전행/외교/인재/정보",
+      "handler": "onForeignCityAction (레일과 동일)",
+      "exists": "Y",
+      "result": "PARTIAL",
+      "ev": "레일 복제. 외교·인재는 스텁, 전행·정보는 로직 PASS."
+    },
+    {
+      "id": "B21",
+      "scene": "Map StubOverlay",
+      "node": "CloseButton",
+      "label": "X",
+      "handler": "hideStubOverlay",
+      "exists": "Y",
+      "result": "UNTESTABLE",
+      "ev": "MapScene.ts:304, 1177. 도시 선택 중이면 컨텍스트로 복귀."
+    },
+    {
+      "id": "B22",
+      "scene": "Map DomesticRoot",
+      "node": "CloseButton",
+      "label": "X",
+      "handler": "onBackToMapClicked",
+      "exists": "Y",
+      "result": "UNTESTABLE",
+      "ev": "MapScene.ts:1116. setMode('map')."
+    },
+    {
+      "id": "B23-27",
+      "scene": "Map DomesticRoot",
+      "node": "Cmd_{농업개발,상업개발,방어강화,징병,등용}",
+      "label": "내정 5종",
+      "handler": "onDomesticTypeClicked",
+      "exists": "Y",
+      "result": "PASS",
+      "ev": "MapScene.ts:1980. session.domesticCommandTypes()=5종 고정. 기존 domestic/ui 테스트 통과."
+    },
+    {
+      "id": "B28",
+      "scene": "Map DomesticRoot",
+      "node": "Officer_* (동적)",
+      "label": "주둔 무장",
+      "handler": "onOfficerClicked",
+      "exists": "Y",
+      "result": "PASS",
+      "ev": "MapScene.ts:2037. 도시별 동적 생성. 핸들러 존재."
+    },
+    {
+      "id": "B29",
+      "scene": "Map DomesticRoot",
+      "node": "ConfirmDomesticButton",
+      "label": "확정",
+      "handler": "onConfirmDomesticClicked",
+      "exists": "Y",
+      "result": "PASS",
+      "ev": "MapScene.ts:2059, 2108. 대기열을 session.addCommand로 제출."
+    },
+    {
+      "id": "B30",
+      "scene": "Map DomesticRoot",
+      "node": "BackToMapButton",
+      "label": "맵으로",
+      "handler": "onBackToMapClicked",
+      "exists": "Y",
+      "result": "UNTESTABLE",
+      "ev": "MapScene.ts:2072. Close와 동일 핸들러."
+    },
+    {
+      "id": "B31",
+      "scene": "Map MapRoot",
+      "node": "(제스처) 도시/헥스 터치",
+      "label": "도시 선택",
+      "handler": "bindMapPan TOUCH_* → onCityClicked / onMapTapped",
+      "exists": "Y",
+      "result": "UNTESTABLE",
+      "ev": "cc.Button 아님. 맵 팬·줌·선택 로직은 코드에 있음. 픽셀 입력 미검증."
+    },
+    {
+      "id": "B32",
+      "scene": "Map",
+      "node": "MinimapHud",
+      "label": "전황 미니맵",
+      "handler": "없음 (표시 전용)",
+      "exists": "N",
+      "result": "PARTIAL",
+      "ev": "buildMinimapHud는 그리지만 클릭/점프 핸들러가 없다."
+    },
+    {
+      "id": "B33",
+      "scene": "WorldSelect.scene / Map.scene",
+      "node": "에디터 cc.Button",
+      "label": "(없음)",
+      "handler": "씬 JSON에 Button/Toggle/EditBox 0개",
+      "exists": "N",
+      "result": "PASS",
+      "ev": "빈 씬 셸. 모든 버튼은 TS 런타임 생성. 에디터 clickEvents 미연결 문제는 없음."
+    },
+    {
+      "id": "B34",
+      "scene": "Map @property",
+      "node": "CityPanel / CommandPanel / GeneralList",
+      "label": "에디터 패널",
+      "handler": "옵셔널 체이닝만, 씬에 미할당",
+      "exists": "N",
+      "result": "PARTIAL",
+      "ev": "빈 씬이라 cityPanel·commandPanel·generalList는 항상 null. 실제 UI는 StrategyHud·내정 스택이 대체."
+    }
+  ],
+  "features": [
+    {
+      "id": "F-WSEL",
+      "name": "세계 선택·3세계 플레이",
+      "spec": "마스터/구현 1단계, worlds.json",
+      "code": "WorldSelectLogic/Scene, GameBootstrap",
+      "tests": "smoke, ui, handler",
+      "result": "PASS",
+      "ev": "플레이 가능 3세계, 현세 숨김. 클릭 시 즉시 맵 로드(별도 확정 없음)."
+    },
+    {
+      "id": "F-DATA",
+      "name": "데이터 로더·세계 판정·검증 도구",
+      "spec": "마스터 2장, validate",
+      "code": "DataLoader, worldRules, tools/data_paths.py",
+      "tests": "validate_data ERROR 0, dataloader, typecheck",
+      "result": "PASS",
+      "ev": "11/13 F01–F03 수정 반영. 공식 validate 종료 0."
+    },
+    {
+      "id": "F-TURN",
+      "name": "턴 구조·정산",
+      "spec": "요건 5.1, 구현 5",
+      "code": "TurnEngine, Economy",
+      "tests": "turn, integration, handler",
+      "result": "PASS",
+      "ev": "내정→외교 슬롯→이동→전투. 외교 단계는 명령 없음."
+    },
+    {
+      "id": "F-ECO",
+      "name": "세금·식량·인구 단위",
+      "spec": "요건 5.2, 구현 6, balance 주석",
+      "code": "Economy.ts, balance.json",
+      "tests": "domestic/turn",
+      "result": "PASS",
+      "ev": "만 명 환산 없이 곱함. 문서·balance._populationUnitNote 추가."
+    },
+    {
+      "id": "F-DOM",
+      "name": "내정 4종+등용 UI",
+      "spec": "요건 5.3, 내정 패널 문자열",
+      "code": "Domestic, MapScene buildDomesticLeftStack",
+      "tests": "domestic, ui, handler",
+      "result": "PASS",
+      "ev": "5 버튼+장수+확정+맵으로. 공식 유지."
+    },
+    {
+      "id": "F-REC",
+      "name": "등용·충성",
+      "spec": "요건 5.6 (타 세력은 추정)",
+      "code": "Recruit.ts 자유 풀만",
+      "tests": "recruit, handler",
+      "result": "PARTIAL",
+      "ev": "공식 일치, 타 세력 거부. 지도 인재는 스텁."
+    },
+    {
+      "id": "F-DIP",
+      "name": "외교",
+      "spec": "요건 5.4 TBD",
+      "code": "HUD 스텁만",
+      "tests": "문자열·핸들러 존재",
+      "result": "PARTIAL",
+      "ev": "의도된 TBD. 버튼은 있으나 엔진 없음."
+    },
+    {
+      "id": "F-MARCH",
+      "name": "출진/맵 전투 진입",
+      "spec": "총괄오더 맵 전투, 명령 출진",
+      "code": "MapEncounter, session.addCommand 출진",
+      "tests": "handler 출진 대기열, battle/map tests",
+      "result": "PASS",
+      "ev": "전행 버튼이 출진을 큐잉. 전투 연출 화면은 없음."
+    },
+    {
+      "id": "F-BTL",
+      "name": "전술 AutoBattle·성벽·병종",
+      "spec": "전투사양, 총괄오더 인게임 전투",
+      "code": "hex/AutoBattle 등",
+      "tests": "battle tests PASS, 성벽 1.5배",
+      "result": "PARTIAL",
+      "ev": "엔진·공식은 구현. 전투 씬/버튼/수동 조작 UI가 전무."
+    },
+    {
+      "id": "F-REC2",
+      "name": "병력·부상 회복",
+      "spec": "전투사양 5장, 11/13 F08",
+      "code": "Recovery, Economy settle, turn_rules.applyInjuryRecovery=true",
+      "tests": "run_turn_tests 부상 HP 증가",
+      "result": "PASS",
+      "ev": "부상 회복 켜짐. Recovery.ts 주석은 구버전(false)으로 남아 불일치."
+    },
+    {
+      "id": "F-VIC",
+      "name": "승리/패배",
+      "spec": "11/13 F04, turn_rules",
+      "code": "Victory.ts, TurnEngine.endTurn",
+      "tests": "unify 시 승/패 테스트, 기본 none은 진행",
+      "result": "PARTIAL",
+      "ev": "unify 구현됨. 기본 mode=none이라 실플레이는 항상 진행. 엔딩 UI 없음."
+    },
+    {
+      "id": "F-SAVE",
+      "name": "세이브/로드",
+      "spec": "요건 6.2, 구현 9",
+      "code": "SaveManager, 오토세이브",
+      "tests": "save, persist",
+      "result": "PARTIAL",
+      "ev": "엔진·테스트 통과. HUD에 저장/불러오기 버튼 없음. 월드 선택은 항상 새 캠페인."
+    },
+    {
+      "id": "F-MAP",
+      "name": "월드맵·도시 선택·HUD",
+      "spec": "구현 10, UI 8.2",
+      "code": "MapScene, StrategyHud, WorldHexMap",
+      "tests": "worldmap, map_style, ui",
+      "result": "PARTIAL",
+      "ev": "헤드리스 로직 통과. 실제 픽셀·입력 UNTESTABLE. 미니맵은 표시만."
+    },
+    {
+      "id": "F-AI",
+      "name": "AI",
+      "spec": "요건 7 TBD, 구현 11",
+      "code": "AIController",
+      "tests": "ai tests",
+      "result": "PASS",
+      "ev": "기본 AI 계획 테스트 통과. 깊이/난이도는 TBD."
+    },
+    {
+      "id": "F-FORM",
+      "name": "진형·스킬",
+      "spec": "진형·스킬 요건 및 v1.1 패치",
+      "code": "balance.combatBonus 빈 슬롯만",
+      "tests": "없음",
+      "result": "FAIL",
+      "ev": "skills.json·formations.json·엔진·UI 없음."
+    },
+    {
+      "id": "F-ITEM",
+      "name": "아이템·상점",
+      "spec": "아이템 요건서, items_epic_to_myth_650.json",
+      "code": "런타임 assets에 items.json 없음",
+      "tests": "없음",
+      "result": "FAIL",
+      "ev": "개발요건서에만 아이템 JSON. 장착·상점 UI 없음."
+    },
+    {
+      "id": "F-MIL",
+      "name": "숙련/훈련 보정 v1.2",
+      "spec": "내정·군사 v1.2 패치",
+      "code": "balance.combatBonus.sources 구조?",
+      "tests": "?",
+      "result": "PARTIAL",
+      "ev": "balance에 sources 키는 있으나 아이템/스킬/진형 슬롯은 빈 배열. 전용 UI 없음."
+    },
+    {
+      "id": "F-TYPE",
+      "name": "타입검사·도구",
+      "spec": "11/13 F06/F07",
+      "code": "tsconfig.typecheck.json, typescript devDep",
+      "tests": "npm run typecheck 0, validate 0",
+      "result": "PASS",
+      "ev": "F06 수정 적용. 웹 빌드는 여전히 PowerShell 전용, build/ 없음."
+    }
+  ],
+  "button_row_counts": {
+    "PASS": 12,
+    "PARTIAL": 7,
+    "UNTESTABLE": 8
+  },
+  "feature_counts": {
+    "PASS": 9,
+    "PARTIAL": 7,
+    "FAIL": 2
+  }
+}

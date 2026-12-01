@@ -1,0 +1,45 @@
+{
+  "rec": {
+    "x": 60,
+    "y": 84.875,
+    "width": 1280,
+    "height": 720,
+    "top": 84.875,
+    "right": 1340,
+    "bottom": 804.875,
+    "left": 60
+  },
+  "aabb": {
+    "scene": "WorldSelect",
+    "nodes": [
+      {
+        "path": "WorldSelect",
+        "x": 0,
+        "y": 0,
+        "sx": 1,
+        "sy": 1,
+        "aabb": null,
+        "kids": 1
+      },
+      {
+        "path": "WorldSelect/Canvas",
+        "x": 640,
+        "y": 360,
+        "sx": 1,
+        "sy": 1,
+        "aabb": null,
+        "kids": 1
+      },
+      {
+        "path": "WorldSelect/Canvas/UICamera",
+        "x": 0,
+        "y": 0,
+        "sx": 1,
+        "sy": 1,
+        "aabb": null,
+        "kids": 0
+      }
+    ],
+    "all": 3
+  }
+}

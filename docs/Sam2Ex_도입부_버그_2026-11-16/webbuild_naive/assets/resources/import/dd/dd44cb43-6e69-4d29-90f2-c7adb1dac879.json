@@ -1,0 +1,1 @@
+[1,0,0,[["cc.JsonAsset",["_name","json"],1]],[[0,0,1,3]],[[0,"ai_config",{"defenseLowThreshold":400,"foodLowThreshold":200,"adjacencyCodeDistance":8,"maxDomesticCommandsPerTurn":5,"maxAttackCommandsPerTurn":1,"attackTroopAdvantageMin":0.5,"preferAttackWhenAdvantage":1.2,"note":"인접은 같은 세계 접두사 + 도시번호 거리로 추정. 메인지도 그래프 도입 시 교체"}]],0,0,[],[],[]]

@@ -1,0 +1,33 @@
+Sam2Ex 도입부 WorldSelect 버그를 수정하라. 사용자 요건: 「처음 시작시 역사 선택을 누르면 신화시대로 바로 진입해 버려. 요건은 역사시대 선택하면 새로시작하기/로드 로 가야 해.」
+
+이미 원인과 패치가 확정되어 있다. 추측으로 다른 구조를 만들지 말고, 아래만 적용하고 테스트를 돌려라.
+
+근본 원인
+- 15:10 구현은 세계 버튼을 눌러도 하이라이트만 하고 [다음]을 요구한다. 요건 위반.
+- 역사(y=110)와 신화(y=54) 간격이 8px뿐이라, 「역사」하단 클릭이 신화 히트박스에 들어간다.
+- bindReliableClick(WorldSelectScene.ts)이 TOUCH와 MOUSE를 모두 듣는다. Cocos 3 데스크톱 클릭 순서는 touch-start → mouse-down → touch-end → mouse-up.
+- onNextPressed(그리고 잘못된 즉시전환 패치의 onWorldPressed)가 핸들러 안에서 동기 renderPhase()를 호출한다. 신화 y=54와 새로 시작하기 y=60이 42px 겹친다. leftover mouse-up이 ConfirmWorldButton으로 재타깃된다. pressedNode 가드가 leftover UP만 막고, 더블클릭/재클릭은 onConfirmPressed → confirmSelection(WorldId.Myth=2) → GameBootstrap.onWorldSelected → 신화 시나리오 Map.
+
+수정 (이것만)
+1) assets/scripts/ui/WorldSelectScene.ts
+   - inputLockUntil 필드와 lockInput(250), scheduleRenderPhase() 추가. scheduleOnce(renderPhase, 0). 클릭 핸들러에서 this.renderPhase() 직접 호출 금지.
+   - onWorldPressed: logic.selectWorld(world); if (!logic.goModePhase()) return; scheduleRenderPhase(); 여기서 WorldSelected emit 금지.
+   - onBackPressed도 scheduleRenderPhase()만.
+   - [다음] 버튼 제거. buildWorldPhaseButtons y = 150 - index*80 (역사 150, 신화 70, 판타지 -10).
+   - buildModeButtons y: Confirm -80, Continue -160, Back -230 (세계 밴드와 겹치지 않음, 패널 안).
+   - bindReliableClick은 TOUCH_START/END/CANCEL만. MOUSE_DOWN/UP 구독 금지. onDown/onUp에서 잠금 중이면 return, e.propagationStopped=true. pressedNode 가드와 300ms per-name 디듀프는 유지.
+2) assets/resources/data/ui_strings.json worldSelect.help:
+   "1) 세계를 고르면 [새로 시작하기] / [로드]로 이동합니다. 2) [뒤로]로 세계 선택으로 돌아갑니다. [새로 시작하기]는 도시·무장 선택 후 새 게임입니다."
+3) WorldSelectLogic.ts는 변경하지 마라. selectWorld는 emit하지 않아야 하고, confirmSelection만 mode에서 emit한다.
+4) tests/run_worldselect_clickthrough_tests.ts 를 추가하고 package.json test 스크립트에 넣는다. (지시서 폴더의 tests/run_worldselect_clickthrough_tests.for_project.ts 내용 사용)
+
+금지
+- 동기 renderPhase.
+- 세계 클릭에서 캠페인 시작(emit/confirmSelection/loadScene).
+- Confirm을 신화/역사와 같은 y에 두기.
+- MOUSE 이벤트를 bindReliableClick에 다시 달기.
+- pressedNode만 믿고 동기 재배치를 남기기.
+
+검증
+- npm test (또는 해당 tsx 파일).
+- 가능하면 웹빌드: 역사 1클릭 → 선택: 역사 세계 + 새로 시작하기/로드/뒤로, Map 아님. 그 다음 새로 시작하기에서만 Map. 신화 더블클릭은 신화 모드 화면에 머무름.

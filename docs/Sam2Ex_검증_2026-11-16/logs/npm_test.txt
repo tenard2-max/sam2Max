@@ -1,0 +1,402 @@
+
+> sam2ex@1.0.0 test
+> npx --yes tsx tests/run_smoke.ts && npx --yes tsx tests/run_dataloader_tests.ts && npx --yes tsx tests/run_gamestate_tests.ts && npx --yes tsx tests/run_turn_tests.ts && npx --yes tsx tests/run_domestic_tests.ts && npx --yes tsx tests/run_recruit_tests.ts && npx --yes tsx tests/run_battle_tests.ts && npx --yes tsx tests/run_save_tests.ts && npx --yes tsx tests/run_persist_save_tests.ts && npx --yes tsx tests/run_ui_tests.ts && npx --yes tsx tests/run_map_style_tests.ts && npx --yes tsx tests/run_worldmap_tests.ts && npx --yes tsx tests/run_ai_tests.ts && npx --yes tsx tests/integration/run_integration_tests.ts
+
+PASS: EventBus emits worldSelected
+PASS: EventBus ignores missing listeners
+PASS: ui_strings.json loaded (single file)
+PASS: worlds.json has 4 worlds
+PASS: assets_manifest.json loaded
+PASS: manifest has world select bg id
+PASS: manifest has ui click sfx id
+PASS: world select shows exactly 3 playable worlds
+PASS: world 4 (Modern) is hidden
+PASS: world buttons are History/Myth/Fantasy from JSON
+PASS: labels come from worlds.json
+PASS: selected world stored
+PASS: selectWorld emits worldSelected
+PASS: Modern selection rejected
+Smoke tests passed.
+PASS: no load errors ()
+PASS: general codes are unique
+PASS: loaded 3000 generals
+PASS: loaded 910 cities
+PASS: world1 generals=590
+PASS: world2 generals=100
+PASS: world3 generals=2210
+PASS: world4 generals=100
+PASS: world1 cities 300
+PASS: world2 cities 300
+PASS: world3 cities 300
+PASS: world4 cities 10
+PASS: idols 791~890 absent from worlds 1~3
+PASS: normalize maps 이름 → name
+PASS: normalize maps 무력 → force
+PASS: 조조 world=History via world_rules.json
+DataLoader tests passed.
+PASS: catalog load ok
+PASS: scenario load produces state
+PASS: second load produces state
+PASS: third load produces state
+PASS: no scenario errors ()
+PASS: factions=4
+PASS: world is History
+PASS: assigned cities=11
+PASS: assigned generals=18
+PASS: leader 1 placed
+PASS: leader 2 placed
+PASS: leader 3 placed
+PASS: leader 10 placed
+PASS: no duplicate general placements
+PASS: same seed → same initial state
+PASS: rngSeed stored on state
+PASS: free pool size=572
+PASS: missing city → null
+GameState tests passed.
+PASS: scenario ready
+PASS: empty commands still increment turn
+PASS: skeleton ends with 진행
+PASS: no results for empty plan
+PASS: same command count
+PASS: same seed+commands → same execute results
+PASS: same post-turn snapshot
+PASS: 조조 present
+PASS: injured general skipped
+PASS: injury recovery settle note
+PASS: injured hp increased after settle
+PASS: unify mode player wiped → 패배
+PASS: unify mode all claimed cities → 승리
+Turn tests passed.
+PASS: farm formula
+PASS: trade formula
+PASS: defense formula
+PASS: tax formula
+PASS: food consume formula
+PASS: scenario loaded
+PASS: 농업개발 ok
+PASS: food +437000
+PASS: 상업개발 ok
+PASS: commerce matches formula+clamp
+PASS: 방어강화 ok
+PASS: defense matches formula+clamp
+PASS: 징병 ok
+PASS: conscript population loss
+PASS: conscript troops gain
+PASS: no officer → fail
+PASS: tax applied note
+PASS: food applied note
+PASS: faction tax > 0
+PASS: gold increased by tax
+PASS: turn domestic applied
+PASS: city food changed through turn
+Domestic tests passed.
+PASS: rate in 0~1 (0.8)
+PASS: low rate in 0~1 (0)
+PASS: scenario loaded
+PASS: free pool general exists
+PASS: same seed → same recruit result
+PASS: same affiliation
+PASS: affiliated target rejected
+PASS: loyalty note for 조조
+PASS: loyalty applied
+PASS: free pool skipped in loyalty
+PASS: two recruit attempts
+PASS: second recruit blocked
+Recruit tests passed.
+PASS: hex distance symmetric
+PASS: hex distance zero
+PASS: world1 no mage
+PASS: world1 no monster
+PASS: world1 no spirit
+PASS: world1 has infantry
+PASS: inside wall 1.5x
+PASS: outside wall 1x
+PASS: recovery formula
+PASS: scenario loaded
+PASS: inside/outside power ratio ~1.5 (117000/78000)
+PASS: same seed → same auto battle
+PASS: same outcome
+PASS: 출진 executed
+PASS: battle message
+PASS: target was 군벌
+Battle tests passed.
+PASS: scenario ready
+PASS: load returns state
+PASS: no load error
+PASS: save→load snapshot identical
+PASS: gold restored
+PASS: loyalty restored
+PASS: unsupported version rejected
+PASS: version error message from JSON
+PASS: used backup after corruption
+PASS: backup state loaded
+PASS: backup has previous gold
+PASS: autosave after turn
+PASS: autosaved turn matches
+Save tests passed.
+PASS: scenario ready
+PASS: autosave written with prefix
+PASS: loaded from fake localStorage
+PASS: turn restored
+PASS: gold restored
+PASS: backup rotated
+PASS: memory fallback works in node
+PASS: config keyPrefix present
+PASS: preferContinueAutosave true
+Persist save tests passed.
+PASS: scenario ready
+PASS: world1 markers=300
+PASS: scenario 위 cities before home assign
+PASS: random home=W1-001
+PASS: player owns exactly 1 city (1)
+PASS: marker matches home
+PASS: faction color from ui_map.json
+PASS: default player faction f01
+PASS: ownBorder from ui_map
+PASS: namePlateBg parchment from ui_map
+PASS: neutralFill orange
+PASS: neutralBorder yellow-gold
+PASS: unowned fill ≠ outline
+PASS: city panel home city
+PASS: garrison listed
+PASS: ownerName resolved or unsettled
+PASS: gold field present
+PASS: commandTypes from ui_map
+PASS: domestic menu count=5
+PASS: domestic 5 menus fixed
+PASS: home owned by player
+PASS: selected owned
+PASS: non-home vacated unless chosen
+PASS: missing city → empty panel
+PASS: missing city not owned
+PASS: filter world1 count=590
+PASS: origin options include 중국
+PASS: origin filter
+PASS: origin filter reduces set
+PASS: non-player city exists
+PASS: reject domestic on non-owned city
+PASS: vacated W1-002 not owned
+PASS: draft 농업개발
+PASS: duplicate 농업개발 allowed
+PASS: draft 징병 with officer
+PASS: domestic queue length 3
+PASS: officer attached to drafts
+PASS: turn advanced by 3 (4)
+PASS: drafts cleared after turn
+UI tests passed.
+PASS: ownBorder=#2ecc71
+PASS: neutralBorder=#d4af37
+PASS: enemyBorder=#e74c3c
+PASS: namePlateBg=#f3e6c8
+PASS: neutralFill=#e67e22
+PASS: neutralColor=#e67e22
+PASS: unowned fill ≠ outline (orange ≠ yellow)
+PASS: null faction uses orange fill
+PASS: font base ×1.5 → 15
+PASS: font min ×1.5 → 12
+PASS: font default ×1.5 → 17
+PASS: WORLD_HEX_SIZE expect=72
+PASS: null owner → neutral
+PASS: same faction → own
+PASS: other faction → enemy
+PASS: own color
+PASS: neutral color
+PASS: enemy color
+PASS: fantasyBox tokens loaded
+PASS: borderOuter=#f0f0f0
+PASS: borderMid=#6e6e6e
+PASS: borderInner=#d8d8d8
+PASS: f02 fill must not collide with ownBorder green
+PASS: f02 retired from lime green (was confused with own)
+PASS: f01 interior fill restored to raw faction color
+PASS: unowned interior fill restored to orange
+PASS: triple outline has 3 layers
+PASS: outer wider than mid
+PASS: mid wider than inner
+PASS: outline colors are bright-silver / steel / bright-silver
+PASS: city fillScale>1 (overscale closes seams)
+PASS: CITY_FILL_SCALE=1.08
+PASS: city fill must be opaque (no alpha lattice)
+PASS: single-hex external corners=6
+PASS: adjacent cities still get ornaments (10)
+PASS: ornaments respect min distance
+PASS: ornament vertex keys unique
+PASS: shared vertices drawn by at most one city
+PASS: info box tiers=10
+PASS: UI_TEXT_INSET_MIN=10
+PASS: UI_TEXT_INSET=20
+PASS: INFO_BOX_TEXT_PADDING aliases UI_TEXT_INSET
+PASS: fantasy side silver (~10) + ≥10 air inside fill
+PASS: UI_FONT_MIN=15 (prior 14 + 1)
+PASS: UI_FONT_BODY=15
+PASS: UI_FONT_TITLE=18
+PASS: city card uses full inset
+PASS: rail inset ≥ min
+PASS: short text picks ≤ long tier
+PASS: tiers differentiate length
+PASS: selected tier fits text
+PASS: label inset respects UI_TEXT_INSET
+PASS: hover → no pan
+PASS: hover buttons=0 → no pan
+PASS: stale press without button → no pan
+PASS: touch press → pan
+PASS: primary held → pan
+PASS: secondary only → no pan
+PASS: MAP_SCALE_MIN=0.35
+PASS: MAP_SCALE_MAX=2.5
+PASS: clamp low
+PASS: clamp high
+PASS: clamp mid
+PASS: cocos scroll+ → zoom in
+PASS: cocos scroll- → zoom out
+PASS: DOM wheel up → zoom in
+PASS: DOM wheel down → zoom out
+PASS: factor clamp max
+PASS: factor clamp min
+PASS: pinch 2×
+PASS: pinch invalid prev
+PASS: pinch midpoint
+PASS: pinch dist
+PASS: zoom pivot origin
+PASS: zoom pivot=root
+PASS: zoom cursor-centered
+PASS: single hex is perimeter
+PASS: flower perimeter=6
+PASS: flower center not on perimeter
+PASS: edge↔dir involution dir=0 edge=0
+PASS: edge↔dir involution dir=1 edge=5
+PASS: edge↔dir involution dir=2 edge=4
+PASS: edge↔dir involution dir=3 edge=3
+PASS: edge↔dir involution dir=4 edge=2
+PASS: edge↔dir involution dir=5 edge=1
+PASS: neighbor dir ↔ geometric edge aligned (y-up)
+PASS: flower external hexes=6
+PASS: flower center has no external edges
+PASS: flower outline edges are external-only
+PASS: flower no internal strokes
+PASS: E petal external edges=3
+PASS: E petal does not stroke shared W edge toward center
+PASS: E petal does not stroke shared NW-petal face
+PASS: E petal does not stroke shared SE-petal face
+PASS: duo external-only
+PASS: duo no internal strokes
+PASS: left hex skips shared E edge
+PASS: right hex skips shared W edge
+PASS: diag duo external-only
+PASS: diag duo no internal strokes
+PASS: diag origin skips shared NE edge
+PASS: diag partner skips shared SW edge
+PASS: diag each hex strokes 5 external edges only
+PASS: placed=40
+PASS: dense labels overlap-free
+PASS: dense overlap count=0
+PASS: right-edge placed=24
+PASS: right-edge overlap-free (pairs=0)
+INFO: right-edge label overlaps=0, bounds.maxX=1996
+PASS: no plates past right bound (0)
+PASS: scenario ready
+PASS: defaultPlayerFactionId=f01
+PASS: scenario wei cities=5
+PASS: home=W1-001
+PASS: after home cities=1
+PASS: home city matches
+PASS: former player cities vacant
+PASS: other factions kept cities=6
+PASS: deterministic home W1-001==W1-001
+PASS: scenario home hex≥5 got 7
+Map style tests passed.
+PASS: plain moveCost=1
+PASS: desert moveCost=2 (+1 turn)
+PASS: mountain blocks travel
+PASS: desert does not block
+PASS: weight(3)=8
+PASS: weight(10)=1
+PASS: pyramid mean≈5.33 got 5.333
+PASS: popNorm(5)=0
+PASS: popNorm(60)=1
+PASS: popNorm mid≈0.5
+PASS: pop weight avg high>5.22 low
+PASS: HOME_MIN_HEXES=5
+PASS: scope=world
+PASS: territories=40
+PASS: no hex overlap
+PASS: land ownership consistent (owned∪unowned)
+PASS: unowned>0 (4402)
+PASS: sea hexes present (5479)
+PASS: mountains present (402)
+PASS: mountain ridges clustered (10)
+PASS: at least one multi-hex ridge (≥3)
+PASS: deserts present (524)
+PASS: playable land is one connected component
+PASS: each city cluster connected
+PASS: mountains not city-owned (0)
+PASS: min territory size >= 3 (got 3)
+STATS40: min=3 max=10 avg=4.97 unowned=4402 (95.7%) roads=56 roadHexes=369 hist={"3":13,"4":10,"5":3,"6":4,"7":5,"8":1,"9":2,"10":2}
+PASS: pyramid tendency (40)
+PASS: roads do not cross mountains
+PASS: roads generated (56)
+PASS: desert hex moveCost=2 in map meta
+PASS: world silhouette width q=132
+PASS: world silhouette height r=59
+PASS: same seed → identical ownership
+PASS: city border touches=29
+PASS: pixel round-trip got 3,-2
+PASS: path onto mountain blocked
+PASS: 300 city territories
+PASS: 300 cities no overlap
+PASS: 300 cities ownership consistent
+PASS: 300 unowned>0 (3289)
+PASS: 300 cities min≥3 and connected
+PASS: 300 roads avoid mountains
+PASS: 300-city land connected
+PASS: 300-city min size >= 3 (got 3)
+STATS300: min=3 max=10 avg=4.37 land=4601 unowned=3289 (71.5%) grid=140x72 mountains=401 deserts=548 roads=397 roadHexes=866 hist={"3":93,"4":99,"5":57,"6":25,"7":12,"8":9,"9":4,"10":1}
+PASS: 300-city pyramid tendency
+PASS: eastAsia scope
+PASS: eastAsia still keeps unowned
+PASS: eastAsia min>=3
+PASS: home territory ≥5 (got 7)
+PASS: with-home: global cities still ≥3
+PASS: with-home ownership consistent
+PASS: home cluster connected
+Worldmap tests passed.
+PASS: adjacent within distance
+PASS: not adjacent far codes
+PASS: different world prefix
+PASS: player faction excluded
+PASS: AI factions
+PASS: same state → same AI plans
+PASS: low defense → 방어강화
+PASS: after 50 turns turn=51
+PASS: factions still present
+PASS: same seed AI 5 turns reproducible
+AI tests passed.
+PASS: catalog load
+PASS: no W1 cities leaked into W2
+PASS: W2 catalog only myth generals
+PASS: W2 catalog only W2 cities
+PASS: W3 catalog only fantasy generals
+PASS: W3 catalog only W3 cities
+PASS: world ids History/Myth/Fantasy
+PASS: world1 isolation ()
+PASS: world1 has factions
+PASS: world1 scenario id
+PASS: world1 save/load turn
+PASS: world1 save/load snapshot
+PASS: world1 reached end condition turn=51 unified=false
+PASS: world1 still has factions at end
+PASS: world2 isolation ()
+PASS: world2 has factions
+PASS: world2 scenario id
+PASS: world2 save/load turn
+PASS: world2 save/load snapshot
+PASS: world2 reached end condition turn=51 unified=false
+PASS: world2 still has factions at end
+PASS: world3 isolation ()
+PASS: world3 has factions
+PASS: world3 scenario id
+PASS: world3 save/load turn
+PASS: world3 save/load snapshot
+PASS: world3 reached end condition turn=51 unified=false
+PASS: world3 still has factions at end
+Integration tests passed.

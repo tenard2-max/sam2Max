@@ -1,0 +1,29 @@
+{
+  "worlds": [
+    {
+      "id": 1,
+      "key": "history",
+      "name": "역사 세계",
+      "playable": true
+    },
+    {
+      "id": 2,
+      "key": "myth",
+      "name": "신화 세계",
+      "playable": true
+    },
+    {
+      "id": 3,
+      "key": "fantasy",
+      "name": "판타지 세계",
+      "playable": true
+    },
+    {
+      "id": 4,
+      "key": "modern",
+      "name": "현세",
+      "playable": false,
+      "note": "데이터만 보관 [TBD]"
+    }
+  ]
+}

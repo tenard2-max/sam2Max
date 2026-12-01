@@ -1,0 +1,1672 @@
+[
+  {
+    "build": "current",
+    "case": "initial",
+    "scene": "WorldSelect",
+    "phase": "world",
+    "selected": null,
+    "status": "세계를 선택한 뒤 [다음]을 누르십시오.",
+    "buttons": [
+      "ButtonRoot",
+      "WorldButton_History",
+      "WorldButton_Myth",
+      "WorldButton_Fantasy",
+      "NextButton"
+    ],
+    "log": [
+      {
+        "fn": "loadScene",
+        "name": "db://assets/scenes/WorldSelect.scene",
+        "t": 1794810864697
+      }
+    ]
+  },
+  {
+    "build": "current",
+    "case": "hist_center_mouse",
+    "scene": "WorldSelect",
+    "phase": "world",
+    "selected": 1,
+    "status": "선택: 역사 세계 — [다음]을 누르십시오.",
+    "buttons": [
+      "ButtonRoot",
+      "WorldButton_History",
+      "WorldButton_Myth",
+      "WorldButton_Fantasy",
+      "NextButton"
+    ],
+    "log": [
+      {
+        "fn": "loadScene",
+        "name": "db://assets/scenes/WorldSelect.scene",
+        "t": 1794810864697
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "touch-start",
+        "t": 1794810865140
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "mouse-down",
+        "t": 1794810865141
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "touch-end",
+        "t": 1794810865141
+      },
+      {
+        "fn": "onWorldPressed",
+        "args": [
+          1
+        ],
+        "phaseBefore": "world",
+        "selBefore": null,
+        "t": 1794810865141
+      },
+      {
+        "fn": "onWorldPressed:after",
+        "phase": "world",
+        "sel": 1,
+        "t": 1794810865143
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "mouse-up",
+        "t": 1794810865143
+      }
+    ],
+    "click": "hist_center",
+    "how": "mouse",
+    "canvas": [
+      0,
+      130
+    ],
+    "page": [
+      700.0,
+      314.875
+    ]
+  },
+  {
+    "build": "current",
+    "case": "next_center_after_hist",
+    "scene": "WorldSelect",
+    "phase": "mode",
+    "selected": 1,
+    "status": "선택: 역사 세계",
+    "buttons": [
+      "ButtonRoot",
+      "ConfirmWorldButton",
+      "ContinueButton",
+      "BackButton"
+    ],
+    "log": [
+      {
+        "fn": "loadScene",
+        "name": "db://assets/scenes/WorldSelect.scene",
+        "t": 1794810864697
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "touch-start",
+        "t": 1794810865140
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "mouse-down",
+        "t": 1794810865141
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "touch-end",
+        "t": 1794810865141
+      },
+      {
+        "fn": "onWorldPressed",
+        "args": [
+          1
+        ],
+        "phaseBefore": "world",
+        "selBefore": null,
+        "t": 1794810865141
+      },
+      {
+        "fn": "onWorldPressed:after",
+        "phase": "world",
+        "sel": 1,
+        "t": 1794810865143
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "mouse-up",
+        "t": 1794810865143
+      },
+      {
+        "fn": "emit",
+        "name": "NextButton",
+        "type": "touch-start",
+        "t": 1794810866077
+      },
+      {
+        "fn": "emit",
+        "name": "NextButton",
+        "type": "mouse-down",
+        "t": 1794810866077
+      },
+      {
+        "fn": "emit",
+        "name": "NextButton",
+        "type": "touch-end",
+        "t": 1794810866077
+      },
+      {
+        "fn": "onNextPressed",
+        "args": [],
+        "phaseBefore": "world",
+        "selBefore": 1,
+        "t": 1794810866078
+      },
+      {
+        "fn": "onNextPressed:after",
+        "phase": "mode",
+        "sel": 1,
+        "t": 1794810866081
+      }
+    ],
+    "click": "next_center",
+    "how": "mouse",
+    "canvas": [
+      0,
+      -70
+    ],
+    "page": [
+      700.0,
+      514.875
+    ]
+  },
+  {
+    "build": "current",
+    "case": "confirm_after_hist_next",
+    "scene": "Map",
+    "phase": null,
+    "selected": null,
+    "status": "",
+    "buttons": [
+      "CloseButton",
+      "CloseButton"
+    ],
+    "log": [
+      {
+        "fn": "loadScene",
+        "name": "db://assets/scenes/WorldSelect.scene",
+        "t": 1794810864697
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "touch-start",
+        "t": 1794810865140
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "mouse-down",
+        "t": 1794810865141
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "touch-end",
+        "t": 1794810865141
+      },
+      {
+        "fn": "onWorldPressed",
+        "args": [
+          1
+        ],
+        "phaseBefore": "world",
+        "selBefore": null,
+        "t": 1794810865141
+      },
+      {
+        "fn": "onWorldPressed:after",
+        "phase": "world",
+        "sel": 1,
+        "t": 1794810865143
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "mouse-up",
+        "t": 1794810865143
+      },
+      {
+        "fn": "emit",
+        "name": "NextButton",
+        "type": "touch-start",
+        "t": 1794810866077
+      },
+      {
+        "fn": "emit",
+        "name": "NextButton",
+        "type": "mouse-down",
+        "t": 1794810866077
+      },
+      {
+        "fn": "emit",
+        "name": "NextButton",
+        "type": "touch-end",
+        "t": 1794810866077
+      },
+      {
+        "fn": "onNextPressed",
+        "args": [],
+        "phaseBefore": "world",
+        "selBefore": 1,
+        "t": 1794810866078
+      },
+      {
+        "fn": "onNextPressed:after",
+        "phase": "mode",
+        "sel": 1,
+        "t": 1794810866081
+      },
+      {
+        "fn": "emit",
+        "name": "ConfirmWorldButton",
+        "type": "touch-start",
+        "t": 1794810867011
+      },
+      {
+        "fn": "emit",
+        "name": "ConfirmWorldButton",
+        "type": "mouse-down",
+        "t": 1794810867011
+      },
+      {
+        "fn": "emit",
+        "name": "ConfirmWorldButton",
+        "type": "touch-end",
+        "t": 1794810867011
+      },
+      {
+        "fn": "onConfirmPressed",
+        "args": [],
+        "phaseBefore": "mode",
+        "selBefore": 1,
+        "t": 1794810867011
+      },
+      {
+        "fn": "confirmSelection",
+        "r": true,
+        "sel": 1,
+        "phase": "mode",
+        "t": 1794810867013
+      },
+      {
+        "fn": "onConfirmPressed:after",
+        "phase": "mode",
+        "sel": 1,
+        "t": 1794810867013
+      },
+      {
+        "fn": "emit",
+        "name": "ConfirmWorldButton",
+        "type": "mouse-up",
+        "t": 1794810867013
+      },
+      {
+        "fn": "loadScene",
+        "name": "Map",
+        "t": 1794810867185
+      }
+    ],
+    "click": "confirm_center",
+    "how": "mouse",
+    "canvas": [
+      0,
+      80
+    ],
+    "page": [
+      700.0,
+      364.875
+    ]
+  },
+  {
+    "build": "current",
+    "case": "next_upper_after_hist",
+    "scene": "WorldSelect",
+    "phase": "mode",
+    "selected": 1,
+    "status": "선택: 역사 세계",
+    "buttons": [
+      "ButtonRoot",
+      "ConfirmWorldButton",
+      "ContinueButton",
+      "BackButton"
+    ],
+    "log": [
+      {
+        "fn": "loadScene",
+        "name": "db://assets/scenes/WorldSelect.scene",
+        "t": 1794810867830
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "touch-start",
+        "t": 1794810868070
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "mouse-down",
+        "t": 1794810868071
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "touch-end",
+        "t": 1794810868072
+      },
+      {
+        "fn": "onWorldPressed",
+        "args": [
+          1
+        ],
+        "phaseBefore": "world",
+        "selBefore": null,
+        "t": 1794810868072
+      },
+      {
+        "fn": "onWorldPressed:after",
+        "phase": "world",
+        "sel": 1,
+        "t": 1794810868073
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "mouse-up",
+        "t": 1794810868073
+      },
+      {
+        "fn": "emit",
+        "name": "NextButton",
+        "type": "touch-start",
+        "t": 1794810868575
+      },
+      {
+        "fn": "emit",
+        "name": "NextButton",
+        "type": "mouse-down",
+        "t": 1794810868575
+      },
+      {
+        "fn": "emit",
+        "name": "NextButton",
+        "type": "touch-end",
+        "t": 1794810868576
+      },
+      {
+        "fn": "onNextPressed",
+        "args": [],
+        "phaseBefore": "world",
+        "selBefore": 1,
+        "t": 1794810868576
+      },
+      {
+        "fn": "onNextPressed:after",
+        "phase": "mode",
+        "sel": 1,
+        "t": 1794810868579
+      }
+    ],
+    "click": "next_upper",
+    "how": "mouse",
+    "canvas": [
+      0,
+      -55
+    ],
+    "page": [
+      700.0,
+      499.875
+    ]
+  },
+  {
+    "build": "current",
+    "case": "hist_low_myth_mouse",
+    "scene": "WorldSelect",
+    "phase": "world",
+    "selected": 2,
+    "status": "선택: 신화 세계 — [다음]을 누르십시오.",
+    "buttons": [
+      "ButtonRoot",
+      "WorldButton_History",
+      "WorldButton_Myth",
+      "WorldButton_Fantasy",
+      "NextButton"
+    ],
+    "log": [
+      {
+        "fn": "loadScene",
+        "name": "db://assets/scenes/WorldSelect.scene",
+        "t": 1794810869813
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "touch-start",
+        "t": 1794810870051
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "mouse-down",
+        "t": 1794810870052
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "touch-end",
+        "t": 1794810870052
+      },
+      {
+        "fn": "onWorldPressed",
+        "args": [
+          2
+        ],
+        "phaseBefore": "world",
+        "selBefore": null,
+        "t": 1794810870052
+      },
+      {
+        "fn": "onWorldPressed:after",
+        "phase": "world",
+        "sel": 2,
+        "t": 1794810870054
+      }
+    ],
+    "click": "hist_low_myth",
+    "how": "mouse",
+    "canvas": [
+      0,
+      95
+    ],
+    "page": [
+      700.0,
+      349.875
+    ]
+  },
+  {
+    "build": "current",
+    "case": "hist_center_dbl",
+    "scene": "WorldSelect",
+    "phase": "world",
+    "selected": 1,
+    "status": "선택: 역사 세계 — [다음]을 누르십시오.",
+    "buttons": [
+      "ButtonRoot",
+      "WorldButton_History",
+      "WorldButton_Myth",
+      "WorldButton_Fantasy",
+      "NextButton"
+    ],
+    "log": [
+      {
+        "fn": "loadScene",
+        "name": "db://assets/scenes/WorldSelect.scene",
+        "t": 1794810871280
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "touch-start",
+        "t": 1794810871555
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "mouse-down",
+        "t": 1794810871556
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "touch-end",
+        "t": 1794810871556
+      },
+      {
+        "fn": "onWorldPressed",
+        "args": [
+          1
+        ],
+        "phaseBefore": "world",
+        "selBefore": null,
+        "t": 1794810871556
+      },
+      {
+        "fn": "onWorldPressed:after",
+        "phase": "world",
+        "sel": 1,
+        "t": 1794810871557
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "mouse-up",
+        "t": 1794810871557
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "touch-start",
+        "t": 1794810871557
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "mouse-down",
+        "t": 1794810871557
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "touch-end",
+        "t": 1794810871558
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "mouse-up",
+        "t": 1794810871558
+      }
+    ],
+    "click": "hist_center",
+    "how": "dbl",
+    "canvas": [
+      0,
+      130
+    ],
+    "page": [
+      700.0,
+      314.875
+    ]
+  },
+  {
+    "build": "current",
+    "case": "hist_center_touch",
+    "scene": "WorldSelect",
+    "phase": "world",
+    "selected": 1,
+    "status": "선택: 역사 세계 — [다음]을 누르십시오.",
+    "buttons": [
+      "ButtonRoot",
+      "WorldButton_History",
+      "WorldButton_Myth",
+      "WorldButton_Fantasy",
+      "NextButton"
+    ],
+    "log": [
+      {
+        "fn": "loadScene",
+        "name": "db://assets/scenes/WorldSelect.scene",
+        "t": 1794810872996
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "touch-start",
+        "t": 1794810873289
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "touch-end",
+        "t": 1794810873290
+      },
+      {
+        "fn": "onWorldPressed",
+        "args": [
+          1
+        ],
+        "phaseBefore": "world",
+        "selBefore": null,
+        "t": 1794810873290
+      },
+      {
+        "fn": "onWorldPressed:after",
+        "phase": "world",
+        "sel": 1,
+        "t": 1794810873290
+      }
+    ],
+    "click": "hist_center",
+    "how": "touch",
+    "canvas": [
+      0,
+      130
+    ],
+    "page": [
+      700.0,
+      314.875
+    ]
+  },
+  {
+    "build": "current",
+    "case": "touch_hist_next_confirm",
+    "scene": "Map",
+    "phase": null,
+    "selected": null,
+    "status": "",
+    "buttons": [
+      "CloseButton",
+      "CloseButton"
+    ],
+    "log": [
+      {
+        "fn": "loadScene",
+        "name": "db://assets/scenes/WorldSelect.scene",
+        "t": 1794810872996
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "touch-start",
+        "t": 1794810873289
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "touch-end",
+        "t": 1794810873290
+      },
+      {
+        "fn": "onWorldPressed",
+        "args": [
+          1
+        ],
+        "phaseBefore": "world",
+        "selBefore": null,
+        "t": 1794810873290
+      },
+      {
+        "fn": "onWorldPressed:after",
+        "phase": "world",
+        "sel": 1,
+        "t": 1794810873290
+      },
+      {
+        "fn": "emit",
+        "name": "NextButton",
+        "type": "touch-start",
+        "t": 1794810874270
+      },
+      {
+        "fn": "emit",
+        "name": "NextButton",
+        "type": "touch-end",
+        "t": 1794810874271
+      },
+      {
+        "fn": "onNextPressed",
+        "args": [],
+        "phaseBefore": "world",
+        "selBefore": 1,
+        "t": 1794810874271
+      },
+      {
+        "fn": "onNextPressed:after",
+        "phase": "mode",
+        "sel": 1,
+        "t": 1794810874274
+      },
+      {
+        "fn": "emit",
+        "name": "ConfirmWorldButton",
+        "type": "touch-start",
+        "t": 1794810874903
+      },
+      {
+        "fn": "emit",
+        "name": "ConfirmWorldButton",
+        "type": "touch-end",
+        "t": 1794810874903
+      },
+      {
+        "fn": "onConfirmPressed",
+        "args": [],
+        "phaseBefore": "mode",
+        "selBefore": 1,
+        "t": 1794810874903
+      },
+      {
+        "fn": "confirmSelection",
+        "r": true,
+        "sel": 1,
+        "phase": "mode",
+        "t": 1794810874904
+      },
+      {
+        "fn": "onConfirmPressed:after",
+        "phase": "mode",
+        "sel": 1,
+        "t": 1794810874904
+      },
+      {
+        "fn": "loadScene",
+        "name": "Map",
+        "t": 1794810875084
+      }
+    ]
+  },
+  {
+    "build": "naive",
+    "case": "hist_center",
+    "scene": "WorldSelect",
+    "phase": "mode",
+    "selected": 1,
+    "status": "선택: 역사 세계",
+    "buttons": [
+      "ButtonRoot",
+      "ConfirmWorldButton",
+      "ContinueButton",
+      "BackButton"
+    ],
+    "log": [
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "touch-start",
+        "t": 1794810875939
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "mouse-down",
+        "t": 1794810875939
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "touch-end",
+        "t": 1794810875939
+      },
+      {
+        "fn": "onWorldPressed",
+        "args": [
+          1
+        ],
+        "phaseBefore": "world",
+        "selBefore": null,
+        "t": 1794810875940
+      },
+      {
+        "fn": "onWorldPressed:after",
+        "phase": "mode",
+        "sel": 1,
+        "t": 1794810875944
+      }
+    ],
+    "click": "hist_center",
+    "how": "mouse",
+    "canvas": [
+      0,
+      130
+    ],
+    "page": [
+      700.0,
+      314.875
+    ]
+  },
+  {
+    "build": "naive",
+    "case": "hist_low_myth",
+    "scene": "WorldSelect",
+    "phase": "mode",
+    "selected": 2,
+    "status": "선택: 신화 세계",
+    "buttons": [
+      "ButtonRoot",
+      "ConfirmWorldButton",
+      "ContinueButton",
+      "BackButton"
+    ],
+    "log": [
+      {
+        "fn": "loadScene",
+        "name": "db://assets/scenes/WorldSelect.scene",
+        "t": 1794810882080
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "touch-start",
+        "t": 1794810882318
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "mouse-down",
+        "t": 1794810882318
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "touch-end",
+        "t": 1794810882318
+      },
+      {
+        "fn": "onWorldPressed",
+        "args": [
+          2
+        ],
+        "phaseBefore": "world",
+        "selBefore": null,
+        "t": 1794810882318
+      },
+      {
+        "fn": "onWorldPressed:after",
+        "phase": "mode",
+        "sel": 2,
+        "t": 1794810882323
+      }
+    ],
+    "click": "hist_low_myth",
+    "how": "mouse",
+    "canvas": [
+      0,
+      95
+    ],
+    "page": [
+      700.0,
+      349.875
+    ]
+  },
+  {
+    "build": "naive",
+    "case": "myth_center",
+    "scene": "WorldSelect",
+    "phase": "mode",
+    "selected": 2,
+    "status": "선택: 신화 세계",
+    "buttons": [
+      "ButtonRoot",
+      "ConfirmWorldButton",
+      "ContinueButton",
+      "BackButton"
+    ],
+    "log": [
+      {
+        "fn": "loadScene",
+        "name": "db://assets/scenes/WorldSelect.scene",
+        "t": 1794810888446
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "touch-start",
+        "t": 1794810888708
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "mouse-down",
+        "t": 1794810888708
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "touch-end",
+        "t": 1794810888709
+      },
+      {
+        "fn": "onWorldPressed",
+        "args": [
+          2
+        ],
+        "phaseBefore": "world",
+        "selBefore": null,
+        "t": 1794810888709
+      },
+      {
+        "fn": "onWorldPressed:after",
+        "phase": "mode",
+        "sel": 2,
+        "t": 1794810888712
+      },
+      {
+        "fn": "emit",
+        "name": "ConfirmWorldButton",
+        "type": "mouse-up",
+        "t": 1794810888713
+      }
+    ],
+    "click": "myth_center",
+    "how": "mouse",
+    "canvas": [
+      0,
+      74
+    ],
+    "page": [
+      700.0,
+      370.875
+    ]
+  },
+  {
+    "build": "naive",
+    "case": "hist_center_touch",
+    "scene": "WorldSelect",
+    "phase": "mode",
+    "selected": 1,
+    "status": "선택: 역사 세계",
+    "buttons": [
+      "ButtonRoot",
+      "ConfirmWorldButton",
+      "ContinueButton",
+      "BackButton"
+    ],
+    "log": [
+      {
+        "fn": "loadScene",
+        "name": "db://assets/scenes/WorldSelect.scene",
+        "t": 1794810894812
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "touch-start",
+        "t": 1794810895056
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "touch-end",
+        "t": 1794810895057
+      },
+      {
+        "fn": "onWorldPressed",
+        "args": [
+          1
+        ],
+        "phaseBefore": "world",
+        "selBefore": null,
+        "t": 1794810895057
+      },
+      {
+        "fn": "onWorldPressed:after",
+        "phase": "mode",
+        "sel": 1,
+        "t": 1794810895060
+      }
+    ],
+    "click": "hist_center",
+    "how": "touch",
+    "canvas": [
+      0,
+      130
+    ],
+    "page": [
+      700.0,
+      314.875
+    ]
+  },
+  {
+    "build": "naive",
+    "case": "myth_center_touch",
+    "scene": "WorldSelect",
+    "phase": "mode",
+    "selected": 2,
+    "status": "선택: 신화 세계",
+    "buttons": [
+      "ButtonRoot",
+      "ConfirmWorldButton",
+      "ContinueButton",
+      "BackButton"
+    ],
+    "log": [
+      {
+        "fn": "loadScene",
+        "name": "db://assets/scenes/WorldSelect.scene",
+        "t": 1794810901195
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "touch-start",
+        "t": 1794810901471
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "touch-end",
+        "t": 1794810901471
+      },
+      {
+        "fn": "onWorldPressed",
+        "args": [
+          2
+        ],
+        "phaseBefore": "world",
+        "selBefore": null,
+        "t": 1794810901471
+      },
+      {
+        "fn": "onWorldPressed:after",
+        "phase": "mode",
+        "sel": 2,
+        "t": 1794810901475
+      }
+    ],
+    "click": "myth_center",
+    "how": "touch",
+    "canvas": [
+      0,
+      74
+    ],
+    "page": [
+      700.0,
+      370.875
+    ]
+  },
+  {
+    "build": "naive",
+    "case": "hist_center_dbl",
+    "scene": "WorldSelect",
+    "phase": "mode",
+    "selected": 1,
+    "status": "선택: 역사 세계",
+    "buttons": [
+      "ButtonRoot",
+      "ConfirmWorldButton",
+      "ContinueButton",
+      "BackButton"
+    ],
+    "log": [
+      {
+        "fn": "loadScene",
+        "name": "db://assets/scenes/WorldSelect.scene",
+        "t": 1794810907612
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "touch-start",
+        "t": 1794810908007
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "mouse-down",
+        "t": 1794810908008
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "touch-end",
+        "t": 1794810908008
+      },
+      {
+        "fn": "onWorldPressed",
+        "args": [
+          1
+        ],
+        "phaseBefore": "world",
+        "selBefore": null,
+        "t": 1794810908008
+      },
+      {
+        "fn": "onWorldPressed:after",
+        "phase": "mode",
+        "sel": 1,
+        "t": 1794810908012
+      }
+    ],
+    "click": "hist_center",
+    "how": "dbl",
+    "canvas": [
+      0,
+      130
+    ],
+    "page": [
+      700.0,
+      314.875
+    ]
+  },
+  {
+    "build": "fixed",
+    "case": "hist_center",
+    "scene": "WorldSelect",
+    "phase": "mode",
+    "selected": 1,
+    "status": "선택: 역사 세계",
+    "buttons": [
+      "ButtonRoot",
+      "ConfirmWorldButton",
+      "ContinueButton",
+      "BackButton"
+    ],
+    "log": [
+      {
+        "fn": "loadScene",
+        "name": "db://assets/scenes/WorldSelect.scene",
+        "t": 1794810914178
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "touch-start",
+        "t": 1794810914395
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "mouse-down",
+        "t": 1794810914396
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "touch-end",
+        "t": 1794810914396
+      },
+      {
+        "fn": "onWorldPressed",
+        "args": [
+          1
+        ],
+        "phaseBefore": "world",
+        "selBefore": null,
+        "t": 1794810914396
+      },
+      {
+        "fn": "onWorldPressed:after",
+        "phase": "mode",
+        "sel": 1,
+        "t": 1794810914397
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "mouse-up",
+        "t": 1794810914397
+      }
+    ],
+    "click": "hist_center",
+    "how": "mouse",
+    "canvas": [
+      0,
+      130
+    ],
+    "page": [
+      700.0,
+      314.875
+    ]
+  },
+  {
+    "build": "fixed",
+    "case": "hist_center_then_confirm",
+    "scene": "Map",
+    "phase": null,
+    "selected": null,
+    "status": "",
+    "buttons": [
+      "CloseButton",
+      "CloseButton"
+    ],
+    "log": [
+      {
+        "fn": "loadScene",
+        "name": "db://assets/scenes/WorldSelect.scene",
+        "t": 1794810914178
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "touch-start",
+        "t": 1794810914395
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "mouse-down",
+        "t": 1794810914396
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "touch-end",
+        "t": 1794810914396
+      },
+      {
+        "fn": "onWorldPressed",
+        "args": [
+          1
+        ],
+        "phaseBefore": "world",
+        "selBefore": null,
+        "t": 1794810914396
+      },
+      {
+        "fn": "onWorldPressed:after",
+        "phase": "mode",
+        "sel": 1,
+        "t": 1794810914397
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "mouse-up",
+        "t": 1794810914397
+      },
+      {
+        "fn": "emit",
+        "name": "ConfirmWorldButton",
+        "type": "touch-start",
+        "t": 1794810915758
+      },
+      {
+        "fn": "emit",
+        "name": "ConfirmWorldButton",
+        "type": "mouse-down",
+        "t": 1794810915758
+      },
+      {
+        "fn": "emit",
+        "name": "ConfirmWorldButton",
+        "type": "touch-end",
+        "t": 1794810915758
+      },
+      {
+        "fn": "onConfirmPressed",
+        "args": [],
+        "phaseBefore": "mode",
+        "selBefore": 1,
+        "t": 1794810915758
+      },
+      {
+        "fn": "confirmSelection",
+        "r": true,
+        "sel": 1,
+        "phase": "mode",
+        "t": 1794810915759
+      },
+      {
+        "fn": "onConfirmPressed:after",
+        "phase": "mode",
+        "sel": 1,
+        "t": 1794810915759
+      },
+      {
+        "fn": "emit",
+        "name": "ConfirmWorldButton",
+        "type": "mouse-up",
+        "t": 1794810915759
+      },
+      {
+        "fn": "loadScene",
+        "name": "Map",
+        "t": 1794810915933
+      }
+    ]
+  },
+  {
+    "build": "fixed",
+    "case": "hist_low_myth",
+    "scene": "WorldSelect",
+    "phase": "mode",
+    "selected": 2,
+    "status": "선택: 신화 세계",
+    "buttons": [
+      "ButtonRoot",
+      "ConfirmWorldButton",
+      "ContinueButton",
+      "BackButton"
+    ],
+    "log": [
+      {
+        "fn": "loadScene",
+        "name": "db://assets/scenes/WorldSelect.scene",
+        "t": 1794810916545
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "touch-start",
+        "t": 1794810916760
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "mouse-down",
+        "t": 1794810916760
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "touch-end",
+        "t": 1794810916760
+      },
+      {
+        "fn": "onWorldPressed",
+        "args": [
+          2
+        ],
+        "phaseBefore": "world",
+        "selBefore": null,
+        "t": 1794810916760
+      },
+      {
+        "fn": "onWorldPressed:after",
+        "phase": "mode",
+        "sel": 2,
+        "t": 1794810916761
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "mouse-up",
+        "t": 1794810916761
+      }
+    ],
+    "click": "hist_low_myth",
+    "how": "mouse",
+    "canvas": [
+      0,
+      95
+    ],
+    "page": [
+      700.0,
+      349.875
+    ]
+  },
+  {
+    "build": "fixed",
+    "case": "myth_center",
+    "scene": "WorldSelect",
+    "phase": "mode",
+    "selected": 2,
+    "status": "선택: 신화 세계",
+    "buttons": [
+      "ButtonRoot",
+      "ConfirmWorldButton",
+      "ContinueButton",
+      "BackButton"
+    ],
+    "log": [
+      {
+        "fn": "loadScene",
+        "name": "db://assets/scenes/WorldSelect.scene",
+        "t": 1794810918445
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "touch-start",
+        "t": 1794810918687
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "mouse-down",
+        "t": 1794810918687
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "touch-end",
+        "t": 1794810918688
+      },
+      {
+        "fn": "onWorldPressed",
+        "args": [
+          2
+        ],
+        "phaseBefore": "world",
+        "selBefore": null,
+        "t": 1794810918688
+      },
+      {
+        "fn": "onWorldPressed:after",
+        "phase": "mode",
+        "sel": 2,
+        "t": 1794810918688
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "mouse-up",
+        "t": 1794810918688
+      }
+    ],
+    "click": "myth_center",
+    "how": "mouse",
+    "canvas": [
+      0,
+      74
+    ],
+    "page": [
+      700.0,
+      370.875
+    ]
+  },
+  {
+    "build": "fixed",
+    "case": "hist_center_touch",
+    "scene": "WorldSelect",
+    "phase": "mode",
+    "selected": 1,
+    "status": "선택: 역사 세계",
+    "buttons": [
+      "ButtonRoot",
+      "ConfirmWorldButton",
+      "ContinueButton",
+      "BackButton"
+    ],
+    "log": [
+      {
+        "fn": "loadScene",
+        "name": "db://assets/scenes/WorldSelect.scene",
+        "t": 1794810920328
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "touch-start",
+        "t": 1794810920604
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "touch-end",
+        "t": 1794810920604
+      },
+      {
+        "fn": "onWorldPressed",
+        "args": [
+          1
+        ],
+        "phaseBefore": "world",
+        "selBefore": null,
+        "t": 1794810920604
+      },
+      {
+        "fn": "onWorldPressed:after",
+        "phase": "mode",
+        "sel": 1,
+        "t": 1794810920605
+      }
+    ],
+    "click": "hist_center",
+    "how": "touch",
+    "canvas": [
+      0,
+      130
+    ],
+    "page": [
+      700.0,
+      314.875
+    ]
+  },
+  {
+    "build": "fixed",
+    "case": "myth_center_touch",
+    "scene": "WorldSelect",
+    "phase": "mode",
+    "selected": 2,
+    "status": "선택: 신화 세계",
+    "buttons": [
+      "ButtonRoot",
+      "ConfirmWorldButton",
+      "ContinueButton",
+      "BackButton"
+    ],
+    "log": [
+      {
+        "fn": "loadScene",
+        "name": "db://assets/scenes/WorldSelect.scene",
+        "t": 1794810922228
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "touch-start",
+        "t": 1794810922503
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "touch-end",
+        "t": 1794810922503
+      },
+      {
+        "fn": "onWorldPressed",
+        "args": [
+          2
+        ],
+        "phaseBefore": "world",
+        "selBefore": null,
+        "t": 1794810922504
+      },
+      {
+        "fn": "onWorldPressed:after",
+        "phase": "mode",
+        "sel": 2,
+        "t": 1794810922504
+      }
+    ],
+    "click": "myth_center",
+    "how": "touch",
+    "canvas": [
+      0,
+      74
+    ],
+    "page": [
+      700.0,
+      370.875
+    ]
+  },
+  {
+    "build": "fixed",
+    "case": "hist_center_dbl",
+    "scene": "WorldSelect",
+    "phase": "mode",
+    "selected": 1,
+    "status": "선택: 역사 세계",
+    "buttons": [
+      "ButtonRoot",
+      "ConfirmWorldButton",
+      "ContinueButton",
+      "BackButton"
+    ],
+    "log": [
+      {
+        "fn": "loadScene",
+        "name": "db://assets/scenes/WorldSelect.scene",
+        "t": 1794810924128
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "touch-start",
+        "t": 1794810924366
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "mouse-down",
+        "t": 1794810924366
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "touch-end",
+        "t": 1794810924366
+      },
+      {
+        "fn": "onWorldPressed",
+        "args": [
+          1
+        ],
+        "phaseBefore": "world",
+        "selBefore": null,
+        "t": 1794810924366
+      },
+      {
+        "fn": "onWorldPressed:after",
+        "phase": "mode",
+        "sel": 1,
+        "t": 1794810924367
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "mouse-up",
+        "t": 1794810924367
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "touch-start",
+        "t": 1794810924367
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "mouse-down",
+        "t": 1794810924368
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "touch-end",
+        "t": 1794810924369
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_History",
+        "type": "mouse-up",
+        "t": 1794810924369
+      }
+    ],
+    "click": "hist_center",
+    "how": "dbl",
+    "canvas": [
+      0,
+      130
+    ],
+    "page": [
+      700.0,
+      314.875
+    ]
+  }
+]

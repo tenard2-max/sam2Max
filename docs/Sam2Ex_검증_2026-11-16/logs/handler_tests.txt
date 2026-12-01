@@ -1,0 +1,31 @@
+PASS: playable world buttons=3
+PASS: world button ids=1,2,3
+PASS: 현세 button hidden
+PASS: 현세 select rejected
+PASS: 신화 선택 저장
+PASS: WorldSelected event fired (GameBootstrap would load Map)
+PASS: help mentions 확정 (no separate confirm button in scene)
+PASS: diplomacy stub title
+PASS: recruit stub points to domestic 등용
+PASS: end turn label 진행
+PASS: world2 scenario load
+PASS: world2 home=W2-008
+PASS: 임면 가능: 아군 선택
+PASS: 외국 도시 존재
+PASS: 타 세력 선택: 임면 불가
+PASS: home officers=1
+PASS: 계략 전행: 출진 명령 대기열 등록
+PASS: pending has 출진
+PASS: 내정 버튼 5종
+PASS: 타 세력 무장 존재
+PASS: 타 세력 등용 거부: target already has a faction (free pool only)
+PASS: shipped victory.mode=none
+PASS: 부상 회복 켜짐
+PASS: isUnified true after assigning all cities
+PASS: default mode none stays 진행 (got 진행)
+PASS: helper 승리 when unified
+PASS: no runtime skills.json
+PASS: no runtime formations.json
+PASS: no runtime items.json
+PASS: no web/native build output
+Handler tests passed (0 failed).

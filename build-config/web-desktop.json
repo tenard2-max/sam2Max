@@ -1,0 +1,36 @@
+{
+  "name": "Sam2Ex",
+  "platform": "web-desktop",
+  "buildPath": "project://build",
+  "debug": true,
+  "md5Cache": false,
+  "skipCompressTexture": true,
+  "sourceMaps": false,
+  "replaceSplashScreen": false,
+  "mainBundleCompressionType": "merge_dep",
+  "mainBundleIsRemote": false,
+  "outputName": "web-desktop",
+  "taskName": "web-desktop",
+  "startScene": "22222222-2222-4222-8222-222222222201",
+  "scenes": [
+    {
+      "url": "db://assets/scenes/WorldSelect.scene",
+      "uuid": "22222222-2222-4222-8222-222222222201",
+      "inBundle": false
+    },
+    {
+      "url": "db://assets/scenes/Map.scene",
+      "uuid": "22222222-2222-4222-8222-222222222202",
+      "inBundle": false
+    }
+  ],
+  "packages": {
+    "web-desktop": {
+      "__version__": "1.0.1",
+      "resolution": {
+        "designWidth": 1280,
+        "designHeight": 720
+      }
+    }
+  }
+}

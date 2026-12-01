@@ -1,0 +1,13 @@
+Using generals: 개발요건서/generals_all_3000.json
+Using cities: 개발요건서/cities_all.json
+Generals by world: {1: 590, 2: 100, 3: 2210, 4: 100} unique=3000
+Cities by world: {1: 300, 2: 300, 3: 300, 4: 10} unique=910
+Using scenario: 개발요건서/scenario_world1_default.json
+scenario_world1_default.json: factions=4 assigned_cities=11 assigned_generals=18
+Using scenario: scenario_world2_default.json
+scenario_world2_default.json: factions=4 assigned_cities=10 assigned_generals=18
+Using scenario: 개발요건서/scenario_world3_default.json
+scenario_world3_default.json: factions=4 assigned_cities=8 assigned_generals=8
+---
+ERRORS: 0
+WARNINGS: 0

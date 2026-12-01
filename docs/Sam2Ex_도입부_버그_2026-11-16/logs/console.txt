@@ -1,0 +1,17 @@
+[timeEnd] Init Base: 18.48486328125 ms
+[timeEnd] Init Infrastructure: 39.02392578125 ms
+[warning] [.WebGL-0x298400186000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[timeEnd] Init SubSystem: 28.120849609375 ms
+[log] Cocos Creator v3.8.8
+[log] Using custom pipeline: Builtin
+[timeEnd] Init Project: 34.73095703125 ms
+[timeEnd] LoadScene db://assets/scenes/WorldSelect.scene: 14.5048828125 ms
+[timeEnd] InitScene: 0.160888671875 ms
+[timeEnd] AttachPersist: 0.001953125 ms
+[timeEnd] AutoRelease: 0.072998046875 ms
+[timeEnd] Destroy: 0.10693359375 ms
+[timeEnd] Activate: 1.171875 ms
+[log] Success to load scene: db://assets/scenes/WorldSelect.scene
+[warning] [.WebGL-0x298400186000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[warning] [.WebGL-0x298400186000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[warning] [.WebGL-0x298400186000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)

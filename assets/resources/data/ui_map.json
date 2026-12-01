@@ -1,0 +1,62 @@
+{
+  "neutralColor": "#e67e22",
+  "neutralFill": "#e67e22",
+  "factionColors": {
+    "f01": "#c0392b",
+    "f02": "#935116",
+    "f03": "#2980b9",
+    "f04": "#8e44ad"
+  },
+  "fallbackFactionColors": [
+    "#16a085",
+    "#2c3e50",
+    "#d35400",
+    "#1abc9c",
+    "#7f8c8d"
+  ],
+  "ownBorder": "#2ecc71",
+  "neutralBorder": "#d4af37",
+  "enemyBorder": "#e74c3c",
+  "namePlateBg": "#f3e6c8",
+  "fantasyBox": {
+    "fill": "#ab4223",
+    "fillDark": "#5a2818",
+    "borderOuter": "#f0f0f0",
+    "borderMid": "#6e6e6e",
+    "borderInner": "#d8d8d8",
+    "selectedOuter": "#ffffff",
+    "selectedMid": "#8a8a8a",
+    "selectedInner": "#f5f5f5",
+    "factionTint": 0.22,
+    "ownershipTint": 0.12
+  },
+  "statGaugeMax": 999,
+  "commandTypes": [
+    "농업개발", "상업개발", "방어강화", "징병", "등용", "출진",
+    "치수", "선정", "포상", "탐색", "훈련", "시장거래",
+    "무장보내기", "물자보내기", "첩보", "내응",
+    "설득", "석방", "처형", "투옥"
+  ],
+  "domesticCommands": [
+    "농업개발", "상업개발", "방어강화", "징병", "등용",
+    "치수", "선정", "포상", "탐색", "훈련", "시장거래",
+    "무장보내기", "물자보내기", "첩보", "내응"
+  ],
+  "domesticColors": {
+    "농업개발": "#2d6a4f",
+    "상업개발": "#1d3557",
+    "방어강화": "#6c584c",
+    "징병": "#9b2226",
+    "등용": "#5c4d7a",
+    "치수": "#457b9d",
+    "선정": "#e9c46a",
+    "포상": "#f4a261",
+    "탐색": "#264653",
+    "훈련": "#6d597a",
+    "시장거래": "#2a9d8f",
+    "무장보내기": "#bc6c25",
+    "물자보내기": "#606c38",
+    "첩보": "#3d405b",
+    "내응": "#9b2226"
+  }
+}

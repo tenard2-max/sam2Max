@@ -1,0 +1,163 @@
+{
+  "val_assets": {
+    "label": "assets/resources/data",
+    "errors": [],
+    "warnings": [],
+    "n_err": 0,
+    "n_warn": 0,
+    "generals": 3000,
+    "cities": 910
+  },
+  "val_spec": {
+    "label": "개발요건서",
+    "errors": [],
+    "warnings": [],
+    "n_err": 0,
+    "n_warn": 0,
+    "generals": 3000,
+    "cities": 910
+  },
+  "hash_report": [
+    {
+      "name": "generals_all_3000.json",
+      "same": true,
+      "assets": "02f6829c2f60e20d88f54bb8f537a3b70a4ac136f8501192810007cbfe328428",
+      "spec": "02f6829c2f60e20d88f54bb8f537a3b70a4ac136f8501192810007cbfe328428",
+      "asize": 1071695,
+      "ssize": 1071695
+    },
+    {
+      "name": "cities_all.json",
+      "same": true,
+      "assets": "a46a6a975a10e31505d2589fefa1efcc71e24139bb040a5b525221e1f3661abc",
+      "spec": "a46a6a975a10e31505d2589fefa1efcc71e24139bb040a5b525221e1f3661abc",
+      "asize": 244055,
+      "ssize": 244055
+    },
+    {
+      "name": "scenario_world1_default.json",
+      "same": true,
+      "assets": "8271b10c6529ff50df63d970ee681773fa1cfde3cffd4aef785d93f985bf4199",
+      "spec": "8271b10c6529ff50df63d970ee681773fa1cfde3cffd4aef785d93f985bf4199",
+      "asize": 2407,
+      "ssize": 2407
+    },
+    {
+      "name": "scenario_world3_default.json",
+      "same": true,
+      "assets": "076de5302e48b321b958023c621136c6247b5f9f1c523f8a33e90d6e71c6ad35",
+      "spec": "076de5302e48b321b958023c621136c6247b5f9f1c523f8a33e90d6e71c6ad35",
+      "asize": 1888,
+      "ssize": 1888
+    },
+    {
+      "name": "scenario_world2_default.json root vs assets",
+      "same": true,
+      "assets": "4018b47491c30a87f45bd8b94734f6df759a738f696ffe56461359183e0661ee",
+      "root": "4018b47491c30a87f45bd8b94734f6df759a738f696ffe56461359183e0661ee"
+    }
+  ],
+  "world_generals": {
+    "1": 590,
+    "2": 100,
+    "3": 2210,
+    "4": 100
+  },
+  "city_prefixes": {
+    "W1": 300,
+    "W2": 300,
+    "W3": 300,
+    "W4": 10
+  },
+  "grade_mismatch_count": 0,
+  "grade_mismatch_sample": [],
+  "grade_by_world": {},
+  "findings": [
+    {
+      "sev": "OK",
+      "code": "VAL-ASSETS",
+      "title": "assets 기준 validate_data 0 오류",
+      "detail": "warnings=0 generals=3000 cities=910"
+    },
+    {
+      "sev": "OK",
+      "code": "VAL-SPEC",
+      "title": "개발요건서 기준 validate 0 오류(시나리오는 파일 있는 것만)",
+      "detail": "warnings=0 scenarios=['scenario_world1_default.json', 'scenario_world3_default.json']"
+    },
+    {
+      "sev": "P2",
+      "code": "SPEC-W2-MISSING",
+      "title": "개발요건서에 scenario_world2_default.json 없음",
+      "detail": "세계1·3 기본 시나리오는 개발요건서에 있으나 세계2만 저장소 루트와 assets/resources/data/scenarios/에만 존재한다."
+    },
+    {
+      "sev": "OK",
+      "code": "WORLD-COUNT",
+      "title": "무장 3,000명 세계 배분 590/100/2210/100 일치",
+      "detail": ""
+    },
+    {
+      "sev": "OK",
+      "code": "CITY-COUNT",
+      "title": "도시 910개 = W1/W2/W3 300 + W4 10",
+      "detail": ""
+    }
+  ],
+  "scenario_issues": [
+    {
+      "file": "scenario_world1_default.json",
+      "world": 1,
+      "factions": 4,
+      "assigns": 11,
+      "issues": [],
+      "faction_keys": [
+        "id",
+        "name",
+        "leader_code",
+        "cities"
+      ],
+      "assign_keys": [
+        "city_code",
+        "faction",
+        "generals"
+      ]
+    },
+    {
+      "file": "scenario_world2_default.json",
+      "world": 2,
+      "factions": 4,
+      "assigns": 10,
+      "issues": [],
+      "faction_keys": [
+        "id",
+        "name",
+        "leader_code",
+        "cities"
+      ],
+      "assign_keys": [
+        "city_code",
+        "faction",
+        "generals"
+      ]
+    },
+    {
+      "file": "scenario_world3_default.json",
+      "world": 3,
+      "factions": 4,
+      "assigns": 8,
+      "issues": [],
+      "faction_keys": [
+        "id",
+        "name",
+        "leader_code",
+        "cities"
+      ],
+      "assign_keys": [
+        "city_code",
+        "faction",
+        "generals"
+      ]
+    }
+  ]
+}

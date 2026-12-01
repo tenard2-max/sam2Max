@@ -1,0 +1,104 @@
+{
+  "scenario_id": "world3_default",
+  "title": "판타지 세계 기본 시나리오",
+  "world": 3,
+  "start_year_note": "[추정] 샘플 구도, 실제 연도 없음",
+  "factions": [
+    {
+      "id": "f01",
+      "name": "엘포리아 왕국",
+      "leader_code": 691,
+      "cities": [
+        "W3-001",
+        "W3-002"
+      ]
+    },
+    {
+      "id": "f02",
+      "name": "카르단 공국",
+      "leader_code": 695,
+      "cities": [
+        "W3-026",
+        "W3-027"
+      ]
+    },
+    {
+      "id": "f03",
+      "name": "사헬라 칼리프령",
+      "leader_code": 697,
+      "cities": [
+        "W3-051",
+        "W3-052"
+      ]
+    },
+    {
+      "id": "f04",
+      "name": "루미나 해상연맹",
+      "leader_code": 701,
+      "cities": [
+        "W3-076",
+        "W3-077"
+      ]
+    }
+  ],
+  "city_assignments": [
+    {
+      "city_code": "W3-001",
+      "faction": "f01",
+      "generals": [
+        691
+      ]
+    },
+    {
+      "city_code": "W3-002",
+      "faction": "f01",
+      "generals": [
+        692
+      ]
+    },
+    {
+      "city_code": "W3-026",
+      "faction": "f02",
+      "generals": [
+        695
+      ]
+    },
+    {
+      "city_code": "W3-027",
+      "faction": "f02",
+      "generals": [
+        696
+      ]
+    },
+    {
+      "city_code": "W3-051",
+      "faction": "f03",
+      "generals": [
+        697
+      ]
+    },
+    {
+      "city_code": "W3-052",
+      "faction": "f03",
+      "generals": [
+        698
+      ]
+    },
+    {
+      "city_code": "W3-076",
+      "faction": "f04",
+      "generals": [
+        701
+      ]
+    },
+    {
+      "city_code": "W3-077",
+      "faction": "f04",
+      "generals": [
+        702
+      ]
+    }
+  ],
+  "unassigned_generals_note": "[추정] 나머지 판타지 무장은 자유 등용 풀",
+  "rules_note": "[추정] 같은 무장은 한 도시에만 배정. 군주는 소속 도시에 배치"
+}

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<style>
+@font-face { font-family: GothicA1; src: url("file:///usr/share/fonts/truetype/sand-box/google/Gothic A1/GothicA1-Regular.ttf"); }
+body{margin:0;font-family:GothicA1,sans-serif;background:#16110c;color:#f3e6c8;}
+.banner{background:#5a2818;padding:8px 16px;font-size:13px;border-bottom:3px solid #d4af37;}
+.page{width:1280px;min-height:720px;padding:20px 28px 28px;box-sizing:border-box;border-bottom:8px solid #000;}
+h1{margin:0 0 8px;font-size:26px;color:#fff8dc;}
+h2{margin:0 0 10px;font-size:20px;color:#f0d78c;}
+table{width:100%;border-collapse:collapse;font-size:12px;background:#23180f;}
+th,td{border:1px solid #6e4a2e;padding:5px 7px;text-align:left;vertical-align:top;}
+th{background:#3a2418;color:#f0d78c;}
+.ok{color:#2ecc71;font-weight:700;} .part{color:#f0c040;font-weight:700;} .un{color:#9aa7b2;font-weight:700;} .fail{color:#e74c3c;font-weight:700;}
+.kpi{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0 16px;}
+.b{background:#2a1d16;border:1px solid #d4af37;padding:10px 14px;border-radius:8px;min-width:140px;}
+.n{font-size:22px;font-weight:700;color:#fff;} .l{font-size:12px;color:#cbb892;}
+pre{background:#0d1117;color:#e6edf3;padding:12px;font-size:12px;white-space:pre-wrap;font-family:ui-monospace,monospace;max-height:580px;overflow:hidden;}
+.hint{font-size:13px;color:#cbb892;margin:0 0 12px;}
+</style></head><body>
+<section class="page" id="s01">
+<div class="banner">2026-11-16 검증 · Cocos 런타임 아님 · 씬에 cc.Button 0개, 버튼은 TypeScript가 런타임 생성</div>
+<h1>삼국지2EX 버튼·기능 검증</h1>
+<p class="hint">공식 테스트 PASS 381 / validate 0 / typecheck 0. 실제 에디터·웹 빌드 미리보기는 이 Linux 박스에서 불가.</p>
+<div class="kpi">
+<div class="b"><div class="n">381</div><div class="l">npm test PASS (FAIL 0)</div></div>
+<div class="b"><div class="n">0</div><div class="l">씬 안 cc.Button</div></div>
+<div class="b"><div class="n">28+</div><div class="l">런타임 템플릿 버튼 + 동적 장수</div></div>
+<div class="b"><div class="n">12 / 7 / 8</div><div class="l">버튼 행 PASS / PARTIAL / UNTESTABLE</div></div>
+<div class="b"><div class="n">9 / 7 / 2</div><div class="l">기능 행 PASS / PARTIAL / FAIL</div></div>
+</div>
+<h2>11월 13일 수정 반영</h2>
+<table>
+<tr><th>이슈</th><th>16일</th></tr>
+<tr><td>F01 validate 경로</td><td class="ok">적용 · ERROR 0</td></tr>
+<tr><td>F02 세계2 시나리오 원본</td><td class="ok">적용</td></tr>
+<tr><td>F03 README 구버전 경고</td><td class="ok">적용</td></tr>
+<tr><td>F04 승패 분기</td><td class="part">unify 코드+테스트, 기본 mode=none, 엔딩 UI 없음</td></tr>
+<tr><td>F05 외교·인재 스텁</td><td class="part">문서화만, 동작 동일</td></tr>
+<tr><td>F06 타입검사</td><td class="ok">npm run typecheck 종료 0</td></tr>
+<tr><td>F07 웹 빌드</td><td class="part">문서화만, build/ 없음</td></tr>
+<tr><td>F08 인구 단위·부상 회복</td><td class="ok">회복 ON. Recovery.ts 주석만 구버전</td></tr>
+</table>
+</section>
+<section class="page" id="s02">
+<div class="banner">핸들러가 없는 죽은 런타임 버튼은 없음. 문제의 대부분은 스텁·미구현 화면·픽셀 미검증.</div>
+<h2>버튼 요약</h2>
+<table>
+<tr><th>구역</th><th>버튼</th><th>판정</th></tr>
+<tr><td>세계 선택</td><td>역사/신화/판타지 3개. 현세 숨김. 확정 버튼 없음(클릭 즉시 새 게임)</td><td><span class="ok">PASS</span> / 확정은 <span class="part">PARTIAL</span></td></tr>
+<tr><td>맵 레일</td><td>임면, 계략, 외교, 인재, 정보, 로그 + 진행</td><td>임면·계략·정보·진행 <span class="ok">PASS</span>, 외교·인재 <span class="part">PARTIAL</span>, 로그 <span class="un">UNTESTABLE</span></td></tr>
+<tr><td>컨텍스트/스텁</td><td>X, 도시 진입, 전행 4종, 조언 확장</td><td>로직 연결, 시각 <span class="un">UNTESTABLE</span></td></tr>
+<tr><td>내정</td><td>5명령 + 무장 + 확정 + 맵으로 + X</td><td><span class="ok">PASS</span> (맵으로/X는 시각 UNTESTABLE)</td></tr>
+<tr><td>맵 제스처·미니맵</td><td>도시 터치 / 미니맵 표시만</td><td><span class="un">UNTESTABLE</span> / 미니맵 <span class="part">PARTIAL</span></td></tr>
+<tr><td>없는 화면</td><td>전투, 진형, 스킬, 아이템, 저장/불러오기</td><td>기능표 <span class="fail">FAIL</span> 또는 <span class="part">PARTIAL</span></td></tr>
+</table>
+</section>
+<section class="page" id="s03">
+<div class="banner">기능 매핑: 스펙 ↔ 코드 ↔ 테스트</div>
+<h2>기능 요약</h2>
+<table>
+<tr><th>PASS</th><td>세계 선택, 데이터/검증, 턴·경제, 내정, 출진 큐, 회복, AI, 타입검사</td></tr>
+<tr><th class="part">PARTIAL</th><td>등용 범위, 외교 스텁, 전술 UI 없음, 승패 기본 none, 세이브 버튼 없음, 맵 픽셀, 숙련 슬롯 공백</td></tr>
+<tr><th class="fail">FAIL</th><td>진형·스킬 전무, 아이템·상점 전무</td></tr>
+</table>
+<p class="hint" style="margin-top:16px;">P1 권고: (1) 전투 결과 UI 또는 ‘자동전투만’ 명시, (2) 승패 기본값·엔딩 패널, (3) 세계 선택 확정 버튼 또는 문구 수정. P0 크래시/핸들러 단절은 재현되지 않음.</p>
+</section>
+<section class="page" id="s04">
+<div class="banner">npm test — 14 스위트, PASS 381, FAIL 0</div>
+<pre id="pre1">
+> sam2ex@1.0.0 test
+> npx --yes tsx tests/run_smoke.ts && npx --yes tsx tests/run_dataloader_tests.ts && npx --yes tsx tests/run_gamestate_tests.ts && npx --yes tsx tests/run_turn_tests.ts && npx --yes tsx tests/run_domestic_tests.ts && npx --yes tsx tests/run_recruit_tests.ts && npx --yes tsx tests/run_battle_tests.ts && npx --yes tsx tests/run_save_tests.ts && npx --yes tsx tests/run_persist_save_tests.ts && npx --yes tsx tests/run_ui_tests.ts && npx --yes tsx tests/run_map_style_tests.ts && npx --yes tsx tests/run_worldmap_tests.ts && npx --yes tsx tests/run_ai_tests.ts && npx --yes tsx tests/integration/run_integration_tests.ts
+
+PASS: EventBus emits worldSelected
+PASS: EventBus ignores missing listeners
+...
+PASS: W3 catalog only fantasy generals
+PASS: W3 catalog only W3 cities
+PASS: world ids History/Myth/Fantasy
+PASS: world1 isolation ()
+PASS: world1 has factions
+PASS: world1 scenario id
+PASS: world1 save/load turn
+PASS: world1 save/load snapshot
+PASS: world1 reached end condition turn=51 unified=false
+PASS: world1 still has factions at end
+PASS: world2 isolation ()
+PASS: world2 has factions
+PASS: world2 scenario id
+PASS: world2 save/load turn
+PASS: world2 save/load snapshot
+PASS: world2 reached end condition turn=51 unified=false
+PASS: world2 still has factions at end
+PASS: world3 isolation ()
+PASS: world3 has factions
+PASS: world3 scenario id
+PASS: world3 save/load turn
+PASS: world3 save/load snapshot
+PASS: world3 reached end condition turn=51 unified=false
+PASS: world3 still has factions at end
+Integration tests passed.</pre>
+</section>
+<section class="page" id="s05">
+<div class="banner">validate_data ERROR 0 · handler tests 28 PASS · typecheck 0 · build/ 없음</div>
+<pre>Using generals: 개발요건서/generals_all_3000.json
+Using cities: 개발요건서/cities_all.json
+Generals by world: {1: 590, 2: 100, 3: 2210, 4: 100} unique=3000
+Cities by world: {1: 300, 2: 300, 3: 300, 4: 10} unique=910
+Using scenario: 개발요건서/scenario_world1_default.json
+scenario_world1_default.json: factions=4 assigned_cities=11 assigned_generals=18
+Using scenario: scenario_world2_default.json
+scenario_world2_default.json: factions=4 assigned_cities=10 assigned_generals=18
+Using scenario: 개발요건서/scenario_world3_default.json
+scenario_world3_default.json: factions=4 assigned_cities=8 assigned_generals=8
+---
+ERRORS: 0
+WARNINGS: 0
+
+----- handler -----
+PASS: playable world buttons=3
+PASS: world button ids=1,2,3
+PASS: 현세 button hidden
+PASS: 현세 select rejected
+PASS: 신화 선택 저장
+PASS: WorldSelected event fired (GameBootstrap would load Map)
+PASS: help mentions 확정 (no separate confirm button in scene)
+PASS: diplomacy stub title
+PASS: recruit stub points to domestic 등용
+PASS: end turn label 진행
+PASS: world2 scenario load
+PASS: world2 home=W2-008
+PASS: 임면 가능: 아군 선택
+PASS: 외국 도시 존재
+PASS: 타 세력 선택: 임면 불가
+PASS: home officers=1
+PASS: 계략 전행: 출진 명령 대기열 등록
+PASS: pending has 출진
+PASS: 내정 버튼 5종
+PASS: 타 세력 무장 존재
+PASS: 타 세력 등용 거부: target already has a faction (free pool only)
+PASS: shipped victory.mode=none
+PASS: 부상 회복 켜짐
+PASS: isUnified true after assigning all cities
+PASS: default mode none stays 진행 (got 진행)
+PASS: helper 승리 when unified
+PASS: no runtime skills.json
+PASS: no runtime formations.json
+PASS: no runtime items.json
+PASS: no web/native build output
+Handler tests passed (0 failed).
+</pre>
+</section>
+</body></html>

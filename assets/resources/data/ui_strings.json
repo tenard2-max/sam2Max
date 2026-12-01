@@ -1,0 +1,171 @@
+{
+  "appTitle": "삼국지2EX",
+  "worldSelect": {
+    "title": "세계 선택",
+    "selectedPrefix": "선택: ",
+    "help": "1) 세계를 고르면 [새로 시작하기] / [불러오기]로 이동합니다. 2) [뒤로]로 세계 선택으로 돌아갑니다.",
+    "confirm": "새로 시작하기",
+    "confirmNeedSelect": "세계를 먼저 선택하십시오.",
+    "continue": "불러오기",
+    "continueMissing": "불러올 저장 데이터가 없습니다. 먼저 게임을 진행·저장하십시오.",
+    "newGame": "새로 시작하기",
+    "load": "불러오기"
+  },
+  "map": {
+    "title": "메인 지도",
+    "turnPrefix": "턴 ",
+    "endTurn": "진행",
+    "neutralOwner": "공백지",
+    "enterCity": "임면",
+    "backToMap": "맵으로",
+    "selectHint": "지도에서 도시를 선택하십시오. 내 도시는 [임면]으로 내정에 들어가고, 타 세력 도시는 좌측 레일의 계략·외교·인재·정보로 대응합니다.",
+    "selectedPrefix": "선택: ",
+    "enterAllowed": "진입 가능 — 내정·임면 명령을 내릴 수 있습니다",
+    "enterDenied": "진입 불가 — 타 세력/공백지 (외교·계략 메뉴 사용)",
+    "enterDeniedHint": "내정은 아군이 점유한 도시에서만 가능합니다. 타 도시는 좌측 [계략/외교/인재/정보]를 쓰십시오.",
+    "adviceDefault": "군주님, 명령을 내려주십시오. 좌측 레일: 임면(내정)·계략·외교·인재·정보·로그. 하단 조언/로그 탭에서 상황 설명을 확인하세요. 우하단 미니맵은 아군 영토(녹색)를 표시합니다.",
+    "adviceExpandTitle": "조언·상황 보고",
+    "adviceExpandBody": "【운용 요령】\n1) 아군 도시 선택 → [임면]으로 내정 패널 진입\n2) 내정에서 장수 지정 후 농업/상업/방어/징병/등용을 대기열에 넣고 [확정]\n3) 타 도시 선택 → 계략(출진)·외교·인재·정보 스텁 패널 확인\n4) [진행]으로 턴 종료 — 등록된 명령이 처리됩니다\n5) 휠/핀치로 확대·축소, 드래그로 지도를 이동할 수 있습니다\n\n【주의】명령서는 턴마다 제한됩니다. 병량·금고가 부족하면 원정이 실패할 수 있습니다.",
+    "hudMenu": {
+      "appoint": "임면",
+      "talent": "인재",
+      "scheme": "계략",
+      "diplomacy": "외교",
+      "sanction": "정보"
+    },
+    "hudHints": {
+      "appoint": "아군 도시 내정·임면 화면으로 들어갑니다.",
+      "march": "대상 도시를 향한 출진(전행) 명령을 검토·등록합니다.",
+      "diplomacy": "사절·동맹·강화 등 외교 옵션 안내(스텁)입니다.",
+      "recruit": "인재 탐색·등용 절차 안내(스텁)입니다.",
+      "info": "선택 도시의 상세 수치·장수·지형 요약을 엽니다.",
+      "log": "최근 조언·명령 로그를 하단 탭에 표시합니다."
+    },
+    "foreignActions": {
+      "march": "계략",
+      "diplomacy": "외교",
+      "recruit": "인재",
+      "info": "정보"
+    },
+    "foreignStub": {
+      "marchQueued": "전행(출진) 명령을 홈 도시 대기열에 등록했습니다. [진행]으로 실행됩니다.",
+      "marchNeedOfficer": "전행하려면 아군 홈 도시에 주둔 무장이 최소 1명 필요합니다. 등용·이동으로 무장을 배치하십시오.",
+      "marchFailed": "전행 명령을 등록하지 못했습니다. 소유권·명령서·대상 도시를 확인하십시오.",
+      "diplomacy": "외교는 준비 중입니다",
+      "recruit": "인재영입은 준비 중입니다",
+      "infoTitle": "도시 정보",
+      "diplomacyTitle": "외교 (스텁)",
+      "diplomacyBody": "【외교 개요】\n턴 단계에 'diplomacy' 슬롯은 있으나 외교 명령·국교 엔진은 TBD(미구현)입니다. 이 패널은 안내 스텁입니다.\n\n【예정】\n· 우호도 / 국교 상태\n· 사절 비용(금·명령서)\n· 동맹 파기·선전포고\n\nX로 닫고 지도로 돌아가십시오.",
+      "recruitTitle": "인재 영입 (스텁)",
+      "recruitBody": "【인재 개요】\n지도 인재 메뉴는 UI 스텁입니다. 엔진 등용은 내정 패널 [등용]만 연결되며, 대상은 자유 등용 풀뿐입니다(타 세력 무장 등용 미구현).\n\n【예정】\n· 재야/타 세력 후보 목록\n· 성공률·비용·배치 도시\n\n지금은 X로 닫고, 실제 등용은 아군 도시 내정의 [등용]을 쓰십시오.",
+      "infoBodyPrefix": "【도시 상세】\n",
+      "infoBodySuffix": "\n\n【행동 안내】\n· 아군이면 [임면]으로 내정\n· 타 세력이면 계략·외교·인재를 검토\n· 공백지는 점령·등용 후 개척\n\nX 버튼으로 이 패널을 닫습니다."
+    },
+    "contextHelpOwned": "아군 도시입니다. 아래 [도시 진입(내정)]으로 내정·장수 배치·개발 명령을 내리십시오.",
+    "contextHelpForeign": "타 세력/공백지입니다. 아래 전행·외교·인재영입·정보로 바로 대응하십시오.",
+    "contextActions": {
+      "enter": "도시 진입(내정)",
+      "march": "전행",
+      "diplomacy": "외교",
+      "recruit": "인재영입",
+      "info": "정보"
+    },
+    "minimapTitle": "전황 미니맵",
+    "minimapHelp": "녹색=아군 영토, 갈색=육지, 청록=해역",
+    "save": "저장하기",
+    "newGame": "새로 시작하기",
+    "newGameHint": "세계 선택으로 돌아갑니다. 세계를 고른 뒤 [새로 시작하기] 또는 [로드]를 누르십시오.",
+    "saveDone": "저장했습니다. 세계 선택에서 [로드]로 이어서 할 수 있습니다.",
+    "saveFailed": "저장에 실패했습니다.",
+    "battleResultTitle": "전투 결과 (자동 해석)",
+    "battleResultHint": "전술 조작 화면은 없습니다. AutoBattle이 결과를 산출합니다. X로 닫으십시오.",
+    "endingVictoryTitle": "승리",
+    "endingDefeatTitle": "패배",
+    "endingVictoryBody": "천하를 통일했습니다. 확인을 누르면 세계 선택으로 돌아갑니다.",
+    "endingDefeatBody": "세력의 도시가 모두 사라졌습니다. 확인을 누르면 세계 선택으로 돌아갑니다.",
+    "endingConfirm": "확인"
+  },
+  "domestic": {
+    "title": "내정",
+    "subtitle": "명령마다 확인 후 즉시 실행됩니다. 성주 정치에 따라 턴당 횟수가 정해집니다.",
+    "officerPick": "장수 선택",
+    "officerEmpty": "주둔 무장 없음 — 등용 또는 무장 보내기가 필요합니다.",
+    "officerAuto": "자동(첫 무장)",
+    "queueTitle": "남은 횟수",
+    "queueEmpty": "0",
+    "confirm": "진행",
+    "cancel": "취소",
+    "proceed": "진행",
+    "rateLine": "예상 성공률",
+    "adviceLine": "모사 조언",
+    "budgetExhausted": "이번 턴 내정 횟수를 모두 썼습니다.",
+    "notOwned": "이 도시는 아군이 아닙니다. 내정할 수 없습니다. X 또는 [맵으로]로 돌아가십시오.",
+    "needOfficer": "좌측에서 장수를 고르십시오. 미선택 시 주둔 무장 1번이 자동 배정됩니다.",
+    "helpBody": "【내정 절차】\n1) 장수 선택(또는 자동)\n2) 명령 클릭 → 모사 성공률 확인\n3) [진행] 즉시 실행 / [취소] 닫기\n4) 하단 N/최대 횟수 확인\n\n무장·물자 보내기는 자동 성공입니다.",
+    "statsIntro": "도시 현황",
+    "generalsIntro": "주둔 장수 목록",
+    "closeHint": "우상단 X 또는 [맵으로]로 닫기",
+    "officerDetailHint": "선택한 장수를 다시 누르면 초상과 상세 정보를 볼 수 있습니다."
+  },
+  "bio": {
+    "substituteTag": "대체",
+    "yearsSeparator": "~",
+    "substituteLegend": "[대체] 능력치가 비슷한 인물의 정보를 빌린 표시(실제 아님)",
+    "substituteCardNote": "[대체] 비슷한 인물의 정보를 빌려 표시"
+  },
+  "officerDetail": {
+    "ageSuffix": "세",
+    "closeLabel": "×"
+  },
+  "officerPick": {
+    "title": "초기 인재 선택",
+    "hint": "능력치로 정렬한 뒤 최대 인원을 고르고 확정하십시오. 군주는 고정됩니다.",
+    "confirm": "확정",
+    "skip": "기본만",
+    "cityTitle": "본거지 도시 선택",
+    "cityHint": "시나리오 아군 도시 중 본거지를 고른 뒤 [다음]으로 인재 선택으로 넘어갑니다.",
+    "next": "다음"
+  },
+  "cityPanel": {
+    "title": "도시 정보",
+    "empty": "선택된 도시가 없거나 도시 데이터가 없습니다. 지도에서 도시를 클릭하십시오.",
+    "population": "인구",
+    "gold": "금고(세력)",
+    "morale": "민심",
+    "defense": "방어",
+    "commerce": "상업",
+    "troops": "병력",
+    "food": "식량",
+    "garrison": "주둔 무장",
+    "owner": "소속"
+  },
+  "generalList": {
+    "title": "무장 목록",
+    "filterWorld": "세계",
+    "filterOrigin": "출신",
+    "filterJob": "직업",
+    "filterAll": "전체",
+    "unknown": "미분류",
+    "empty": "조건에 맞는 무장이 없습니다.",
+    "stats": {
+      "force": "무력",
+      "intel": "지력",
+      "politics": "정치",
+      "charm": "매력",
+      "magic": "법술",
+      "science": "과학",
+      "stamina": "내공"
+    }
+  },
+  "commandPanel": {
+    "title": "명령 큐",
+    "submit": "명령 등록",
+    "clear": "명령 초기화",
+    "empty": "등록된 명령이 없습니다. 내정·출진 등으로 대기열을 채우십시오.",
+    "help": "확정된 명령은 [진행] 시 처리됩니다. 실패 시 조언/로그에 사유가 남습니다."
+  },
+  "errors": {
+    "jsonLoadFailed": "데이터를 불러오지 못했습니다. 리소스 번들과 ui_strings.json을 확인하십시오.",
+    "emptyData": "데이터가 비어 있습니다. cities/generals 카탈로그를 점검하십시오."
+  }
+}

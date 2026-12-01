@@ -1,0 +1,135 @@
+{
+  "ver": "1.0.27",
+  "importer": "image",
+  "imported": true,
+  "uuid": "63329d5b-6d97-432b-a8aa-7a2d3967534f",
+  "files": [
+    ".json",
+    ".png"
+  ],
+  "subMetas": {
+    "6c48a": {
+      "importer": "texture",
+      "uuid": "63329d5b-6d97-432b-a8aa-7a2d3967534f@6c48a",
+      "displayName": "mountain_ridge",
+      "id": "6c48a",
+      "name": "texture",
+      "userData": {
+        "wrapModeS": "clamp-to-edge",
+        "wrapModeT": "clamp-to-edge",
+        "imageUuidOrDatabaseUri": "63329d5b-6d97-432b-a8aa-7a2d3967534f",
+        "isUuid": true,
+        "visible": false,
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "f9941": {
+      "importer": "sprite-frame",
+      "uuid": "63329d5b-6d97-432b-a8aa-7a2d3967534f@f9941",
+      "displayName": "mountain_ridge",
+      "id": "f9941",
+      "name": "spriteFrame",
+      "userData": {
+        "trimThreshold": 1,
+        "rotated": false,
+        "offsetX": 0.5,
+        "offsetY": -0.5,
+        "trimX": 8,
+        "trimY": 6,
+        "width": 177,
+        "height": 117,
+        "rawWidth": 192,
+        "rawHeight": 128,
+        "borderTop": 0,
+        "borderBottom": 0,
+        "borderLeft": 0,
+        "borderRight": 0,
+        "packable": true,
+        "pixelsToUnit": 100,
+        "pivotX": 0.5,
+        "pivotY": 0.5,
+        "meshType": 0,
+        "vertices": {
+          "rawPosition": [
+            -88.5,
+            -58.5,
+            0,
+            88.5,
+            -58.5,
+            0,
+            -88.5,
+            58.5,
+            0,
+            88.5,
+            58.5,
+            0
+          ],
+          "indexes": [
+            0,
+            1,
+            2,
+            2,
+            1,
+            3
+          ],
+          "uv": [
+            8,
+            122,
+            185,
+            122,
+            8,
+            5,
+            185,
+            5
+          ],
+          "nuv": [
+            0.041666666666666664,
+            0.0390625,
+            0.9635416666666666,
+            0.0390625,
+            0.041666666666666664,
+            0.953125,
+            0.9635416666666666,
+            0.953125
+          ],
+          "minPos": [
+            -88.5,
+            -58.5,
+            0
+          ],
+          "maxPos": [
+            88.5,
+            58.5,
+            0
+          ]
+        },
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "63329d5b-6d97-432b-a8aa-7a2d3967534f@6c48a",
+        "atlasUuid": "",
+        "trimType": "auto"
+      },
+      "ver": "1.0.12",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "type": "sprite-frame",
+    "wrapMode": "clamp",
+    "hasAlpha": true,
+    "fixAlphaTransparencyArtifacts": false,
+    "redirect": "63329d5b-6d97-432b-a8aa-7a2d3967534f@6c48a"
+  }
+}

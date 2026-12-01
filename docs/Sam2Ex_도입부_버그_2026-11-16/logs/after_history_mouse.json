@@ -1,0 +1,83 @@
+{
+  "click": [
+    700.0,
+    314.875
+  ],
+  "after": {
+    "scene": "WorldSelect",
+    "walk": [
+      {
+        "name": "WorldSelect",
+        "x": 0,
+        "y": 0,
+        "kids": 1
+      },
+      {
+        "name": "Canvas",
+        "x": 640,
+        "y": 360,
+        "kids": 6
+      },
+      {
+        "name": "TitlePlate",
+        "x": 0,
+        "y": 260,
+        "kids": 2
+      },
+      {
+        "name": "Title",
+        "x": 0,
+        "y": 0,
+        "kids": 0
+      },
+      {
+        "name": "SelectPanel",
+        "x": 0,
+        "y": -10,
+        "kids": 1
+      },
+      {
+        "name": "Status",
+        "x": 0,
+        "y": 200,
+        "kids": 0
+      },
+      {
+        "name": "Help",
+        "x": 0,
+        "y": -270,
+        "kids": 0
+      },
+      {
+        "name": "ButtonRoot",
+        "x": 0,
+        "y": 20,
+        "kids": 4
+      },
+      {
+        "name": "WorldButton_History",
+        "x": 0,
+        "y": 110,
+        "kids": 2
+      },
+      {
+        "name": "WorldButton_Myth",
+        "x": 0,
+        "y": 54,
+        "kids": 2
+      },
+      {
+        "name": "WorldButton_Fantasy",
+        "x": 0,
+        "y": -2,
+        "kids": 2
+      },
+      {
+        "name": "NextButton",
+        "x": 0,
+        "y": -90,
+        "kids": 2
+      }
+    ]
+  }
+}

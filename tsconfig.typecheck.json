@@ -1,0 +1,53 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "ES2020",
+    "strict": true,
+    "moduleResolution": "node",
+    "experimentalDecorators": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "lib": ["ES2020", "DOM"],
+    "types": ["node"],
+    "rootDir": "./",
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": [
+    "./assets/scripts/core/**/*.ts",
+    "./assets/scripts/data/**/*.ts",
+    "./assets/scripts/engine/**/*.ts",
+    "./assets/scripts/save/**/*.ts",
+    "./assets/scripts/ui/WorldSelectLogic.ts",
+    "./assets/scripts/ui/map/**/*.ts",
+    "./assets/scripts/ui/style/InfoBoxText.ts",
+    "./tests/**/*.ts"
+  ],
+  "exclude": [
+    "./node_modules",
+    "./library",
+    "./temp",
+    "./build",
+    "./assets/scripts/core/GameBootstrap.ts",
+    "./assets/scripts/data/CocosJsonReader.ts",
+    "./assets/scripts/ui/map/WorldHexRenderer.ts",
+    "./assets/scripts/ui/map/DomesticConfirmPanel.ts",
+    "./assets/scripts/ui/map/DomesticScroll.ts",
+    "./assets/scripts/ui/map/OfficerPickOverlay.ts",
+    "./assets/scripts/ui/map/OfficerDetailCard.ts",
+    "./assets/scripts/ui/map/GeneralPortraitLoader.ts",
+    "./assets/scripts/ui/map/StartSetupOverlay.ts",
+    "./assets/scripts/ui/MapScene.ts",
+    "./assets/scripts/ui/WorldSelectScene.ts",
+    "./assets/scripts/ui/SceneUiUtil.ts",
+    "./assets/scripts/ui/CityPanel.ts",
+    "./assets/scripts/ui/CommandPanel.ts",
+    "./assets/scripts/ui/GeneralList.ts",
+    "./assets/scripts/ui/style/StrategyHud.ts",
+    "./assets/scripts/ui/style/Rtk14HudBuilder.ts",
+    "./assets/scripts/ui/style/Rtk14UiTheme.ts",
+    "./assets/scripts/ui/style/Rtk14UiTextures.ts",
+    "./assets/scripts/ui/style/UiExclusivePresenter.ts"
+  ]
+}

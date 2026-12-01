@@ -1,0 +1,213 @@
+{
+  "scene": "WorldSelect",
+  "nodes": [
+    {
+      "path": "WorldSelect",
+      "x": 0,
+      "y": 0,
+      "sx": 1,
+      "sy": 1,
+      "aabb": null,
+      "kids": 1
+    },
+    {
+      "path": "WorldSelect/Canvas",
+      "x": 640,
+      "y": 360,
+      "sx": 1,
+      "sy": 1,
+      "aabb": null,
+      "kids": 6
+    },
+    {
+      "path": "WorldSelect/Canvas/UICamera",
+      "x": 0,
+      "y": 0,
+      "sx": 1,
+      "sy": 1,
+      "aabb": null,
+      "kids": 0
+    },
+    {
+      "path": "WorldSelect/Canvas/TitlePlate",
+      "x": 0,
+      "y": 260,
+      "sx": 1,
+      "sy": 1,
+      "aabb": null,
+      "kids": 2
+    },
+    {
+      "path": "WorldSelect/Canvas/TitlePlate/TexBg",
+      "x": 0,
+      "y": 0,
+      "sx": 1,
+      "sy": 1,
+      "aabb": null,
+      "kids": 0
+    },
+    {
+      "path": "WorldSelect/Canvas/TitlePlate/Title",
+      "x": 0,
+      "y": 0,
+      "sx": 1,
+      "sy": 1,
+      "aabb": null,
+      "kids": 0
+    },
+    {
+      "path": "WorldSelect/Canvas/SelectPanel",
+      "x": 0,
+      "y": -10,
+      "sx": 1,
+      "sy": 1,
+      "aabb": null,
+      "kids": 1
+    },
+    {
+      "path": "WorldSelect/Canvas/SelectPanel/TexBg",
+      "x": 0,
+      "y": 0,
+      "sx": 1,
+      "sy": 1,
+      "aabb": null,
+      "kids": 0
+    },
+    {
+      "path": "WorldSelect/Canvas/Status",
+      "x": 0,
+      "y": 200,
+      "sx": 1,
+      "sy": 1,
+      "aabb": null,
+      "kids": 0
+    },
+    {
+      "path": "WorldSelect/Canvas/Help",
+      "x": 0,
+      "y": -270,
+      "sx": 1,
+      "sy": 1,
+      "aabb": null,
+      "kids": 0
+    },
+    {
+      "path": "WorldSelect/Canvas/ButtonRoot",
+      "x": 0,
+      "y": 20,
+      "sx": 1,
+      "sy": 1,
+      "aabb": null,
+      "kids": 4
+    },
+    {
+      "path": "WorldSelect/Canvas/ButtonRoot/WorldButton_History",
+      "x": 0,
+      "y": 110,
+      "sx": 1,
+      "sy": 1,
+      "aabb": null,
+      "kids": 2
+    },
+    {
+      "path": "WorldSelect/Canvas/ButtonRoot/WorldButton_History/TexBg",
+      "x": 0,
+      "y": 0,
+      "sx": 1,
+      "sy": 1,
+      "aabb": null,
+      "kids": 0
+    },
+    {
+      "path": "WorldSelect/Canvas/ButtonRoot/WorldButton_History/Label",
+      "x": 0,
+      "y": 0,
+      "sx": 1,
+      "sy": 1,
+      "aabb": null,
+      "kids": 0
+    },
+    {
+      "path": "WorldSelect/Canvas/ButtonRoot/WorldButton_Myth",
+      "x": 0,
+      "y": 54,
+      "sx": 1,
+      "sy": 1,
+      "aabb": null,
+      "kids": 2
+    },
+    {
+      "path": "WorldSelect/Canvas/ButtonRoot/WorldButton_Myth/TexBg",
+      "x": 0,
+      "y": 0,
+      "sx": 1,
+      "sy": 1,
+      "aabb": null,
+      "kids": 0
+    },
+    {
+      "path": "WorldSelect/Canvas/ButtonRoot/WorldButton_Myth/Label",
+      "x": 0,
+      "y": 0,
+      "sx": 1,
+      "sy": 1,
+      "aabb": null,
+      "kids": 0
+    },
+    {
+      "path": "WorldSelect/Canvas/ButtonRoot/WorldButton_Fantasy",
+      "x": 0,
+      "y": -2,
+      "sx": 1,
+      "sy": 1,
+      "aabb": null,
+      "kids": 2
+    },
+    {
+      "path": "WorldSelect/Canvas/ButtonRoot/WorldButton_Fantasy/TexBg",
+      "x": 0,
+      "y": 0,
+      "sx": 1,
+      "sy": 1,
+      "aabb": null,
+      "kids": 0
+    },
+    {
+      "path": "WorldSelect/Canvas/ButtonRoot/WorldButton_Fantasy/Label",
+      "x": 0,
+      "y": 0,
+      "sx": 1,
+      "sy": 1,
+      "aabb": null,
+      "kids": 0
+    },
+    {
+      "path": "WorldSelect/Canvas/ButtonRoot/NextButton",
+      "x": 0,
+      "y": -90,
+      "sx": 1,
+      "sy": 1,
+      "aabb": null,
+      "kids": 2
+    },
+    {
+      "path": "WorldSelect/Canvas/ButtonRoot/NextButton/TexBg",
+      "x": 0,
+      "y": 0,
+      "sx": 1,
+      "sy": 1,
+      "aabb": null,
+      "kids": 0
+    },
+    {
+      "path": "WorldSelect/Canvas/ButtonRoot/NextButton/Label",
+      "x": 0,
+      "y": 0,
+      "sx": 1,
+      "sy": 1,
+      "aabb": null,
+      "kids": 0
+    }
+  ],
+  "all": 23
+}

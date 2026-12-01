@@ -1,0 +1,4 @@
+error TS2688: Cannot find type definition file for './temp/declarations/cc'.
+  The file is in the program because:
+    Entry point of type library './temp/declarations/cc' specified in compilerOptions
+../workspace/vmtest/sam/tsconfig.json(6,25): error TS5108: Option 'moduleResolution=node10' has been removed. Please remove it from your configuration.

@@ -1,0 +1,40 @@
+{
+  "scene": "WorldSelect",
+  "walk": [
+    {
+      "name": "WorldSelect",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "name": "SelectPanel",
+      "x": 0,
+      "y": -10
+    },
+    {
+      "name": "Status",
+      "x": 0,
+      "y": 200
+    },
+    {
+      "name": "ButtonRoot",
+      "x": 0,
+      "y": 20
+    },
+    {
+      "name": "ConfirmWorldButton",
+      "x": 0,
+      "y": 60
+    },
+    {
+      "name": "ContinueButton",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "name": "BackButton",
+      "x": 0,
+      "y": -60
+    }
+  ]
+}

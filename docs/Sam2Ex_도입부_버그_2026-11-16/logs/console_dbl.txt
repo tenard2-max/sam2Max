@@ -1,0 +1,321 @@
+
+===== naive/myth_dbl =====
+
+[timeEnd] Init Infrastructure: 14.98291015625 ms
+[warning] [.WebGL-0x2dec00195400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[timeEnd] Init SubSystem: 27.016845703125 ms
+[log] Cocos Creator v3.8.8
+[log] Using custom pipeline: Builtin
+[timeEnd] Init Project: 29.600830078125 ms
+[log] [WS-HOOK] {"fn":"loadScene","name":"db://assets/scenes/WorldSelect.scene","t":1794811006308}
+[timeEnd] LoadScene db://assets/scenes/WorldSelect.scene: 16.75 ms
+[timeEnd] InitScene: 0.14599609375 ms
+[timeEnd] AttachPersist: 0.001953125 ms
+[timeEnd] AutoRelease: 0.067138671875 ms
+[timeEnd] Destroy: 0.086181640625 ms
+[timeEnd] Activate: 1.1240234375 ms
+[log] Success to load scene: db://assets/scenes/WorldSelect.scene
+[warning] [.WebGL-0x2dec00195400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[warning] [.WebGL-0x2dec00195400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[warning] [.WebGL-0x2dec00195400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+[log] [WS-HOOK] {"fn":"emit","name":"WorldButton_Myth","type":"touch-start","t":1794811006582}
+[log] [WS-HOOK] {"fn":"emit","name":"WorldButton_Myth","type":"mouse-down","t":1794811006583}
+[log] [WS-HOOK] {"fn":"emit","name":"WorldButton_Myth","type":"touch-end","t":1794811006583}
+[log] [WS-HOOK] {"fn":"onWorldPressed","args":[2],"phaseBefore":"world","selBefore":null,"t":1794811006583}
+[log] [WS-NAIVE] onWorldPressed 2 phase-before world
+[log] [WS-NAIVE] after renderPhase mode 2
+[log] [WS-HOOK] {"fn":"onWorldPressed:after","phase":"mode","sel":2,"t":1794811006587}
+[log] [WS-HOOK] {"fn":"emit","name":"ConfirmWorldButton","type":"mouse-up","t":1794811006587}
+[log] [WS-HOOK] {"fn":"emit","name":"ConfirmWorldButton","type":"touch-start","t":1794811006588}
+[log] [WS-HOOK] {"fn":"emit","name":"ConfirmWorldButton","type":"mouse-down","t":1794811006588}
+[log] [WS-HOOK] {"fn":"emit","name":"ConfirmWorldButton","type":"touch-end","t":1794811006588}
+[log] [WS-HOOK] {"fn":"onConfirmPressed","args":[],"phaseBefore":"mode","selBefore":2,"t":1794811006588}
+[log] [WS-HOOK] {"fn":"confirmSelection","r":true,"sel":2,"phase":"mode","t":1794811006589}
+[log] [WS-HOOK] {"fn":"onConfirmPressed:after","phase":"mode","sel":2,"t":1794811006589}
+[log] [WS-HOOK] {"fn":"emit","name":"ConfirmWorldButton","type":"mouse-up","t":1794811006589}
+[log] [WS-HOOK] {"fn":"loadScene","name":"Map","t":1794811006796}
+[timeEnd] LoadScene Map: 12.406005859375 ms
+[timeEnd] InitScene: 0.017822265625 ms
+[timeEnd] AttachPersist: 0.001953125 ms
+[timeEnd] AutoRelease: 0.02001953125 ms
+[timeEnd] Destroy: 1.338134765625 ms
+[timeEnd] Activate: 0.12109375 ms
+[log] [MapScene] Rtk14 UI textures {thick_frame: true, parchment_panel: true, icon_header_castle: true, icon_header_books: true, icon_orders: true}
+
+===== naive/hist_low_myth_dbl =====
+
+[timeEnd] Init Base: 7.10595703125 ms
+[timeEnd] Init Infrastructure: 14.093017578125 ms
+[timeEnd] Init SubSystem: 28.60791015625 ms
+[log] Cocos Creator v3.8.8
+[log] Using custom pipeline: Builtin
+[timeEnd] Init Project: 29.485107421875 ms
+[log] [WS-HOOK] {"fn":"loadScene","name":"db://assets/scenes/WorldSelect.scene","t":1794811007274}
+[timeEnd] LoadScene db://assets/scenes/WorldSelect.scene: 17.121826171875 ms
+[timeEnd] InitScene: 0.14892578125 ms
+[timeEnd] AttachPersist: 0.001953125 ms
+[timeEnd] AutoRelease: 0.06982421875 ms
+[timeEnd] Destroy: 0.0859375 ms
+[timeEnd] Activate: 1.10791015625 ms
+[log] Success to load scene: db://assets/scenes/WorldSelect.scene
+[log] [WS-HOOK] {"fn":"emit","name":"WorldButton_Myth","type":"touch-start","t":1794811007516}
+[log] [WS-HOOK] {"fn":"emit","name":"WorldButton_Myth","type":"mouse-down","t":1794811007516}
+[log] [WS-HOOK] {"fn":"emit","name":"WorldButton_Myth","type":"touch-end","t":1794811007516}
+[log] [WS-HOOK] {"fn":"onWorldPressed","args":[2],"phaseBefore":"world","selBefore":null,"t":1794811007517}
+[log] [WS-NAIVE] onWorldPressed 2 phase-before world
+[log] [WS-NAIVE] after renderPhase mode 2
+[log] [WS-HOOK] {"fn":"onWorldPressed:after","phase":"mode","sel":2,"t":1794811007522}
+[log] [WS-HOOK] {"fn":"onConfirmPressed","args":[],"phaseBefore":"mode","selBefore":2,"t":1794811007522}
+[log] [WS-HOOK] {"fn":"confirmSelection","r":true,"sel":2,"phase":"mode","t":1794811007523}
+[log] [WS-HOOK] {"fn":"onConfirmPressed:after","phase":"mode","sel":2,"t":1794811007523}
+[log] [WS-HOOK] {"fn":"loadScene","name":"Map","t":1794811007714}
+[timeEnd] LoadScene Map: 11.055908203125 ms
+[timeEnd] InitScene: 0.02490234375 ms
+[timeEnd] AttachPersist: 0.0029296875 ms
+[timeEnd] AutoRelease: 0.02783203125 ms
+[timeEnd] Destroy: 1.77099609375 ms
+[timeEnd] Activate: 0.140869140625 ms
+[log] [MapScene] Rtk14 UI textures {parchment_panel: true, gold_frame: true, icon_cmd_recruit: true, icon_cmd_log: true, icon_cmd_march: true}
+
+===== naive/myth_two_clicks_80ms =====
+
+[timeEnd] Init Base: 7.485107421875 ms
+[timeEnd] Init Infrastructure: 17.791015625 ms
+[timeEnd] Init SubSystem: 23.528076171875 ms
+[log] Cocos Creator v3.8.8
+[log] Using custom pipeline: Builtin
+[timeEnd] Init Project: 29.39599609375 ms
+[log] [WS-HOOK] {"fn":"loadScene","name":"db://assets/scenes/WorldSelect.scene","t":1794811008208}
+[timeEnd] LoadScene db://assets/scenes/WorldSelect.scene: 16.868896484375 ms
+[timeEnd] InitScene: 0.14501953125 ms
+[timeEnd] AttachPersist: 0.001953125 ms
+[timeEnd] AutoRelease: 0.066162109375 ms
+[timeEnd] Destroy: 0.088134765625 ms
+[timeEnd] Activate: 1.197021484375 ms
+[log] Success to load scene: db://assets/scenes/WorldSelect.scene
+[log] [WS-HOOK] {"fn":"emit","name":"WorldButton_Myth","type":"touch-start","t":1794811008440}
+[log] [WS-HOOK] {"fn":"emit","name":"WorldButton_Myth","type":"mouse-down","t":1794811008441}
+[log] [WS-HOOK] {"fn":"emit","name":"WorldButton_Myth","type":"touch-end","t":1794811008441}
+[log] [WS-HOOK] {"fn":"onWorldPressed","args":[2],"phaseBefore":"world","selBefore":null,"t":1794811008441}
+[log] [WS-NAIVE] onWorldPressed 2 phase-before world
+[log] [WS-NAIVE] after renderPhase mode 2
+[log] [WS-HOOK] {"fn":"onWorldPressed:after","phase":"mode","sel":2,"t":1794811008445}
+[log] [WS-HOOK] {"fn":"emit","name":"ConfirmWorldButton","type":"mouse-up","t":1794811008445}
+[log] [WS-HOOK] {"fn":"emit","name":"ConfirmWorldButton","type":"touch-start","t":1794811008531}
+[log] [WS-HOOK] {"fn":"emit","name":"ConfirmWorldButton","type":"mouse-down","t":1794811008531}
+[log] [WS-HOOK] {"fn":"emit","name":"ConfirmWorldButton","type":"touch-end","t":1794811008531}
+[log] [WS-HOOK] {"fn":"onConfirmPressed","args":[],"phaseBefore":"mode","selBefore":2,"t":1794811008531}
+[log] [WS-HOOK] {"fn":"confirmSelection","r":true,"sel":2,"phase":"mode","t":1794811008532}
+[log] [WS-HOOK] {"fn":"onConfirmPressed:after","phase":"mode","sel":2,"t":1794811008532}
+[log] [WS-HOOK] {"fn":"emit","name":"ConfirmWorldButton","type":"mouse-up","t":1794811008532}
+[log] [WS-HOOK] {"fn":"loadScene","name":"Map","t":1794811008712}
+[timeEnd] LoadScene Map: 12.321044921875 ms
+[timeEnd] InitScene: 0.01806640625 ms
+[timeEnd] AttachPersist: 0.001953125 ms
+[timeEnd] AutoRelease: 0.030029296875 ms
+[timeEnd] Destroy: 1.454833984375 ms
+[timeEnd] Activate: 0.093017578125 ms
+[log] [MapScene] Rtk14 UI textures {parchment_panel: true, gold_frame: true, icon_cmd_appoint: true, icon_header_books: true, icon_header_castle: true}
+
+===== naive/myth_two_clicks_400ms =====
+
+[timeEnd] Init Base: 7.536865234375 ms
+[timeEnd] Init Infrastructure: 14.1279296875 ms
+[timeEnd] Init SubSystem: 32.26611328125 ms
+[log] Cocos Creator v3.8.8
+[log] Using custom pipeline: Builtin
+[timeEnd] Init Project: 29.157958984375 ms
+[log] [WS-HOOK] {"fn":"loadScene","name":"db://assets/scenes/WorldSelect.scene","t":1794811009224}
+[timeEnd] LoadScene db://assets/scenes/WorldSelect.scene: 17.05810546875 ms
+[timeEnd] InitScene: 0.14794921875 ms
+[timeEnd] AttachPersist: 0.002197265625 ms
+[timeEnd] AutoRelease: 0.069091796875 ms
+[timeEnd] Destroy: 0.090087890625 ms
+[timeEnd] Activate: 1.10498046875 ms
+[log] Success to load scene: db://assets/scenes/WorldSelect.scene
+[log] [WS-HOOK] {"fn":"emit","name":"WorldButton_Myth","type":"touch-start","t":1794811009483}
+[log] [WS-HOOK] {"fn":"emit","name":"WorldButton_Myth","type":"mouse-down","t":1794811009484}
+[log] [WS-HOOK] {"fn":"emit","name":"WorldButton_Myth","type":"touch-end","t":1794811009484}
+[log] [WS-HOOK] {"fn":"onWorldPressed","args":[2],"phaseBefore":"world","selBefore":null,"t":1794811009485}
+[log] [WS-NAIVE] onWorldPressed 2 phase-before world
+[log] [WS-NAIVE] after renderPhase mode 2
+[log] [WS-HOOK] {"fn":"onWorldPressed:after","phase":"mode","sel":2,"t":1794811009488}
+[log] [WS-HOOK] {"fn":"emit","name":"ConfirmWorldButton","type":"mouse-up","t":1794811009488}
+[log] [WS-HOOK] {"fn":"emit","name":"ConfirmWorldButton","type":"touch-start","t":1794811009891}
+[log] [WS-HOOK] {"fn":"emit","name":"ConfirmWorldButton","type":"mouse-down","t":1794811009892}
+[log] [WS-HOOK] {"fn":"emit","name":"ConfirmWorldButton","type":"touch-end","t":1794811009892}
+[log] [WS-HOOK] {"fn":"onConfirmPressed","args":[],"phaseBefore":"mode","selBefore":2,"t":1794811009892}
+[log] [WS-HOOK] {"fn":"confirmSelection","r":true,"sel":2,"phase":"mode","t":1794811009893}
+[log] [WS-HOOK] {"fn":"onConfirmPressed:after","phase":"mode","sel":2,"t":1794811009893}
+[log] [WS-HOOK] {"fn":"emit","name":"ConfirmWorldButton","type":"mouse-up","t":1794811009893}
+[log] [WS-HOOK] {"fn":"loadScene","name":"Map","t":1794811010062}
+[timeEnd] LoadScene Map: 12.467041015625 ms
+[timeEnd] InitScene: 0.01904296875 ms
+[timeEnd] AttachPersist: 0.0009765625 ms
+[timeEnd] AutoRelease: 0.02001953125 ms
+[timeEnd] Destroy: 1.236083984375 ms
+[timeEnd] Activate: 0.1220703125 ms
+[log] [MapScene] Rtk14 UI textures {thick_frame: true, parchment_panel: true, icon_header_castle: true, fantasy_box_normal: true, fantasy_box_hover: true}
+
+===== fixed/myth_dbl =====
+
+[timeEnd] Init Base: 7.326171875 ms
+[timeEnd] Init Infrastructure: 15.2099609375 ms
+[timeEnd] Init SubSystem: 29.017822265625 ms
+[log] Cocos Creator v3.8.8
+[log] Using custom pipeline: Builtin
+[timeEnd] Init Project: 29.262939453125 ms
+[log] [WS-HOOK] {"fn":"loadScene","name":"db://assets/scenes/WorldSelect.scene","t":1794811010574}
+[timeEnd] LoadScene db://assets/scenes/WorldSelect.scene: 16.77197265625 ms
+[timeEnd] InitScene: 0.14599609375 ms
+[timeEnd] AttachPersist: 0.0009765625 ms
+[timeEnd] AutoRelease: 0.068115234375 ms
+[timeEnd] Destroy: 0.083984375 ms
+[timeEnd] Activate: 1.075927734375 ms
+[log] Success to load scene: db://assets/scenes/WorldSelect.scene
+[log] [WS-HOOK] {"fn":"emit","name":"WorldButton_Myth","type":"touch-start","t":1794811010827}
+[log] [WS-HOOK] {"fn":"emit","name":"WorldButton_Myth","type":"mouse-down","t":1794811010827}
+[log] [WS-HOOK] {"fn":"emit","name":"WorldButton_Myth","type":"touch-end","t":1794811010827}
+[log] [WS-HOOK] {"fn":"onWorldPressed","args":[2],"phaseBefore":"world","selBefore":null,"t":1794811010827}
+[log] [WS-FIXED] onWorldPressed 2
+[log] [WS-HOOK] {"fn":"onWorldPressed:after","phase":"mode","sel":2,"t":1794811010828}
+[log] [WS-HOOK] {"fn":"emit","name":"WorldButton_Myth","type":"mouse-up","t":1794811010829}
+[log] [WS-HOOK] {"fn":"emit","name":"WorldButton_Myth","type":"touch-start","t":1794811010829}
+[log] [WS-HOOK] {"fn":"emit","name":"WorldButton_Myth","type":"mouse-down","t":1794811010829}
+[log] [WS-HOOK] {"fn":"emit","name":"WorldButton_Myth","type":"touch-end","t":1794811010829}
+[log] [WS-HOOK] {"fn":"emit","name":"WorldButton_Myth","type":"mouse-up","t":1794811010829}
+
+===== fixed/hist_low_myth_dbl =====
+
+[timeEnd] Init Base: 6.844970703125 ms
+[timeEnd] Init Infrastructure: 13.175048828125 ms
+[timeEnd] Init SubSystem: 23.825927734375 ms
+[log] Cocos Creator v3.8.8
+[log] Using custom pipeline: Builtin
+[timeEnd] Init Project: 29.1728515625 ms
+[timeEnd] LoadScene db://assets/scenes/WorldSelect.scene: 17.4130859375 ms
+[timeEnd] InitScene: 0.2119140625 ms
+[timeEnd] AttachPersist: 0.001953125 ms
+[timeEnd] AutoRelease: 0.087890625 ms
+[timeEnd] Destroy: 0.118896484375 ms
+[timeEnd] Activate: 1.382080078125 ms
+[log] Success to load scene: db://assets/scenes/WorldSelect.scene
+[log] [WS-HOOK] {"fn":"emit","name":"WorldButton_Myth","type":"touch-start","t":1794811018822}
+[log] [WS-HOOK] {"fn":"emit","name":"WorldButton_Myth","type":"mouse-down","t":1794811018822}
+[log] [WS-HOOK] {"fn":"emit","name":"WorldButton_Myth","type":"touch-end","t":1794811018822}
+[log] [WS-HOOK] {"fn":"onWorldPressed","args":[2],"phaseBefore":"world","selBefore":null,"t":1794811018822}
+[log] [WS-FIXED] onWorldPressed 2
+[log] [WS-HOOK] {"fn":"onWorldPressed:after","phase":"mode","sel":2,"t":1794811018823}
+[log] [WS-HOOK] {"fn":"emit","name":"WorldButton_Myth","type":"mouse-up","t":1794811018823}
+[log] [WS-HOOK] {"fn":"emit","name":"WorldButton_Myth","type":"touch-start","t":1794811018823}
+[log] [WS-HOOK] {"fn":"emit","name":"WorldButton_Myth","type":"mouse-down","t":1794811018823}
+[log] [WS-HOOK] {"fn":"emit","name":"WorldButton_Myth","type":"touch-end","t":1794811018823}
+[log] [WS-HOOK] {"fn":"emit","name":"WorldButton_Myth","type":"mouse-up","t":1794811018823}
+
+===== fixed/myth_two_clicks_80ms =====
+
+[timeEnd] Init Base: 8.10498046875 ms
+[timeEnd] Init Infrastructure: 13.18505859375 ms
+[timeEnd] Init SubSystem: 34.0908203125 ms
+[log] Cocos Creator v3.8.8
+[log] Using custom pipeline: Builtin
+[timeEnd] Init Project: 34.797119140625 ms
+[timeEnd] LoadScene db://assets/scenes/WorldSelect.scene: 13.2060546875 ms
+[timeEnd] InitScene: 0.222900390625 ms
+[timeEnd] AttachPersist: 0.001953125 ms
+[timeEnd] AutoRelease: 0.08203125 ms
+[timeEnd] Destroy: 0.117919921875 ms
+[timeEnd] Activate: 1.27197265625 ms
+[log] Success to load scene: db://assets/scenes/WorldSelect.scene
+[log] [WS-HOOK] {"fn":"emit","name":"WorldButton_Myth","type":"touch-start","t":1794811026842}
+[log] [WS-HOOK] {"fn":"emit","name":"WorldButton_Myth","type":"mouse-down","t":1794811026842}
+[log] [WS-HOOK] {"fn":"emit","name":"WorldButton_Myth","type":"touch-end","t":1794811026843}
+[log] [WS-HOOK] {"fn":"onWorldPressed","args":[2],"phaseBefore":"world","selBefore":null,"t":1794811026843}
+[log] [WS-FIXED] onWorldPressed 2
+[log] [WS-HOOK] {"fn":"onWorldPressed:after","phase":"mode","sel":2,"t":1794811026844}
+[log] [WS-HOOK] {"fn":"emit","name":"WorldButton_Myth","type":"mouse-up","t":1794811026844}
+[log] [WS-HOOK] {"fn":"emit","name":"ConfirmWorldButton","type":"touch-start","t":1794811026937}
+[log] [WS-HOOK] {"fn":"emit","name":"ConfirmWorldButton","type":"mouse-down","t":1794811026937}
+[log] [WS-HOOK] {"fn":"emit","name":"ConfirmWorldButton","type":"touch-end","t":1794811026937}
+[log] [WS-HOOK] {"fn":"emit","name":"ConfirmWorldButton","type":"mouse-up","t":1794811026937}
+
+===== fixed/myth_two_clicks_400ms =====
+
+[timeEnd] Init Base: 6.707763671875 ms
+[timeEnd] Init Infrastructure: 14.220947265625 ms
+[timeEnd] Init SubSystem: 30.56494140625 ms
+[log] Cocos Creator v3.8.8
+[log] Using custom pipeline: Builtin
+[timeEnd] Init Project: 30.30810546875 ms
+[log] [WS-HOOK] {"fn":"loadScene","name":"db://assets/scenes/WorldSelect.scene","t":1794811034757}
+[timeEnd] LoadScene db://assets/scenes/WorldSelect.scene: 17.421875 ms
+[timeEnd] InitScene: 0.156005859375 ms
+[timeEnd] AttachPersist: 0.001953125 ms
+[timeEnd] AutoRelease: 0.068115234375 ms
+[timeEnd] Destroy: 0.0849609375 ms
+[timeEnd] Activate: 1.13720703125 ms
+[log] Success to load scene: db://assets/scenes/WorldSelect.scene
+[log] [WS-HOOK] {"fn":"emit","name":"WorldButton_Myth","type":"touch-start","t":1794811034984}
+[log] [WS-HOOK] {"fn":"emit","name":"WorldButton_Myth","type":"mouse-down","t":1794811034984}
+[log] [WS-HOOK] {"fn":"emit","name":"WorldButton_Myth","type":"touch-end","t":1794811034984}
+[log] [WS-HOOK] {"fn":"onWorldPressed","args":[2],"phaseBefore":"world","selBefore":null,"t":1794811034984}
+[log] [WS-FIXED] onWorldPressed 2
+[log] [WS-HOOK] {"fn":"onWorldPressed:after","phase":"mode","sel":2,"t":1794811034985}
+[log] [WS-HOOK] {"fn":"emit","name":"WorldButton_Myth","type":"mouse-up","t":1794811034985}
+[log] [WS-HOOK] {"fn":"emit","name":"ConfirmWorldButton","type":"touch-start","t":1794811035387}
+[log] [WS-HOOK] {"fn":"emit","name":"ConfirmWorldButton","type":"mouse-down","t":1794811035388}
+[log] [WS-HOOK] {"fn":"emit","name":"ConfirmWorldButton","type":"touch-end","t":1794811035388}
+[log] [WS-HOOK] {"fn":"onConfirmPressed","args":[],"phaseBefore":"mode","selBefore":2,"t":1794811035388}
+[log] [WS-HOOK] {"fn":"confirmSelection","r":true,"sel":2,"phase":"mode","t":1794811035389}
+[log] [WS-HOOK] {"fn":"onConfirmPressed:after","phase":"mode","sel":2,"t":1794811035389}
+[log] [WS-HOOK] {"fn":"emit","name":"ConfirmWorldButton","type":"mouse-up","t":1794811035389}
+[log] [WS-HOOK] {"fn":"loadScene","name":"Map","t":1794811035562}
+[timeEnd] LoadScene Map: 12.033935546875 ms
+[timeEnd] InitScene: 0.02001953125 ms
+[timeEnd] AttachPersist: 0.002197265625 ms
+[timeEnd] AutoRelease: 0.02099609375 ms
+[timeEnd] Destroy: 1.347900390625 ms
+[timeEnd] Activate: 0.1162109375 ms
+[log] [MapScene] Rtk14 UI textures {parchment_panel: true, gold_frame: true, icon_orders: true, icon_header_castle: true, icon_header_books: true}
+
+===== current/hist_low_myth_then_next_confirm =====
+
+[timeEnd] Init Base: 7.368896484375 ms
+[timeEnd] Init Infrastructure: 15.531982421875 ms
+[timeEnd] Init SubSystem: 25.238037109375 ms
+[log] Cocos Creator v3.8.8
+[log] Using custom pipeline: Builtin
+[timeEnd] Init Project: 29.35498046875 ms
+[log] [WS-HOOK] {"fn":"loadScene","name":"db://assets/scenes/WorldSelect.scene","t":1794811036107}
+[timeEnd] LoadScene db://assets/scenes/WorldSelect.scene: 17.169921875 ms
+[timeEnd] InitScene: 0.15380859375 ms
+[timeEnd] AttachPersist: 0.001953125 ms
+[timeEnd] AutoRelease: 0.09814453125 ms
+[timeEnd] Destroy: 0.123046875 ms
+[timeEnd] Activate: 1.1640625 ms
+[log] Success to load scene: db://assets/scenes/WorldSelect.scene
+[log] [WS-HOOK] {"fn":"emit","name":"WorldButton_Myth","type":"touch-start","t":1794811036320}
+[log] [WS-HOOK] {"fn":"emit","name":"WorldButton_Myth","type":"mouse-down","t":1794811036321}
+[log] [WS-HOOK] {"fn":"emit","name":"WorldButton_Myth","type":"touch-end","t":1794811036321}
+[log] [WS-HOOK] {"fn":"onWorldPressed","args":[2],"phaseBefore":"world","selBefore":null,"t":1794811036321}
+[log] [WS-HOOK] {"fn":"onWorldPressed:after","phase":"world","sel":2,"t":1794811036322}
+[log] [WS-HOOK] {"fn":"emit","name":"NextButton","type":"touch-start","t":1794811036838}
+[log] [WS-HOOK] {"fn":"emit","name":"NextButton","type":"mouse-down","t":1794811036838}
+[log] [WS-HOOK] {"fn":"emit","name":"NextButton","type":"touch-end","t":1794811036838}
+[log] [WS-HOOK] {"fn":"onNextPressed","args":[],"phaseBefore":"world","selBefore":2,"t":1794811036838}
+[log] [WS-HOOK] {"fn":"onNextPressed:after","phase":"mode","sel":2,"t":1794811036842}
+[log] [WS-HOOK] {"fn":"emit","name":"ConfirmWorldButton","type":"touch-start","t":1794811037349}
+[log] [WS-HOOK] {"fn":"emit","name":"ConfirmWorldButton","type":"mouse-down","t":1794811037349}
+[log] [WS-HOOK] {"fn":"emit","name":"ConfirmWorldButton","type":"touch-end","t":1794811037349}
+[log] [WS-HOOK] {"fn":"onConfirmPressed","args":[],"phaseBefore":"mode","selBefore":2,"t":1794811037349}
+[log] [WS-HOOK] {"fn":"confirmSelection","r":true,"sel":2,"phase":"mode","t":1794811037350}
+[log] [WS-HOOK] {"fn":"onConfirmPressed:after","phase":"mode","sel":2,"t":1794811037351}
+[log] [WS-HOOK] {"fn":"emit","name":"ConfirmWorldButton","type":"mouse-up","t":1794811037351}
+[log] [WS-HOOK] {"fn":"loadScene","name":"Map","t":1794811037528}
+[timeEnd] LoadScene Map: 12.58203125 ms
+[timeEnd] InitScene: 0.02685546875 ms
+[timeEnd] AttachPersist: 0.001953125 ms
+[timeEnd] AutoRelease: 0.02880859375 ms
+[timeEnd] Destroy: 1.35498046875 ms
+[timeEnd] Activate: 0.157958984375 ms
+[log] [MapScene] Rtk14 UI textures {parchment_panel: true, gold_frame: true, fantasy_box_hover: true, icon_gold: true, icon_header_books: true}

@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2015",
+    "module": "ES2015",
+    "strict": true,
+    "moduleResolution": "node",
+    "experimentalDecorators": true,
+    "skipLibCheck": true,
+    "outDir": "./temp/ts",
+    "rootDir": "./",
+    "lib": ["ES2015", "DOM"],
+    "types": ["./temp/declarations/cc"]
+  },
+  "include": ["./assets/scripts/**/*.ts", "./tests/**/*.ts"],
+  // Editor/Cocos: needs temp/declarations/cc from Creator. Headless CI: npm run typecheck.
+  "exclude": ["./node_modules", "./library", "./temp", "./build"]
+}

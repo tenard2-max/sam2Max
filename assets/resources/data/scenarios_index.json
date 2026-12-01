@@ -1,0 +1,7 @@
+{
+  "defaultByWorld": {
+    "1": "scenarios/scenario_world1_default.json",
+    "2": "scenarios/scenario_world2_default.json",
+    "3": "scenarios/scenario_world3_default.json"
+  }
+}

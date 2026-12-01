@@ -1,0 +1,128 @@
+{
+  "scenario_id": "world2_default",
+  "title": "신화 세계 기본 시나리오",
+  "world": 2,
+  "start_year_note": "[추정] 샘플 구도, 실제 연도 없음",
+  "factions": [
+    {
+      "id": "f01",
+      "name": "그리스 연합",
+      "leader_code": 596,
+      "cities": [
+        "W2-008",
+        "W2-027",
+        "W2-013"
+      ]
+    },
+    {
+      "id": "f02",
+      "name": "트로이",
+      "leader_code": 600,
+      "cities": [
+        "W2-009",
+        "W2-209"
+      ]
+    },
+    {
+      "id": "f03",
+      "name": "북유럽 연합",
+      "leader_code": 667,
+      "cities": [
+        "W2-031",
+        "W2-034",
+        "W2-033"
+      ]
+    },
+    {
+      "id": "f04",
+      "name": "동아시아 연합",
+      "leader_code": 655,
+      "cities": [
+        "W2-078",
+        "W2-071"
+      ]
+    }
+  ],
+  "city_assignments": [
+    {
+      "city_code": "W2-008",
+      "faction": "f01",
+      "generals": [
+        596
+      ]
+    },
+    {
+      "city_code": "W2-027",
+      "faction": "f01",
+      "generals": [
+        592,
+        594,
+        605
+      ]
+    },
+    {
+      "city_code": "W2-013",
+      "faction": "f01",
+      "generals": [
+        591
+      ]
+    },
+    {
+      "city_code": "W2-009",
+      "faction": "f02",
+      "generals": [
+        600
+      ]
+    },
+    {
+      "city_code": "W2-209",
+      "faction": "f02",
+      "generals": [
+        601,
+        602,
+        603
+      ]
+    },
+    {
+      "city_code": "W2-031",
+      "faction": "f03",
+      "generals": [
+        667
+      ]
+    },
+    {
+      "city_code": "W2-034",
+      "faction": "f03",
+      "generals": [
+        618,
+        619,
+        620
+      ]
+    },
+    {
+      "city_code": "W2-033",
+      "faction": "f03",
+      "generals": [
+        621
+      ]
+    },
+    {
+      "city_code": "W2-078",
+      "faction": "f04",
+      "generals": [
+        655
+      ]
+    },
+    {
+      "city_code": "W2-071",
+      "faction": "f04",
+      "generals": [
+        650,
+        652,
+        658
+      ]
+    }
+  ],
+  "unassigned_generals_note": "[추정] 나머지 신화 무장은 자유 등용 풀",
+  "rules_note": "[추정] 같은 무장은 한 도시에만 배정. 군주는 소속 도시에 배치"
+}

@@ -1,0 +1,7 @@
+오픈 소스 기반으로 삼국지 게임을 만들자. 1. CtxPilot/Late-Eastern-Han-Dynasty  
+
+2. GitHub / SourceForge (wesnoth)
+
+두가지 소스 기반으로 맵 기반 전투와 인게임 전투(세부전투) , 두가지 를 지원하는 삼국지2EX를 만들자. 
+
+ JSON 유첨 문서를 참고하고, 

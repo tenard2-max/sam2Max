@@ -1,0 +1,3 @@
+error TS2688: Cannot find type definition file for './temp/declarations/cc'.
+  The file is in the program because:
+    Entry point of type library './temp/declarations/cc' specified in compilerOptions

@@ -1,0 +1,69 @@
+{
+  "name": "Sam2Ex",
+  "platform": "android",
+  "buildPath": "project://build",
+  "debug": true,
+  "md5Cache": false,
+  "skipCompressTexture": true,
+  "sourceMaps": false,
+  "replaceSplashScreen": false,
+  "mainBundleCompressionType": "merge_dep",
+  "mainBundleIsRemote": false,
+  "nativeCodeBundleMode": "asmjs",
+  "outputName": "android",
+  "taskName": "android",
+  "startScene": "22222222-2222-4222-8222-222222222201",
+  "scenes": [
+    {
+      "url": "db://assets/scenes/WorldSelect.scene",
+      "uuid": "22222222-2222-4222-8222-222222222201",
+      "inBundle": false
+    },
+    {
+      "url": "db://assets/scenes/Map.scene",
+      "uuid": "22222222-2222-4222-8222-222222222202",
+      "inBundle": false
+    }
+  ],
+  "packages": {
+    "android": {
+      "__version__": "1.0.1",
+      "packageName": "com.sam2ex.game",
+      "resizeableActivity": true,
+      "maxAspectRatio": "2.4",
+      "orientation": {
+        "portrait": false,
+        "upsideDown": false,
+        "landscapeRight": true,
+        "landscapeLeft": true
+      },
+      "apiLevel": 34,
+      "appABIs": ["arm64-v8a"],
+      "useDebugKeystore": true,
+      "keystorePath": "",
+      "keystorePassword": "",
+      "keystoreAlias": "",
+      "keystoreAliasPassword": "",
+      "appBundle": false,
+      "androidInstant": false,
+      "inputSDK": false,
+      "remoteUrl": "",
+      "sdkPath": "C:/Users/LPH/AppData/Local/Android/Sdk",
+      "ndkPath": "C:/Users/LPH/AppData/Local/Android/Sdk/ndk/23.2.8568313",
+      "javaHome": "C:/Program Files/Android/Android Studio/jbr",
+      "javaPath": "C:/Program Files/Android/Android Studio/jbr/bin/java.exe",
+      "swappy": false,
+      "renderBackEnd": {
+        "vulkan": false,
+        "gles3": true,
+        "gles2": false
+      }
+    },
+    "native": {
+      "__version__": "1.0.2",
+      "encrypted": false,
+      "xxteaKey": "sam2ex-key",
+      "JobSystem": "none"
+    }
+  }
+}

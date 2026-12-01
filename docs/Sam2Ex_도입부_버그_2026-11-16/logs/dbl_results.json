@@ -1,0 +1,881 @@
+[
+  {
+    "build": "naive",
+    "case": "myth_dbl",
+    "scene": "Map",
+    "phase": null,
+    "selected": null,
+    "status": "",
+    "buttons": [
+      "CloseButton",
+      "CloseButton"
+    ],
+    "log": [
+      {
+        "fn": "loadScene",
+        "name": "db://assets/scenes/WorldSelect.scene",
+        "t": 1794811006308
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "touch-start",
+        "t": 1794811006582
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "mouse-down",
+        "t": 1794811006583
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "touch-end",
+        "t": 1794811006583
+      },
+      {
+        "fn": "onWorldPressed",
+        "args": [
+          2
+        ],
+        "phaseBefore": "world",
+        "selBefore": null,
+        "t": 1794811006583
+      },
+      {
+        "fn": "onWorldPressed:after",
+        "phase": "mode",
+        "sel": 2,
+        "t": 1794811006587
+      },
+      {
+        "fn": "emit",
+        "name": "ConfirmWorldButton",
+        "type": "mouse-up",
+        "t": 1794811006587
+      },
+      {
+        "fn": "emit",
+        "name": "ConfirmWorldButton",
+        "type": "touch-start",
+        "t": 1794811006588
+      },
+      {
+        "fn": "emit",
+        "name": "ConfirmWorldButton",
+        "type": "mouse-down",
+        "t": 1794811006588
+      },
+      {
+        "fn": "emit",
+        "name": "ConfirmWorldButton",
+        "type": "touch-end",
+        "t": 1794811006588
+      },
+      {
+        "fn": "onConfirmPressed",
+        "args": [],
+        "phaseBefore": "mode",
+        "selBefore": 2,
+        "t": 1794811006588
+      },
+      {
+        "fn": "confirmSelection",
+        "r": true,
+        "sel": 2,
+        "phase": "mode",
+        "t": 1794811006589
+      },
+      {
+        "fn": "onConfirmPressed:after",
+        "phase": "mode",
+        "sel": 2,
+        "t": 1794811006589
+      },
+      {
+        "fn": "emit",
+        "name": "ConfirmWorldButton",
+        "type": "mouse-up",
+        "t": 1794811006589
+      },
+      {
+        "fn": "loadScene",
+        "name": "Map",
+        "t": 1794811006796
+      }
+    ]
+  },
+  {
+    "build": "naive",
+    "case": "hist_low_myth_dbl",
+    "scene": "Map",
+    "phase": null,
+    "selected": null,
+    "status": "",
+    "buttons": [
+      "CloseButton",
+      "CloseButton"
+    ],
+    "log": [
+      {
+        "fn": "loadScene",
+        "name": "db://assets/scenes/WorldSelect.scene",
+        "t": 1794811007274
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "touch-start",
+        "t": 1794811007516
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "mouse-down",
+        "t": 1794811007516
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "touch-end",
+        "t": 1794811007516
+      },
+      {
+        "fn": "onWorldPressed",
+        "args": [
+          2
+        ],
+        "phaseBefore": "world",
+        "selBefore": null,
+        "t": 1794811007517
+      },
+      {
+        "fn": "onWorldPressed:after",
+        "phase": "mode",
+        "sel": 2,
+        "t": 1794811007522
+      },
+      {
+        "fn": "onConfirmPressed",
+        "args": [],
+        "phaseBefore": "mode",
+        "selBefore": 2,
+        "t": 1794811007522
+      },
+      {
+        "fn": "confirmSelection",
+        "r": true,
+        "sel": 2,
+        "phase": "mode",
+        "t": 1794811007523
+      },
+      {
+        "fn": "onConfirmPressed:after",
+        "phase": "mode",
+        "sel": 2,
+        "t": 1794811007523
+      },
+      {
+        "fn": "loadScene",
+        "name": "Map",
+        "t": 1794811007714
+      }
+    ]
+  },
+  {
+    "build": "naive",
+    "case": "myth_two_clicks_80ms",
+    "scene": "Map",
+    "phase": null,
+    "selected": null,
+    "status": "",
+    "buttons": [
+      "CloseButton",
+      "CloseButton"
+    ],
+    "log": [
+      {
+        "fn": "loadScene",
+        "name": "db://assets/scenes/WorldSelect.scene",
+        "t": 1794811008208
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "touch-start",
+        "t": 1794811008440
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "mouse-down",
+        "t": 1794811008441
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "touch-end",
+        "t": 1794811008441
+      },
+      {
+        "fn": "onWorldPressed",
+        "args": [
+          2
+        ],
+        "phaseBefore": "world",
+        "selBefore": null,
+        "t": 1794811008441
+      },
+      {
+        "fn": "onWorldPressed:after",
+        "phase": "mode",
+        "sel": 2,
+        "t": 1794811008445
+      },
+      {
+        "fn": "emit",
+        "name": "ConfirmWorldButton",
+        "type": "mouse-up",
+        "t": 1794811008445
+      },
+      {
+        "fn": "emit",
+        "name": "ConfirmWorldButton",
+        "type": "touch-start",
+        "t": 1794811008531
+      },
+      {
+        "fn": "emit",
+        "name": "ConfirmWorldButton",
+        "type": "mouse-down",
+        "t": 1794811008531
+      },
+      {
+        "fn": "emit",
+        "name": "ConfirmWorldButton",
+        "type": "touch-end",
+        "t": 1794811008531
+      },
+      {
+        "fn": "onConfirmPressed",
+        "args": [],
+        "phaseBefore": "mode",
+        "selBefore": 2,
+        "t": 1794811008531
+      },
+      {
+        "fn": "confirmSelection",
+        "r": true,
+        "sel": 2,
+        "phase": "mode",
+        "t": 1794811008532
+      },
+      {
+        "fn": "onConfirmPressed:after",
+        "phase": "mode",
+        "sel": 2,
+        "t": 1794811008532
+      },
+      {
+        "fn": "emit",
+        "name": "ConfirmWorldButton",
+        "type": "mouse-up",
+        "t": 1794811008532
+      },
+      {
+        "fn": "loadScene",
+        "name": "Map",
+        "t": 1794811008712
+      }
+    ]
+  },
+  {
+    "build": "naive",
+    "case": "myth_two_clicks_400ms",
+    "scene": "Map",
+    "phase": null,
+    "selected": null,
+    "status": "",
+    "buttons": [
+      "CloseButton",
+      "CloseButton"
+    ],
+    "log": [
+      {
+        "fn": "loadScene",
+        "name": "db://assets/scenes/WorldSelect.scene",
+        "t": 1794811009224
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "touch-start",
+        "t": 1794811009483
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "mouse-down",
+        "t": 1794811009484
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "touch-end",
+        "t": 1794811009484
+      },
+      {
+        "fn": "onWorldPressed",
+        "args": [
+          2
+        ],
+        "phaseBefore": "world",
+        "selBefore": null,
+        "t": 1794811009485
+      },
+      {
+        "fn": "onWorldPressed:after",
+        "phase": "mode",
+        "sel": 2,
+        "t": 1794811009488
+      },
+      {
+        "fn": "emit",
+        "name": "ConfirmWorldButton",
+        "type": "mouse-up",
+        "t": 1794811009488
+      },
+      {
+        "fn": "emit",
+        "name": "ConfirmWorldButton",
+        "type": "touch-start",
+        "t": 1794811009891
+      },
+      {
+        "fn": "emit",
+        "name": "ConfirmWorldButton",
+        "type": "mouse-down",
+        "t": 1794811009892
+      },
+      {
+        "fn": "emit",
+        "name": "ConfirmWorldButton",
+        "type": "touch-end",
+        "t": 1794811009892
+      },
+      {
+        "fn": "onConfirmPressed",
+        "args": [],
+        "phaseBefore": "mode",
+        "selBefore": 2,
+        "t": 1794811009892
+      },
+      {
+        "fn": "confirmSelection",
+        "r": true,
+        "sel": 2,
+        "phase": "mode",
+        "t": 1794811009893
+      },
+      {
+        "fn": "onConfirmPressed:after",
+        "phase": "mode",
+        "sel": 2,
+        "t": 1794811009893
+      },
+      {
+        "fn": "emit",
+        "name": "ConfirmWorldButton",
+        "type": "mouse-up",
+        "t": 1794811009893
+      },
+      {
+        "fn": "loadScene",
+        "name": "Map",
+        "t": 1794811010062
+      }
+    ]
+  },
+  {
+    "build": "fixed",
+    "case": "myth_dbl",
+    "scene": "WorldSelect",
+    "phase": "mode",
+    "selected": 2,
+    "status": "선택: 신화 세계",
+    "buttons": [
+      "ButtonRoot",
+      "ConfirmWorldButton",
+      "ContinueButton",
+      "BackButton"
+    ],
+    "log": [
+      {
+        "fn": "loadScene",
+        "name": "db://assets/scenes/WorldSelect.scene",
+        "t": 1794811010574
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "touch-start",
+        "t": 1794811010827
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "mouse-down",
+        "t": 1794811010827
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "touch-end",
+        "t": 1794811010827
+      },
+      {
+        "fn": "onWorldPressed",
+        "args": [
+          2
+        ],
+        "phaseBefore": "world",
+        "selBefore": null,
+        "t": 1794811010827
+      },
+      {
+        "fn": "onWorldPressed:after",
+        "phase": "mode",
+        "sel": 2,
+        "t": 1794811010828
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "mouse-up",
+        "t": 1794811010829
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "touch-start",
+        "t": 1794811010829
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "mouse-down",
+        "t": 1794811010829
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "touch-end",
+        "t": 1794811010829
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "mouse-up",
+        "t": 1794811010829
+      }
+    ]
+  },
+  {
+    "build": "fixed",
+    "case": "hist_low_myth_dbl",
+    "scene": "WorldSelect",
+    "phase": "mode",
+    "selected": 2,
+    "status": "선택: 신화 세계",
+    "buttons": [
+      "ButtonRoot",
+      "ConfirmWorldButton",
+      "ContinueButton",
+      "BackButton"
+    ],
+    "log": [
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "touch-start",
+        "t": 1794811018822
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "mouse-down",
+        "t": 1794811018822
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "touch-end",
+        "t": 1794811018822
+      },
+      {
+        "fn": "onWorldPressed",
+        "args": [
+          2
+        ],
+        "phaseBefore": "world",
+        "selBefore": null,
+        "t": 1794811018822
+      },
+      {
+        "fn": "onWorldPressed:after",
+        "phase": "mode",
+        "sel": 2,
+        "t": 1794811018823
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "mouse-up",
+        "t": 1794811018823
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "touch-start",
+        "t": 1794811018823
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "mouse-down",
+        "t": 1794811018823
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "touch-end",
+        "t": 1794811018823
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "mouse-up",
+        "t": 1794811018823
+      }
+    ]
+  },
+  {
+    "build": "fixed",
+    "case": "myth_two_clicks_80ms",
+    "scene": "WorldSelect",
+    "phase": "mode",
+    "selected": 2,
+    "status": "선택: 신화 세계",
+    "buttons": [
+      "ButtonRoot",
+      "ConfirmWorldButton",
+      "ContinueButton",
+      "BackButton"
+    ],
+    "log": [
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "touch-start",
+        "t": 1794811026842
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "mouse-down",
+        "t": 1794811026842
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "touch-end",
+        "t": 1794811026843
+      },
+      {
+        "fn": "onWorldPressed",
+        "args": [
+          2
+        ],
+        "phaseBefore": "world",
+        "selBefore": null,
+        "t": 1794811026843
+      },
+      {
+        "fn": "onWorldPressed:after",
+        "phase": "mode",
+        "sel": 2,
+        "t": 1794811026844
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "mouse-up",
+        "t": 1794811026844
+      },
+      {
+        "fn": "emit",
+        "name": "ConfirmWorldButton",
+        "type": "touch-start",
+        "t": 1794811026937
+      },
+      {
+        "fn": "emit",
+        "name": "ConfirmWorldButton",
+        "type": "mouse-down",
+        "t": 1794811026937
+      },
+      {
+        "fn": "emit",
+        "name": "ConfirmWorldButton",
+        "type": "touch-end",
+        "t": 1794811026937
+      },
+      {
+        "fn": "emit",
+        "name": "ConfirmWorldButton",
+        "type": "mouse-up",
+        "t": 1794811026937
+      }
+    ]
+  },
+  {
+    "build": "fixed",
+    "case": "myth_two_clicks_400ms",
+    "scene": "Map",
+    "phase": null,
+    "selected": null,
+    "status": "",
+    "buttons": [
+      "CloseButton",
+      "CloseButton"
+    ],
+    "log": [
+      {
+        "fn": "loadScene",
+        "name": "db://assets/scenes/WorldSelect.scene",
+        "t": 1794811034757
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "touch-start",
+        "t": 1794811034984
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "mouse-down",
+        "t": 1794811034984
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "touch-end",
+        "t": 1794811034984
+      },
+      {
+        "fn": "onWorldPressed",
+        "args": [
+          2
+        ],
+        "phaseBefore": "world",
+        "selBefore": null,
+        "t": 1794811034984
+      },
+      {
+        "fn": "onWorldPressed:after",
+        "phase": "mode",
+        "sel": 2,
+        "t": 1794811034985
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "mouse-up",
+        "t": 1794811034985
+      },
+      {
+        "fn": "emit",
+        "name": "ConfirmWorldButton",
+        "type": "touch-start",
+        "t": 1794811035387
+      },
+      {
+        "fn": "emit",
+        "name": "ConfirmWorldButton",
+        "type": "mouse-down",
+        "t": 1794811035388
+      },
+      {
+        "fn": "emit",
+        "name": "ConfirmWorldButton",
+        "type": "touch-end",
+        "t": 1794811035388
+      },
+      {
+        "fn": "onConfirmPressed",
+        "args": [],
+        "phaseBefore": "mode",
+        "selBefore": 2,
+        "t": 1794811035388
+      },
+      {
+        "fn": "confirmSelection",
+        "r": true,
+        "sel": 2,
+        "phase": "mode",
+        "t": 1794811035389
+      },
+      {
+        "fn": "onConfirmPressed:after",
+        "phase": "mode",
+        "sel": 2,
+        "t": 1794811035389
+      },
+      {
+        "fn": "emit",
+        "name": "ConfirmWorldButton",
+        "type": "mouse-up",
+        "t": 1794811035389
+      },
+      {
+        "fn": "loadScene",
+        "name": "Map",
+        "t": 1794811035562
+      }
+    ]
+  },
+  {
+    "build": "current",
+    "case": "hist_low_myth_then_next_confirm",
+    "scene": "Map",
+    "phase": null,
+    "selected": null,
+    "status": "",
+    "buttons": [
+      "CloseButton",
+      "CloseButton"
+    ],
+    "log": [
+      {
+        "fn": "loadScene",
+        "name": "db://assets/scenes/WorldSelect.scene",
+        "t": 1794811036107
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "touch-start",
+        "t": 1794811036320
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "mouse-down",
+        "t": 1794811036321
+      },
+      {
+        "fn": "emit",
+        "name": "WorldButton_Myth",
+        "type": "touch-end",
+        "t": 1794811036321
+      },
+      {
+        "fn": "onWorldPressed",
+        "args": [
+          2
+        ],
+        "phaseBefore": "world",
+        "selBefore": null,
+        "t": 1794811036321
+      },
+      {
+        "fn": "onWorldPressed:after",
+        "phase": "world",
+        "sel": 2,
+        "t": 1794811036322
+      },
+      {
+        "fn": "emit",
+        "name": "NextButton",
+        "type": "touch-start",
+        "t": 1794811036838
+      },
+      {
+        "fn": "emit",
+        "name": "NextButton",
+        "type": "mouse-down",
+        "t": 1794811036838
+      },
+      {
+        "fn": "emit",
+        "name": "NextButton",
+        "type": "touch-end",
+        "t": 1794811036838
+      },
+      {
+        "fn": "onNextPressed",
+        "args": [],
+        "phaseBefore": "world",
+        "selBefore": 2,
+        "t": 1794811036838
+      },
+      {
+        "fn": "onNextPressed:after",
+        "phase": "mode",
+        "sel": 2,
+        "t": 1794811036842
+      },
+      {
+        "fn": "emit",
+        "name": "ConfirmWorldButton",
+        "type": "touch-start",
+        "t": 1794811037349
+      },
+      {
+        "fn": "emit",
+        "name": "ConfirmWorldButton",
+        "type": "mouse-down",
+        "t": 1794811037349
+      },
+      {
+        "fn": "emit",
+        "name": "ConfirmWorldButton",
+        "type": "touch-end",
+        "t": 1794811037349
+      },
+      {
+        "fn": "onConfirmPressed",
+        "args": [],
+        "phaseBefore": "mode",
+        "selBefore": 2,
+        "t": 1794811037349
+      },
+      {
+        "fn": "confirmSelection",
+        "r": true,
+        "sel": 2,
+        "phase": "mode",
+        "t": 1794811037350
+      },
+      {
+        "fn": "onConfirmPressed:after",
+        "phase": "mode",
+        "sel": 2,
+        "t": 1794811037351
+      },
+      {
+        "fn": "emit",
+        "name": "ConfirmWorldButton",
+        "type": "mouse-up",
+        "t": 1794811037351
+      },
+      {
+        "fn": "loadScene",
+        "name": "Map",
+        "t": 1794811037528
+      }
+    ]
+  }
+]

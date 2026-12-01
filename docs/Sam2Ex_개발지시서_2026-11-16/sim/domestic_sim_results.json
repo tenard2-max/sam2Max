@@ -1,0 +1,126 @@
+{
+  "officer_examples": [
+    {
+      "title": "표준 문관 정치800 지력600 매력400 충성80",
+      "power": 585.0,
+      "loyalty_factor": 0.9,
+      "farm_gain_coef2": 1170,
+      "old_product_farm": 240000,
+      "success_rate": 0.6251
+    },
+    {
+      "title": "저충성 동일 스탯 충성20",
+      "power": 390.0,
+      "loyalty_factor": 0.6,
+      "farm_gain_coef2": 780,
+      "old_product_farm": 240000,
+      "success_rate": 0.5449
+    },
+    {
+      "title": "만충 만스탯 999/999/999 충성100",
+      "power": 999.0,
+      "loyalty_factor": 1.0,
+      "farm_gain_coef2": 1998,
+      "old_product_farm": 499000,
+      "success_rate": 0.7213
+    },
+    {
+      "title": "무능 저충성 100/80/60 충성0",
+      "power": 42.5,
+      "loyalty_factor": 0.5,
+      "farm_gain_coef2": 85,
+      "old_product_farm": 4000,
+      "success_rate": 0.2268
+    }
+  ],
+  "budgets": [
+    {
+      "label": "성주 없음",
+      "politics": null,
+      "bonus": 0,
+      "budget": 10
+    },
+    {
+      "label": "사용자 예시 정치 90",
+      "politics": 90,
+      "bonus": 3,
+      "budget": 13
+    },
+    {
+      "label": "데이터 최소권 정치 150",
+      "politics": 150,
+      "bonus": 5,
+      "budget": 15
+    },
+    {
+      "label": "데이터 중앙값 정치 640",
+      "politics": 640,
+      "bonus": 21,
+      "budget": 31
+    },
+    {
+      "label": "데이터 평균 근처 정치 670",
+      "politics": 670,
+      "bonus": 22,
+      "budget": 32
+    },
+    {
+      "label": "데이터 최대권 정치 980",
+      "politics": 980,
+      "bonus": 32,
+      "budget": 42
+    },
+    {
+      "label": "상한 정치 999",
+      "politics": 999,
+      "bonus": 33,
+      "budget": 43
+    }
+  ],
+  "true_success_example": 0.6251,
+  "advisor": [
+    {
+      "intel": 100,
+      "error_max_pp": 27.0,
+      "shown_low": 0.3552,
+      "shown_high": 0.8951,
+      "exact": false
+    },
+    {
+      "intel": 300,
+      "error_max_pp": 20.99,
+      "shown_low": 0.4152,
+      "shown_high": 0.835,
+      "exact": false
+    },
+    {
+      "intel": 600,
+      "error_max_pp": 11.98,
+      "shown_low": 0.5053,
+      "shown_high": 0.7449,
+      "exact": false
+    },
+    {
+      "intel": 900,
+      "error_max_pp": 2.97,
+      "shown_low": 0.5954,
+      "shown_high": 0.6549,
+      "exact": false
+    },
+    {
+      "intel": 950,
+      "error_max_pp": 1.47,
+      "shown_low": 0.6104,
+      "shown_high": 0.6398,
+      "exact": false
+    },
+    {
+      "intel": 999,
+      "error_max_pp": 0.0,
+      "shown_low": 0.6251,
+      "shown_high": 0.6251,
+      "exact": true
+    }
+  ],
+  "note": "Politics is 0-999 in this project. Literal floor(pol/30) on raw values makes median officers grant +21 actions (budget 31)."
+}

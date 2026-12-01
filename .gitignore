@@ -1,0 +1,14 @@
+library/
+temp/
+local/
+build/
+profiles/
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+
+# engine build output
+engine/target/
+tools/tmp_assets/
+__pycache__/

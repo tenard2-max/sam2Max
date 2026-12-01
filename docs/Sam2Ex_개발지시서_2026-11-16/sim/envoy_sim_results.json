@@ -1,0 +1,503 @@
+{
+  "constants": {
+    "envoyScore": " (0.50*매력 + 0.25*지력 + 0.25*정치) / 999",
+    "K": 1.0,
+    "L": 0.5,
+    "rateMin": 0.0,
+    "rateMax": 0.95,
+    "poachLoyaltyMax": 70,
+    "poachGatePenalty": 0.15,
+    "affinityWeight": 0.0,
+    "prestigeWeight": 0.0,
+    "moraleWeight": 0.0,
+    "fallenBonus": 0.0
+  },
+  "typical_envoy_score": 0.7683,
+  "grid_chosen": {
+    "K": 1.0,
+    "L": 0.5,
+    "typ_loy50": 0.5183,
+    "typ_loy70": 0.4183,
+    "typ_loy100": 0.2683,
+    "mid_loy50": 0.2505,
+    "weak_loy50": 0,
+    "loy_monotonic": true,
+    "typical_ok": true
+  },
+  "grid": [
+    {
+      "K": 0.9,
+      "L": 0.4,
+      "typ_loy50": 0.4914,
+      "typ_loy70": 0.4114,
+      "typ_loy100": 0.2914,
+      "mid_loy50": 0.2505,
+      "weak_loy50": 0,
+      "loy_monotonic": true,
+      "typical_ok": true
+    },
+    {
+      "K": 0.9,
+      "L": 0.5,
+      "typ_loy50": 0.4414,
+      "typ_loy70": 0.3414,
+      "typ_loy100": 0.1914,
+      "mid_loy50": 0.2005,
+      "weak_loy50": 0,
+      "loy_monotonic": true,
+      "typical_ok": false
+    },
+    {
+      "K": 0.9,
+      "L": 0.6,
+      "typ_loy50": 0.3914,
+      "typ_loy70": 0.2714,
+      "typ_loy100": 0.0914,
+      "mid_loy50": 0.1505,
+      "weak_loy50": 0,
+      "loy_monotonic": true,
+      "typical_ok": false
+    },
+    {
+      "K": 0.9,
+      "L": 0.7,
+      "typ_loy50": 0.3414,
+      "typ_loy70": 0.2014,
+      "typ_loy100": 0,
+      "mid_loy50": 0.1005,
+      "weak_loy50": 0,
+      "loy_monotonic": true,
+      "typical_ok": false
+    },
+    {
+      "K": 1.0,
+      "L": 0.4,
+      "typ_loy50": 0.5683,
+      "typ_loy70": 0.4883,
+      "typ_loy100": 0.3683,
+      "mid_loy50": 0.3005,
+      "weak_loy50": 0.0002,
+      "loy_monotonic": true,
+      "typical_ok": true
+    },
+    {
+      "K": 1.0,
+      "L": 0.5,
+      "typ_loy50": 0.5183,
+      "typ_loy70": 0.4183,
+      "typ_loy100": 0.2683,
+      "mid_loy50": 0.2505,
+      "weak_loy50": 0,
+      "loy_monotonic": true,
+      "typical_ok": true
+    },
+    {
+      "K": 1.0,
+      "L": 0.6,
+      "typ_loy50": 0.4683,
+      "typ_loy70": 0.3483,
+      "typ_loy100": 0.1683,
+      "mid_loy50": 0.2005,
+      "weak_loy50": 0,
+      "loy_monotonic": true,
+      "typical_ok": true
+    },
+    {
+      "K": 1.0,
+      "L": 0.7,
+      "typ_loy50": 0.4183,
+      "typ_loy70": 0.2783,
+      "typ_loy100": 0.0683,
+      "mid_loy50": 0.1505,
+      "weak_loy50": 0,
+      "loy_monotonic": true,
+      "typical_ok": false
+    },
+    {
+      "K": 1.1,
+      "L": 0.4,
+      "typ_loy50": 0.6451,
+      "typ_loy70": 0.5651,
+      "typ_loy100": 0.4451,
+      "mid_loy50": 0.3506,
+      "weak_loy50": 0.0202,
+      "loy_monotonic": true,
+      "typical_ok": true
+    },
+    {
+      "K": 1.1,
+      "L": 0.5,
+      "typ_loy50": 0.5951,
+      "typ_loy70": 0.4951,
+      "typ_loy100": 0.3451,
+      "mid_loy50": 0.3006,
+      "weak_loy50": 0,
+      "loy_monotonic": true,
+      "typical_ok": true
+    },
+    {
+      "K": 1.1,
+      "L": 0.6,
+      "typ_loy50": 0.5451,
+      "typ_loy70": 0.4251,
+      "typ_loy100": 0.2451,
+      "mid_loy50": 0.2506,
+      "weak_loy50": 0,
+      "loy_monotonic": true,
+      "typical_ok": true
+    },
+    {
+      "K": 1.1,
+      "L": 0.7,
+      "typ_loy50": 0.4951,
+      "typ_loy70": 0.3551,
+      "typ_loy100": 0.1451,
+      "mid_loy50": 0.2006,
+      "weak_loy50": 0,
+      "loy_monotonic": true,
+      "typical_ok": true
+    },
+    {
+      "K": 1.2,
+      "L": 0.4,
+      "typ_loy50": 0.7219,
+      "typ_loy70": 0.6419,
+      "typ_loy100": 0.5219,
+      "mid_loy50": 0.4006,
+      "weak_loy50": 0.0402,
+      "loy_monotonic": true,
+      "typical_ok": false
+    },
+    {
+      "K": 1.2,
+      "L": 0.5,
+      "typ_loy50": 0.6719,
+      "typ_loy70": 0.5719,
+      "typ_loy100": 0.4219,
+      "mid_loy50": 0.3506,
+      "weak_loy50": 0,
+      "loy_monotonic": true,
+      "typical_ok": false
+    },
+    {
+      "K": 1.2,
+      "L": 0.6,
+      "typ_loy50": 0.6219,
+      "typ_loy70": 0.5019,
+      "typ_loy100": 0.3219,
+      "mid_loy50": 0.3006,
+      "weak_loy50": 0,
+      "loy_monotonic": true,
+      "typical_ok": true
+    },
+    {
+      "K": 1.2,
+      "L": 0.7,
+      "typ_loy50": 0.5719,
+      "typ_loy70": 0.4319,
+      "typ_loy100": 0.2219,
+      "mid_loy50": 0.2506,
+      "weak_loy50": 0,
+      "loy_monotonic": true,
+      "typical_ok": true
+    }
+  ],
+  "examples": [
+    {
+      "title": "등용 전형 사신(매력860 지력700 정치650) vs 재야 충성50",
+      "rate": 0.5183
+    },
+    {
+      "title": "등용 같은 사신 vs 충성70",
+      "rate": 0.4183
+    },
+    {
+      "title": "등용 같은 사신 vs 충성100",
+      "rate": 0.2683
+    },
+    {
+      "title": "등용 같은 사신 vs 충성0",
+      "rate": 0.7683
+    },
+    {
+      "title": "등용 중간 사신(500/500/500) vs 충성50",
+      "rate": 0.2505
+    },
+    {
+      "title": "등용 약한 사신(200/200/200) vs 충성50",
+      "rate": 0.0
+    },
+    {
+      "title": "등용 만스탯(999/999/999) vs 충성50",
+      "rate": 0.75
+    },
+    {
+      "title": "설득 전형 사신 vs 포로 충성70",
+      "rate": 0.4183
+    },
+    {
+      "title": "설득 전형 사신 vs 포로 충성40",
+      "rate": 0.5683
+    },
+    {
+      "title": "설득 군주 포로 (항상 0)",
+      "rate": 0.0
+    },
+    {
+      "title": "내응 전형 사신 vs 충성50 (게이트 통과, 페널티 0.15)",
+      "rate": 0.3683
+    },
+    {
+      "title": "내응 전형 사신 vs 충성65",
+      "rate": 0.2933
+    },
+    {
+      "title": "내응 전형 사신 vs 충성85 (게이트 거부)",
+      "rate": 0.0
+    }
+  ],
+  "weight_check": {
+    "base_600s_loy50": 0.3506,
+    "delta_charm_plus100": 0.05005,
+    "delta_intel_plus100": 0.025025,
+    "delta_politics_plus100": 0.025025,
+    "charm_is_double_intel": true,
+    "intel_equals_politics": true
+  },
+  "loyalty_decreasing": true,
+  "loyalty_curve": [
+    {
+      "loyalty": 0,
+      "rate": 0.7683
+    },
+    {
+      "loyalty": 10,
+      "rate": 0.7183
+    },
+    {
+      "loyalty": 20,
+      "rate": 0.6683
+    },
+    {
+      "loyalty": 30,
+      "rate": 0.6183
+    },
+    {
+      "loyalty": 40,
+      "rate": 0.5683
+    },
+    {
+      "loyalty": 50,
+      "rate": 0.5183
+    },
+    {
+      "loyalty": 60,
+      "rate": 0.4683
+    },
+    {
+      "loyalty": 70,
+      "rate": 0.4183
+    },
+    {
+      "loyalty": 80,
+      "rate": 0.3683
+    },
+    {
+      "loyalty": 90,
+      "rate": 0.3183
+    },
+    {
+      "loyalty": 100,
+      "rate": 0.2683
+    }
+  ],
+  "optional_default_zero": true,
+  "distributions": {
+    "recruit_freeish": {
+      "n": 10000,
+      "mean": 0.3014,
+      "p10": 0.0835,
+      "p50": 0.3018,
+      "p90": 0.5136,
+      "min": 0.0,
+      "max": 0.7817,
+      "zero_share": 0.0298,
+      "histogram": [
+        {
+          "bin": "0.00–0.10",
+          "count": 1197,
+          "share": 0.1197
+        },
+        {
+          "bin": "0.10–0.20",
+          "count": 1652,
+          "share": 0.1652
+        },
+        {
+          "bin": "0.20–0.30",
+          "count": 2117,
+          "share": 0.2117
+        },
+        {
+          "bin": "0.30–0.40",
+          "count": 2150,
+          "share": 0.215
+        },
+        {
+          "bin": "0.40–0.50",
+          "count": 1701,
+          "share": 0.1701
+        },
+        {
+          "bin": "0.50–0.60",
+          "count": 893,
+          "share": 0.0893
+        },
+        {
+          "bin": "0.60–0.70",
+          "count": 267,
+          "share": 0.0267
+        },
+        {
+          "bin": "0.70–0.80",
+          "count": 23,
+          "share": 0.0023
+        },
+        {
+          "bin": "0.80–0.90",
+          "count": 0,
+          "share": 0.0
+        },
+        {
+          "bin": "0.90–1.00",
+          "count": 0,
+          "share": 0.0
+        }
+      ]
+    },
+    "persuade": {
+      "n": 10000,
+      "mean": 0.256,
+      "p10": 0.0,
+      "p50": 0.2476,
+      "p90": 0.5052,
+      "min": 0.0,
+      "max": 0.8048,
+      "zero_share": 0.1104,
+      "histogram": [
+        {
+          "bin": "0.00–0.10",
+          "count": 2395,
+          "share": 0.2395
+        },
+        {
+          "bin": "0.10–0.20",
+          "count": 1694,
+          "share": 0.1694
+        },
+        {
+          "bin": "0.20–0.30",
+          "count": 1930,
+          "share": 0.193
+        },
+        {
+          "bin": "0.30–0.40",
+          "count": 1719,
+          "share": 0.1719
+        },
+        {
+          "bin": "0.40–0.50",
+          "count": 1212,
+          "share": 0.1212
+        },
+        {
+          "bin": "0.50–0.60",
+          "count": 726,
+          "share": 0.0726
+        },
+        {
+          "bin": "0.60–0.70",
+          "count": 251,
+          "share": 0.0251
+        },
+        {
+          "bin": "0.70–0.80",
+          "count": 72,
+          "share": 0.0072
+        },
+        {
+          "bin": "0.80–0.90",
+          "count": 1,
+          "share": 0.0001
+        },
+        {
+          "bin": "0.90–1.00",
+          "count": 0,
+          "share": 0.0
+        }
+      ]
+    },
+    "poach": {
+      "n": 10000,
+      "mean": 0.1153,
+      "p10": 0.0,
+      "p50": 0.0091,
+      "p90": 0.3533,
+      "min": 0.0,
+      "max": 0.6548,
+      "zero_share": 0.4915,
+      "histogram": [
+        {
+          "bin": "0.00–0.10",
+          "count": 5974,
+          "share": 0.5974
+        },
+        {
+          "bin": "0.10–0.20",
+          "count": 1290,
+          "share": 0.129
+        },
+        {
+          "bin": "0.20–0.30",
+          "count": 1233,
+          "share": 0.1233
+        },
+        {
+          "bin": "0.30–0.40",
+          "count": 893,
+          "share": 0.0893
+        },
+        {
+          "bin": "0.40–0.50",
+          "count": 440,
+          "share": 0.044
+        },
+        {
+          "bin": "0.50–0.60",
+          "count": 149,
+          "share": 0.0149
+        },
+        {
+          "bin": "0.60–0.70",
+          "count": 21,
+          "share": 0.0021
+        },
+        {
+          "bin": "0.70–0.80",
+          "count": 0,
+          "share": 0.0
+        },
+        {
+          "bin": "0.80–0.90",
+          "count": 0,
+          "share": 0.0
+        },
+        {
+          "bin": "0.90–1.00",
+          "count": 0,
+          "share": 0.0
+        }
+      ]
+    }
+  }
+}
