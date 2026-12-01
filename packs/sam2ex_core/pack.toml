@@ -6,3 +6,5 @@ authors = ["Sam2Ex contributors"]
 license = "CC-BY-SA-4.0 (text) / see engine CREDITS.md (media)"
 description = "네 세계 팩이 함께 쓰는 층. 영걸전 Reloaded 기본 팩(규칙·그림·음악·폰트)을 그대로 잇는다."
 extends = "../../engine/data/base"
+
+extra_files = ["strategy/balance.toml"]

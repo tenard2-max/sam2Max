@@ -372,6 +372,11 @@ pub struct PackManifest {
     /// Map files: `[[map]]` tables that battles `use` by id (added to the parent's maps).
     #[serde(default)]
     pub maps: Vec<String>,
+    /// Further text files read with the pack and kept as written in [`Pack::extra`], for game
+    /// modes beyond the campaign (the Sam2Ex strategy layer reads its data from them). The
+    /// files of every layer are read; the pack itself does not parse them.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub extra_files: Vec<String>,
 }
 
 impl PackManifest {
@@ -407,6 +412,7 @@ impl PackManifest {
         v.extend(self.battles.iter().cloned());
         v.extend(self.dramas.iter().cloned());
         v.extend(self.maps.iter().cloned());
+        v.extend(self.extra_files.iter().cloned());
         v
     }
 }
@@ -498,6 +504,10 @@ pub struct Pack {
     /// Scenes whose kept definition comes from a pack this one extends (not from the top pack).
     pub parent_scenes: BTreeSet<String>,
     pub campaign: CampaignDef,
+    /// Text of every layer's `extra_files`, by path relative to the top pack directory
+    /// ([`PackLayer::file`]). A map of texts is a [`FileSource`], so readers of these files
+    /// look them up through it as they would through the pack directory.
+    pub extra: BTreeMap<String, String>,
 }
 
 /// Name of the manifest file at the root of every pack.
@@ -905,6 +915,7 @@ impl Pack {
             .filter(|(_, dir)| dir != top)
             .map(|(id, _)| id)
             .collect();
+        let extra = files.extra.iter().map(text).collect::<Result<_, _>>()?;
         Ok(Pack {
             manifest,
             layers: chain.layers().to_vec(),
@@ -920,6 +931,7 @@ impl Pack {
             scenes,
             parent_scenes,
             campaign,
+            extra,
         })
     }
 

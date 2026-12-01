@@ -112,10 +112,12 @@ pub struct PackFiles {
     /// Map files of every layer, in the same order and with the same override rule for map
     /// ids.
     pub maps: Vec<PackFile>,
+    /// `extra_files` of every layer, in the same order (read, not parsed: [`super::Pack::extra`]).
+    pub extra: Vec<PackFile>,
 }
 
 impl PackFiles {
-    /// Every file, single-role files first, then battles, dramas and maps.
+    /// Every file, single-role files first, then battles, dramas, maps and extra files.
     pub fn all(&self) -> Vec<PackFile> {
         let mut all = vec![
             self.game.clone(),
@@ -129,6 +131,7 @@ impl PackFiles {
         all.extend(self.battles.iter().cloned());
         all.extend(self.dramas.iter().cloned());
         all.extend(self.maps.iter().cloned());
+        all.extend(self.extra.iter().cloned());
         all
     }
 }
@@ -336,6 +339,7 @@ impl PackChain {
             battles: listed(|m| &m.battles),
             dramas: listed(|m| &m.dramas),
             maps: listed(|m| &m.maps),
+            extra: listed(|m| &m.extra_files),
         };
         // Each pack lists a file once (checked per manifest); a parent directory inside a
         // child could still make two layers name the same file.

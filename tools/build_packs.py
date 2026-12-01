@@ -46,6 +46,8 @@ ABILITY_KEYS = (
 PORTRAIT_BLOCK = re.compile(r"^\[portraits\.(?P<key>[A-Za-z0-9_]+)\]\s*#\s*(?P<ko>\S+)\s+(?P<hanja>\S+)")
 HANJA_VARIANTS = {"淩": "凌", "羣": "群", "禕": "祎"}
 GENERATED_NOTE = "# 자동 생성 파일: tools/build_packs.py 로 다시 만든다. 직접 고치지 말 것."
+# 공통 팩의 전략 밸런스 파일: 손으로 관리하며 변환기는 목록에만 올린다.
+CORE_BALANCE_FILE = "strategy/balance.toml"
 
 
 # ---------------------------------------------------------------------------
@@ -280,6 +282,8 @@ def render_core_manifest(config: dict, core_dir: Path) -> str:
             f"description = {toml_str(core['description'])}",
             f"extends = {toml_str(base)}",
             "",
+            render_extra_files([CORE_BALANCE_FILE]),
+            "",
         ]
     )
 
@@ -447,7 +451,14 @@ def render_campaign(world: dict, fb: FirstBattle, config: dict) -> str:
     )
 
 
-def render_world_manifest(world: dict, config: dict, world_dir: Path, core_dir: Path, battle_id: str) -> str:
+def render_extra_files(paths: list[str]) -> str:
+    """전략 데이터처럼 엔진이 읽어 두기만 하는 파일 목록 (pack.toml 의 extra_files)."""
+    return f"extra_files = [{', '.join(toml_str(p) for p in paths)}]"
+
+
+def render_world_manifest(
+    world: dict, config: dict, world_dir: Path, core_dir: Path, battle_id: str, extra_files: list[str]
+) -> str:
     return "\n".join(
         [
             GENERATED_NOTE,
@@ -463,6 +474,7 @@ def render_world_manifest(world: dict, config: dict, world_dir: Path, core_dir: 
             'campaign = "campaign.toml"',
             f'battles = ["battles/{battle_id}.toml"]',
             f'dramas = ["dramas/{world["key"]}.drama"]',
+            render_extra_files(extra_files),
             "",
         ]
     )
@@ -505,16 +517,20 @@ def build(config: dict) -> dict[str, int]:
         fb = pick_first_battle(world["key"], world_officers, config)
         fb.players[0].lord = True
         world_dir = packs_dir / world["pack_id"]
-        write(world_dir / "pack.toml", render_world_manifest(world, config, world_dir, core_dir, fb.battle_id))
+        strategy_files = strategy_data.build_world_strategy(
+            world, [o.general for o in world_officers], {o.officer_id for o in world_officers}, config, ROOT
+        )
+        extra_files = [f"strategy/{name}" for name in strategy_files]
+        write(
+            world_dir / "pack.toml",
+            render_world_manifest(world, config, world_dir, core_dir, fb.battle_id, extra_files),
+        )
         write(world_dir / "officers.toml", render_officers_file(world, world_officers, base_officers_text, config))
         write(world_dir / "campaign.toml", render_campaign(world, fb, config))
         write(world_dir / "battles" / f"{fb.battle_id}.toml", render_battle(world, fb, template, config))
         write(world_dir / "dramas" / f"{world['key']}.drama", render_drama(world, fb))
-        strategy_files = strategy_data.build_world_strategy(
-            world, [o.general for o in world_officers], {o.officer_id for o in world_officers}, config, ROOT
-        )
-        for name, text in strategy_files.items():
-            write(world_dir / "strategy" / name, text)
+        for path, text in zip(extra_files, strategy_files.values()):
+            write(world_dir / path, text)
         counts[world["pack_id"]] = len(world_officers)
     return counts
 

@@ -447,6 +447,7 @@ pub fn pack_with(def: BattleDef) -> Pack {
         battles: Vec::new(),
         dramas: Vec::new(),
         maps: Vec::new(),
+        extra_files: Vec::new(),
     };
     Pack {
         layers: vec![PackLayer {
@@ -473,6 +474,7 @@ pub fn pack_with(def: BattleDef) -> Pack {
             starting_items: BTreeMap::new(),
             nodes: Vec::new(),
         },
+        extra: BTreeMap::new(),
     }
 }
 

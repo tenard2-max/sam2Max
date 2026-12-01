@@ -11,3 +11,4 @@ officers = "officers.toml"
 campaign = "campaign.toml"
 battles = ["battles/history_first.toml"]
 dramas = ["dramas/history.drama"]
+extra_files = ["strategy/cities.toml", "strategy/scenario.toml"]
