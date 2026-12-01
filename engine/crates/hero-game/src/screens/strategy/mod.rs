@@ -14,6 +14,7 @@
 //! (or tapping the selected city again) on one of the player's cities, or a tap on the menu,
 //! gives the menu the keyboard; cancel gives it back to the map.
 
+pub mod info;
 pub mod map;
 pub mod orders;
 pub mod turn;
@@ -335,6 +336,15 @@ impl StrategyScreen {
             }
             Action::Settings => Transition::push(crate::screens::settings::SettingsScreen::new()),
             Action::Orders => Transition::push(turn::OrderListScreen::new()),
+            Action::Officers => {
+                Transition::push(info::TableScreen::new("무장 목록", info::officers(game)))
+            }
+            Action::Cities => {
+                Transition::push(info::TableScreen::new("도시 목록", info::cities(game)))
+            }
+            Action::Factions => {
+                Transition::push(info::TableScreen::new("세력 정보", info::factions(game)))
+            }
             _ => {
                 ctx.sfx(sfx::ERROR);
                 ctx.toast(format!("{}: 준비 중입니다.", action.label()));
@@ -672,7 +682,13 @@ impl Screen for StrategyScreen {
     }
 
     fn on_enter(&mut self, ctx: &mut Ctx, _how: Enter) {
-        if let Some(game) = ctx.strategy.as_ref() {
+        if let Some(game) = ctx.strategy.as_mut() {
+            if let Some(city) = game.focus_request.take() {
+                let level = self.map.camera.level().max(1);
+                self.map.focus(&city, level);
+                self.map.select(&city);
+                self.keyboard = Keyboard::Map;
+            }
             self.refresh_menu(game);
         }
     }

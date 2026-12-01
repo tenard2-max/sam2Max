@@ -44,6 +44,9 @@ pub struct StrategyGame {
     /// What happened in the last turn played.
     pub last_report: Option<TurnReport>,
     pub outcome: Outcome,
+    /// A city an overlay (the info lists) asks the strategy screen to show; taken when the
+    /// screen is back on top.
+    pub focus_request: Option<sam2ex_strategy::Id>,
 }
 
 impl StrategyGame {
@@ -70,6 +73,7 @@ impl StrategyGame {
             outcome: Outcome::Continue,
             state,
             last_report: None,
+            focus_request: None,
         }
     }
 
