@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import math
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -39,6 +41,71 @@ class ConnectTest(unittest.TestCase):
         self.assertEqual(reached, set(positions))
         # 두 덩어리는 가장 가까운 쌍(b–d)으로 이어진다
         self.assertIn("d", links["b"])
+
+    def test_cut_and_added_routes(self):
+        positions = {"a": (0, 0), "b": (10, 0), "c": (20, 0), "d": (500, 0)}
+        links = sd.connect_cities(positions, nearest=1, cut={frozenset("ab")}, add={frozenset("ac")})
+        self.assertNotIn("b", links["a"])
+        self.assertIn("c", links["a"])
+        # 덩어리를 이을 때도 끊은 쌍은 다시 잇지 않는다
+        self.assertIn("b", links["c"])
+        self.assertIn("d", links["c"])
+
+
+CITIES = [{"도시코드": "W1-001", "이름": "낙양"}, {"도시코드": "W1-002", "이름": "장안"}]
+
+
+def write_geo(text: str) -> Path:
+    folder = Path(tempfile.mkdtemp())
+    path = folder / "coords.toml"
+    path.write_text(text, encoding="utf-8")
+    return path
+
+
+class GeoTest(unittest.TestCase):
+    GOOD = """
+[city]
+W1-001 = { name = "낙양", lat = 34.68, lon = 112.45 }
+W1-002 = { name = "장안", lat = 34.27, lon = 108.95 }
+[routes]
+cut = [["W1-001", "W1-002"]]
+"""
+
+    def test_reads_coordinates_and_routes(self):
+        geo = sd.load_geo(write_geo(self.GOOD), CITIES)
+        self.assertEqual(geo.coords["W1-002"], (34.27, 108.95))
+        self.assertEqual(geo.cut, {frozenset(("W1-001", "W1-002"))})
+        self.assertEqual(geo.add, set())
+
+    def test_mismatches_stop_the_build(self):
+        cases = {
+            "좌표 없음": '[city]\nW1-001 = { name = "낙양", lat = 1, lon = 1 }\n',
+            "이름이 다름": self.GOOD.replace('"장안"', '"서안"'),
+            "DB 에 없는 도시": self.GOOD.replace("[routes]", 'W1-999 = { name = "x", lat = 1, lon = 1 }\n[routes]'),
+            "잘못된 쌍": self.GOOD.replace('["W1-001", "W1-002"]', '["W1-001", "W1-777"]'),
+        }
+        for message, text in cases.items():
+            with self.subTest(message), self.assertRaisesRegex(ValueError, message):
+                sd.load_geo(write_geo(text), CITIES)
+
+    def test_projection_keeps_east_west_and_north_south(self):
+        coords = {"west": (30.0, 100.0), "east": (30.0, 120.0), "north": (40.0, 110.0)}
+        points, (width, height) = sd.project(coords, width=1000, margin=50)
+        self.assertEqual(width, 1000)
+        self.assertAlmostEqual(points["west"][0], 50)
+        self.assertAlmostEqual(points["east"][0], 950)
+        self.assertAlmostEqual(points["north"][1], 50)
+        self.assertLess(points["north"][1], points["west"][1])
+        # 경도 20° 는 cos(35°) 만큼 줄고, 위도 10° 는 그대로라 높이가 그 비율을 따른다
+        scale = 900 / (20 * math.cos(math.radians(35)))
+        self.assertEqual(height, math.ceil(10 * scale) + 100)
+
+    def test_spreading_moves_only_crowded_cities(self):
+        points = {"a": (100.0, 100.0), "b": (101.0, 100.0), "c": (100.0, 100.0), "far": (300.0, 300.0)}
+        spread = sd.spread_apart(points, min_gap=10, size=(400, 400))
+        for x, y in (("a", "b"), ("a", "c"), ("b", "c")):
+            self.assertGreaterEqual(math.dist(spread[x], spread[y]), 9)
+        self.assertEqual(spread["far"], (300, 300))
 
 
 def modern_general(code: int, team: str, charm: int, power: int = 500) -> dict:

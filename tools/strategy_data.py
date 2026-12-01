@@ -1,8 +1,10 @@
 """전략 계층 데이터: 세계 팩의 strategy/cities.toml 과 strategy/scenario.toml 을 만든다.
 
 도시 DB(개발요건서/cities_all.json)에는 좌표와 인접 정보가 없다. 그래서
-  1. 국가마다 지도 위 사각형을 정하고(설정에 없으면 격자로 나눔), 그 안을 지역별로 다시 나눠
-     도시를 고르게 흩어 놓는다. 흩어 놓는 흔들림은 도시코드의 해시로 정해 매번 같은 결과가 나온다.
+  1. 좌표표(설정 strategy.map.geo, 예: tools/geo/world1_coords.toml)가 있는 세계는 실제 위도·경도를
+     투영하고, 너무 가까운 도시끼리는 최소 간격만큼만 밀어낸다.
+     좌표표가 없는 세계는 국가마다 지도 위 사각형을 정하고(설정에 없으면 격자로 나눔), 그 안을
+     지역별로 다시 나눠 도시를 고르게 흩어 놓는다. 흔들림은 도시코드의 해시로 정해 매번 같다.
   2. 각 도시를 가장 가까운 도시 몇 곳과 잇고(양방향), 떨어진 덩어리가 있으면 가장 가까운 두 도시를
      이어 전체가 하나로 이어지게 한다.
 결과는 TOML 로 나오므로 나중에 손으로 고칠 수 있다(다시 생성하면 덮어쓴다).
@@ -16,6 +18,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import tomllib
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -105,19 +108,118 @@ def layout_cities(cities: list[dict], size: tuple[int, int], country_rects: dict
     return positions
 
 
+@dataclass
+class Geo:
+    coords: dict[str, tuple[float, float]]  # 도시코드 → (위도, 경도)
+    cut: set[frozenset[str]]  # 자동으로 잇지 않을 도시 쌍
+    add: set[frozenset[str]]  # 거리와 상관없이 이을 도시 쌍
+
+
+def load_geo(path: Path, cities: list[dict]) -> Geo:
+    """좌표표를 읽는다. 도시 DB 와 코드·이름이 하나라도 어긋나거나 길에 없는 도시가 있으면 멈춘다."""
+    document = tomllib.loads(path.read_text(encoding="utf-8"))
+    table = document["city"]
+    routes = document.get("routes", {})
+    problems = []
+    for city in cities:
+        entry = table.get(city["도시코드"])
+        if entry is None:
+            problems.append(f"{city['도시코드']} {city['이름']}: 좌표 없음")
+        elif entry["name"] != city["이름"]:
+            problems.append(f"{city['도시코드']}: 이름이 다름 (표 {entry['name']}, DB {city['이름']})")
+    codes = {c["도시코드"] for c in cities}
+    extra = sorted(set(table) - codes)
+    if extra:
+        problems.append(f"DB 에 없는 도시: {', '.join(extra)}")
+    pairs: dict[str, set[frozenset[str]]] = {}
+    for kind in ("cut", "add"):
+        pairs[kind] = set()
+        for pair in routes.get(kind, []):
+            if len(pair) != 2 or pair[0] == pair[1] or not set(pair) <= codes:
+                problems.append(f"routes.{kind}: 잘못된 쌍 {pair}")
+            else:
+                pairs[kind].add(frozenset(pair))
+    if pairs["cut"] & pairs["add"]:
+        problems.append("routes: 같은 쌍이 cut 과 add 에 모두 있음")
+    if problems:
+        raise ValueError(f"{path.name}: " + "; ".join(problems))
+    coords = {code: (table[code]["lat"], table[code]["lon"]) for code in sorted(codes)}
+    return Geo(coords, pairs["cut"], pairs["add"])
+
+
+def project(coords: dict[str, tuple[float, float]], width: int, margin: int) -> tuple[dict[str, tuple[float, float]], tuple[int, int]]:
+    """등장방형 투영. 경도 간격은 가운데 위도의 cos 만큼 줄여 땅 모양을 지키고, 폭 width 에 맞춘다.
+    높이는 그 비율대로 정해진다. 반환: (도시코드 → 지도 좌표, 지도 크기)."""
+    lats = [lat for lat, _ in coords.values()]
+    lons = [lon for _, lon in coords.values()]
+    shrink = math.cos(math.radians((min(lats) + max(lats)) / 2))
+    scale = (width - 2 * margin) / ((max(lons) - min(lons)) * shrink)
+    height = math.ceil((max(lats) - min(lats)) * scale) + 2 * margin
+    points = {
+        code: (margin + (lon - min(lons)) * shrink * scale, margin + (max(lats) - lat) * scale)
+        for code, (lat, lon) in coords.items()
+    }
+    return points, (width, height)
+
+
+def spread_apart(points: dict[str, tuple[float, float]], min_gap: float, size: tuple[int, int], rounds: int = 300) -> dict[str, tuple[int, int]]:
+    """min_gap 보다 가까운 두 도시를 반씩 밀어낸다. 겹친 만큼만 움직이므로 나머지는 실제 위치 그대로다."""
+    pts = {code: list(p) for code, p in points.items()}
+    codes = sorted(pts)
+    for _ in range(rounds):
+        moved = False
+        for i, a in enumerate(codes):
+            for b in codes[i + 1 :]:
+                dx, dy = pts[b][0] - pts[a][0], pts[b][1] - pts[a][1]
+                gap = math.hypot(dx, dy)
+                if gap >= min_gap:
+                    continue
+                if gap < 1e-6:
+                    dx, dy = jitter(a + b, "x"), jitter(a + b, "y")
+                    gap = math.hypot(dx, dy)
+                push = (min_gap - gap) / 2
+                ux, uy = dx / gap, dy / gap
+                pts[a][0] -= push * ux
+                pts[a][1] -= push * uy
+                pts[b][0] += push * ux
+                pts[b][1] += push * uy
+                moved = True
+        if not moved:
+            break
+    return {
+        code: (round(min(max(x, 0), size[0])), round(min(max(y, 0), size[1])))
+        for code, (x, y) in pts.items()
+    }
+
+
+def geo_layout(geo: Geo, settings: dict) -> tuple[dict[str, tuple[int, int]], tuple[int, int]]:
+    points, size = project(geo.coords, settings["width"], settings["margin"])
+    return spread_apart(points, settings["min_gap"], size), size
+
+
 def distance(a: tuple[int, int], b: tuple[int, int]) -> float:
     return math.hypot(a[0] - b[0], a[1] - b[1])
 
 
-def connect_cities(positions: dict[str, tuple[int, int]], nearest: int) -> dict[str, set[str]]:
-    """가장 가까운 `nearest` 곳과 양방향으로 잇고, 떨어진 덩어리는 가장 가까운 쌍으로 잇는다."""
+def connect_cities(
+    positions: dict[str, tuple[int, int]],
+    nearest: int,
+    cut: set[frozenset[str]] = frozenset(),
+    add: set[frozenset[str]] = frozenset(),
+) -> dict[str, set[str]]:
+    """가장 가까운 `nearest` 곳과 양방향으로 잇고, `cut` 쌍은 빼고 `add` 쌍은 더한다.
+    그래도 떨어진 덩어리는 `cut` 이 아닌 가장 가까운 쌍으로 잇는다."""
     codes = sorted(positions)
     links: dict[str, set[str]] = {code: set() for code in codes}
     for code in codes:
         others = sorted((c for c in codes if c != code), key=lambda c: (distance(positions[code], positions[c]), c))
         for other in others[:nearest]:
-            links[code].add(other)
-            links[other].add(code)
+            if frozenset((code, other)) not in cut:
+                links[code].add(other)
+                links[other].add(code)
+    for a, b in (sorted(pair) for pair in add):
+        links[a].add(b)
+        links[b].add(a)
 
     def components() -> list[set[str]]:
         seen: set[str] = set()
@@ -140,7 +242,7 @@ def connect_cities(positions: dict[str, tuple[int, int]], nearest: int) -> dict[
     while len(groups) > 1:
         first, rest = groups[0], set().union(*groups[1:])
         a, b = min(
-            ((a, b) for a in first for b in rest),
+            ((a, b) for a in first for b in rest if frozenset((a, b)) not in cut),
             key=lambda pair: (distance(positions[pair[0]], positions[pair[1]]), pair),
         )
         links[a].add(b)
@@ -161,16 +263,25 @@ def initial_farming(city: dict, rules: dict) -> int:
     return min(value, 999)
 
 
-def render_cities(world: dict, cities: list[dict], config: dict) -> str:
+def render_cities(world: dict, cities: list[dict], config: dict, root: Path) -> str:
     strategy = config["strategy"]
-    rects = strategy["map"]["country_rects"].get(str(world["id"]), {})
-    positions = layout_cities(cities, tuple(strategy["map"]["size"]), rects)
-    links = connect_cities(positions, strategy["map"]["nearest"])
+    settings = strategy["map"].get("geo", {}).get(str(world["id"]))
+    if settings:
+        geo = load_geo(root / settings["coords"], cities)
+        positions, size = geo_layout(geo, settings)
+        links = connect_cities(positions, strategy["map"]["nearest"], geo.cut, geo.add)
+        how = f"pos 는 {settings['coords']} 의 실제 위도·경도를 투영한 값(겹치는 곳만 조금 밀어냄)"
+    else:
+        size = tuple(strategy["map"]["size"])
+        rects = strategy["map"]["country_rects"].get(str(world["id"]), {})
+        positions = layout_cities(cities, size, rects)
+        links = connect_cities(positions, strategy["map"]["nearest"])
+        how = "pos(지도 좌표)는 국가·지역으로 묶어 자동으로 만든 값"
     lines = [
         "# 자동 생성 파일: tools/build_packs.py 로 다시 만든다.",
         f"# {world['name']} 도시 {len(cities)}곳 (개발요건서/cities_all.json). 인구는 만 명, 방어·상업·농업은 0~999.",
-        "# pos(지도 좌표)와 neighbors(인접 도시)는 국가·지역으로 묶어 자동으로 만든 값이다.",
-        f"map_size = [{strategy['map']['size'][0]}, {strategy['map']['size'][1]}]",
+        f"# {how}이고, neighbors(인접 도시)는 가까운 도시끼리 자동으로 이은 값이다.",
+        f"map_size = [{size[0]}, {size[1]}]",
         "",
     ]
     for city in cities:
@@ -311,6 +422,6 @@ def build_world_strategy(world: dict, generals: list[dict], officer_ids: set[str
         scenario = modern_scenario(world_generals, cities, strategy["modern_scenario"])
     check_scenario(scenario, {c["도시코드"] for c in cities}, officer_ids)
     return {
-        "cities.toml": render_cities(world, cities, config),
+        "cities.toml": render_cities(world, cities, config, root),
         "scenario.toml": render_scenario(scenario, strategy["faction_colors"]),
     }

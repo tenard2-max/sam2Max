@@ -1,7 +1,7 @@
 # 자동 생성 파일: tools/build_packs.py 로 다시 만든다.
 # 역사 세계 도시 300곳 (개발요건서/cities_all.json). 인구는 만 명, 방어·상업·농업은 0~999.
-# pos(지도 좌표)와 neighbors(인접 도시)는 국가·지역으로 묶어 자동으로 만든 값이다.
-map_size = [1000, 700]
+# pos 는 tools/geo/world1_coords.toml 의 실제 위도·경도를 투영한 값(겹치는 곳만 조금 밀어냄)이고, neighbors(인접 도시)는 가까운 도시끼리 자동으로 이은 값이다.
+map_size = [2000, 1092]
 
 [[city]]
 id = "W1-001"
@@ -14,8 +14,8 @@ population = 50
 farming = 600
 commerce = 880
 defense = 760
-pos = [39, 12]
-neighbors = ["W1-002", "W1-004", "W1-005"]
+pos = [748, 398]
+neighbors = ["W1-105", "W1-128", "W1-211", "W1-212", "W1-213", "W1-228"]
 
 [[city]]
 id = "W1-002"
@@ -28,8 +28,8 @@ population = 60
 farming = 600
 commerce = 860
 defense = 820
-pos = [8, 87]
-neighbors = ["W1-001", "W1-003", "W1-005", "W1-006"]
+pos = [621, 420]
+neighbors = ["W1-104", "W1-216", "W1-241"]
 
 [[city]]
 id = "W1-003"
@@ -42,8 +42,8 @@ population = 30
 farming = 750
 commerce = 680
 defense = 740
-pos = [18, 147]
-neighbors = ["W1-002", "W1-009", "W1-027"]
+pos = [837, 320]
+neighbors = ["W1-110", "W1-204", "W1-214", "W1-234", "W1-242"]
 
 [[city]]
 id = "W1-004"
@@ -56,8 +56,8 @@ population = 25
 farming = 550
 commerce = 640
 defense = 600
-pos = [80, 29]
-neighbors = ["W1-001", "W1-005", "W1-007"]
+pos = [822, 437]
+neighbors = ["W1-024", "W1-202", "W1-230"]
 
 [[city]]
 id = "W1-005"
@@ -70,8 +70,8 @@ population = 18
 farming = 550
 commerce = 560
 defense = 500
-pos = [29, 66]
-neighbors = ["W1-001", "W1-002", "W1-004", "W1-006"]
+pos = [845, 399]
+neighbors = ["W1-202", "W1-221", "W1-230"]
 
 [[city]]
 id = "W1-006"
@@ -84,8 +84,8 @@ population = 40
 farming = 600
 commerce = 840
 defense = 800
-pos = [87, 102]
-neighbors = ["W1-002", "W1-005", "W1-010", "W1-012"]
+pos = [422, 593]
+neighbors = ["W1-244", "W1-245", "W1-246"]
 
 [[city]]
 id = "W1-007"
@@ -98,8 +98,8 @@ population = 22
 farming = 400
 commerce = 660
 defense = 640
-pos = [129, 33]
-neighbors = ["W1-004", "W1-008", "W1-010", "W1-011"]
+pos = [752, 608]
+neighbors = ["W1-010", "W1-040", "W1-042", "W1-121"]
 
 [[city]]
 id = "W1-008"
@@ -112,8 +112,8 @@ population = 20
 farming = 550
 commerce = 620
 defense = 620
-pos = [181, 32]
-neighbors = ["W1-007", "W1-011", "W1-017", "W1-018"]
+pos = [744, 536]
+neighbors = ["W1-010", "W1-042", "W1-103", "W1-123", "W1-218", "W1-248"]
 
 [[city]]
 id = "W1-009"
@@ -126,8 +126,8 @@ population = 35
 farming = 600
 commerce = 800
 defense = 780
-pos = [29, 172]
-neighbors = ["W1-003", "W1-027", "W1-028"]
+pos = [1019, 526]
+neighbors = ["W1-016", "W1-031", "W1-032"]
 
 [[city]]
 id = "W1-010"
@@ -140,8 +140,8 @@ population = 15
 farming = 400
 commerce = 480
 defense = 680
-pos = [133, 86]
-neighbors = ["W1-006", "W1-007", "W1-011"]
+pos = [737, 588]
+neighbors = ["W1-007", "W1-008", "W1-042", "W1-217"]
 
 [[city]]
 id = "W1-011"
@@ -154,8 +154,8 @@ population = 14
 farming = 400
 commerce = 500
 defense = 660
-pos = [157, 64]
-neighbors = ["W1-007", "W1-008", "W1-010", "W1-017"]
+pos = [858, 584]
+neighbors = ["W1-012", "W1-030", "W1-238"]
 
 [[city]]
 id = "W1-012"
@@ -168,8 +168,8 @@ population = 8
 farming = 400
 commerce = 300
 defense = 400
-pos = [137, 142]
-neighbors = ["W1-006", "W1-013", "W1-014", "W1-015"]
+pos = [907, 633]
+neighbors = ["W1-011", "W1-030", "W1-036", "W1-037", "W1-238", "W1-240"]
 
 [[city]]
 id = "W1-013"
@@ -182,8 +182,8 @@ population = 22
 farming = 550
 commerce = 580
 defense = 560
-pos = [103, 171]
-neighbors = ["W1-012", "W1-014", "W1-016", "W1-027"]
+pos = [954, 421]
+neighbors = ["W1-014", "W1-015", "W1-222"]
 
 [[city]]
 id = "W1-014"
@@ -196,8 +196,8 @@ population = 9
 farming = 400
 commerce = 340
 defense = 520
-pos = [136, 168]
-neighbors = ["W1-012", "W1-013", "W1-015"]
+pos = [986, 418]
+neighbors = ["W1-013", "W1-136", "W1-138"]
 
 [[city]]
 id = "W1-015"
@@ -210,8 +210,8 @@ population = 6
 farming = 400
 commerce = 260
 defense = 460
-pos = [175, 170]
-neighbors = ["W1-012", "W1-014", "W1-020", "W1-026"]
+pos = [944, 400]
+neighbors = ["W1-013", "W1-222", "W1-225"]
 
 [[city]]
 id = "W1-016"
@@ -224,8 +224,8 @@ population = 12
 farming = 550
 commerce = 520
 defense = 480
-pos = [103, 224]
-neighbors = ["W1-013", "W1-102", "W1-103"]
+pos = [1039, 507]
+neighbors = ["W1-009", "W1-031", "W1-150", "W1-232", "W1-247"]
 
 [[city]]
 id = "W1-017"
@@ -238,8 +238,8 @@ population = 11
 farming = 400
 commerce = 500
 defense = 440
-pos = [198, 55]
-neighbors = ["W1-008", "W1-011", "W1-018", "W1-020"]
+pos = [1032, 305]
+neighbors = ["W1-130", "W1-133", "W1-226", "W1-229"]
 
 [[city]]
 id = "W1-018"
@@ -252,8 +252,8 @@ population = 10
 farming = 550
 commerce = 420
 defense = 460
-pos = [235, 21]
-neighbors = ["W1-008", "W1-017", "W1-019"]
+pos = [924, 282]
+neighbors = ["W1-019", "W1-137", "W1-140", "W1-203", "W1-233"]
 
 [[city]]
 id = "W1-019"
@@ -266,8 +266,8 @@ population = 28
 farming = 550
 commerce = 600
 defense = 720
-pos = [288, 59]
-neighbors = ["W1-018", "W1-022", "W1-023", "W1-024", "W1-025"]
+pos = [888, 265]
+neighbors = ["W1-018", "W1-111", "W1-137", "W1-203"]
 
 [[city]]
 id = "W1-020"
@@ -280,8 +280,8 @@ population = 16
 farming = 550
 commerce = 480
 defense = 540
-pos = [197, 116]
-neighbors = ["W1-015", "W1-017", "W1-021"]
+pos = [931, 361]
+neighbors = ["W1-022", "W1-129", "W1-131", "W1-224", "W1-227"]
 
 [[city]]
 id = "W1-021"
@@ -294,8 +294,8 @@ population = 9
 farming = 400
 commerce = 320
 defense = 500
-pos = [242, 117]
-neighbors = ["W1-020", "W1-022", "W1-029"]
+pos = [867, 349]
+neighbors = ["W1-210", "W1-215", "W1-242", "W1-250"]
 
 [[city]]
 id = "W1-022"
@@ -308,8 +308,8 @@ population = 7
 farming = 400
 commerce = 280
 defense = 420
-pos = [280, 97]
-neighbors = ["W1-019", "W1-021", "W1-025"]
+pos = [910, 367]
+neighbors = ["W1-020", "W1-231", "W1-250"]
 
 [[city]]
 id = "W1-023"
@@ -322,8 +322,8 @@ population = 13
 farming = 550
 commerce = 400
 defense = 500
-pos = [308, 30]
-neighbors = ["W1-019", "W1-024", "W1-030"]
+pos = [853, 482]
+neighbors = ["W1-122", "W1-127", "W1-206", "W1-207"]
 
 [[city]]
 id = "W1-024"
@@ -336,8 +336,8 @@ population = 12
 farming = 550
 commerce = 460
 defense = 480
-pos = [329, 59]
-neighbors = ["W1-019", "W1-023", "W1-025", "W1-030"]
+pos = [806, 428]
+neighbors = ["W1-004", "W1-201", "W1-230"]
 
 [[city]]
 id = "W1-025"
@@ -350,8 +350,8 @@ population = 14
 farming = 550
 commerce = 520
 defense = 540
-pos = [312, 100]
-neighbors = ["W1-019", "W1-022", "W1-024", "W1-036"]
+pos = [941, 506]
+neighbors = ["W1-026", "W1-029", "W1-205", "W1-239"]
 
 [[city]]
 id = "W1-026"
@@ -364,8 +364,8 @@ population = 12
 farming = 550
 commerce = 460
 defense = 600
-pos = [201, 209]
-neighbors = ["W1-015", "W1-029", "W1-034"]
+pos = [956, 537]
+neighbors = ["W1-025", "W1-029", "W1-032", "W1-205", "W1-239"]
 
 [[city]]
 id = "W1-027"
@@ -378,8 +378,8 @@ population = 24
 farming = 400
 commerce = 740
 defense = 620
-pos = [63, 167]
-neighbors = ["W1-003", "W1-009", "W1-013", "W1-028"]
+pos = [1094, 562]
+neighbors = ["W1-028", "W1-031", "W1-033"]
 
 [[city]]
 id = "W1-028"
@@ -392,8 +392,8 @@ population = 10
 farming = 550
 commerce = 420
 defense = 440
-pos = [16, 220]
-neighbors = ["W1-009", "W1-027", "W1-101"]
+pos = [1090, 623]
+neighbors = ["W1-027", "W1-033", "W1-034", "W1-035"]
 
 [[city]]
 id = "W1-029"
@@ -406,8 +406,8 @@ population = 11
 farming = 400
 commerce = 540
 defense = 500
-pos = [249, 178]
-neighbors = ["W1-021", "W1-026", "W1-031", "W1-034"]
+pos = [959, 564]
+neighbors = ["W1-025", "W1-026", "W1-032"]
 
 [[city]]
 id = "W1-030"
@@ -420,8 +420,8 @@ population = 13
 farming = 400
 commerce = 480
 defense = 600
-pos = [364, 48]
-neighbors = ["W1-023", "W1-024", "W1-032", "W1-036"]
+pos = [861, 606]
+neighbors = ["W1-011", "W1-012", "W1-121", "W1-238"]
 
 [[city]]
 id = "W1-031"
@@ -434,8 +434,8 @@ population = 15
 farming = 400
 commerce = 680
 defense = 520
-pos = [283, 188]
-neighbors = ["W1-029", "W1-033", "W1-034", "W1-035"]
+pos = [1047, 524]
+neighbors = ["W1-009", "W1-016", "W1-027", "W1-032", "W1-232", "W1-247"]
 
 [[city]]
 id = "W1-032"
@@ -448,8 +448,8 @@ population = 26
 farming = 400
 commerce = 720
 defense = 560
-pos = [405, 42]
-neighbors = ["W1-030", "W1-037", "W1-038", "W1-041"]
+pos = [1003, 542]
+neighbors = ["W1-009", "W1-026", "W1-029", "W1-031"]
 
 [[city]]
 id = "W1-033"
@@ -462,8 +462,8 @@ population = 18
 farming = 400
 commerce = 700
 defense = 440
-pos = [315, 170]
-neighbors = ["W1-031", "W1-035", "W1-046"]
+pos = [1075, 611]
+neighbors = ["W1-027", "W1-028", "W1-034", "W1-035"]
 
 [[city]]
 id = "W1-034"
@@ -476,8 +476,8 @@ population = 9
 farming = 400
 commerce = 400
 defense = 380
-pos = [249, 223]
-neighbors = ["W1-026", "W1-029", "W1-031", "W1-035", "W1-105"]
+pos = [1106, 630]
+neighbors = ["W1-028", "W1-033", "W1-035"]
 
 [[city]]
 id = "W1-035"
@@ -490,8 +490,8 @@ population = 7
 farming = 400
 commerce = 300
 defense = 360
-pos = [286, 227]
-neighbors = ["W1-031", "W1-033", "W1-034", "W1-107"]
+pos = [1132, 630]
+neighbors = ["W1-028", "W1-033", "W1-034"]
 
 [[city]]
 id = "W1-036"
@@ -504,8 +504,8 @@ population = 14
 farming = 550
 commerce = 460
 defense = 460
-pos = [360, 96]
-neighbors = ["W1-025", "W1-030", "W1-037"]
+pos = [902, 687]
+neighbors = ["W1-012", "W1-037", "W1-240"]
 
 [[city]]
 id = "W1-037"
@@ -518,8 +518,8 @@ population = 10
 farming = 550
 commerce = 380
 defense = 440
-pos = [400, 101]
-neighbors = ["W1-032", "W1-036", "W1-041"]
+pos = [890, 701]
+neighbors = ["W1-012", "W1-036", "W1-240"]
 
 [[city]]
 id = "W1-038"
@@ -532,8 +532,8 @@ population = 16
 farming = 550
 commerce = 500
 defense = 560
-pos = [447, 32]
-neighbors = ["W1-032", "W1-039", "W1-041"]
+pos = [783, 710]
+neighbors = ["W1-039", "W1-040", "W1-041", "W1-121"]
 
 [[city]]
 id = "W1-039"
@@ -546,8 +546,8 @@ population = 8
 farming = 400
 commerce = 300
 defense = 430
-pos = [493, 23]
-neighbors = ["W1-038", "W1-040", "W1-043"]
+pos = [728, 795]
+neighbors = ["W1-038", "W1-040", "W1-041", "W1-043", "W1-044", "W1-045"]
 
 [[city]]
 id = "W1-040"
@@ -560,8 +560,8 @@ population = 6
 farming = 400
 commerce = 260
 defense = 400
-pos = [518, 27]
-neighbors = ["W1-039", "W1-043", "W1-044"]
+pos = [731, 671]
+neighbors = ["W1-007", "W1-038", "W1-039", "W1-121"]
 
 [[city]]
 id = "W1-041"
@@ -574,8 +574,8 @@ population = 7
 farming = 400
 commerce = 280
 defense = 410
-pos = [440, 88]
-neighbors = ["W1-032", "W1-037", "W1-038", "W1-042"]
+pos = [785, 826]
+neighbors = ["W1-038", "W1-039", "W1-044"]
 
 [[city]]
 id = "W1-042"
@@ -588,8 +588,8 @@ population = 5
 farming = 400
 commerce = 240
 defense = 380
-pos = [484, 97]
-neighbors = ["W1-041", "W1-045", "W1-052"]
+pos = [729, 572]
+neighbors = ["W1-007", "W1-008", "W1-010", "W1-217"]
 
 [[city]]
 id = "W1-043"
@@ -602,8 +602,8 @@ population = 9
 farming = 400
 commerce = 360
 defense = 420
-pos = [546, 27]
-neighbors = ["W1-039", "W1-040", "W1-044", "W1-045"]
+pos = [502, 1051]
+neighbors = ["W1-039", "W1-044", "W1-045"]
 
 [[city]]
 id = "W1-044"
@@ -616,8 +616,8 @@ population = 11
 farming = 400
 commerce = 580
 defense = 460
-pos = [576, 24]
-neighbors = ["W1-040", "W1-043", "W1-045"]
+pos = [795, 952]
+neighbors = ["W1-039", "W1-041", "W1-043", "W1-045"]
 
 [[city]]
 id = "W1-045"
@@ -630,8 +630,8 @@ population = 4
 farming = 250
 commerce = 360
 defense = 340
-pos = [544, 97]
-neighbors = ["W1-042", "W1-043", "W1-044", "W1-054"]
+pos = [630, 1022]
+neighbors = ["W1-039", "W1-043", "W1-044"]
 
 [[city]]
 id = "W1-046"
@@ -644,8 +644,8 @@ population = 8
 farming = 250
 commerce = 300
 defense = 560
-pos = [360, 176]
-neighbors = ["W1-033", "W1-047", "W1-049"]
+pos = [489, 406]
+neighbors = ["W1-047", "W1-048", "W1-117", "W1-118"]
 
 [[city]]
 id = "W1-047"
@@ -658,8 +658,8 @@ population = 5
 farming = 250
 commerce = 220
 defense = 480
-pos = [405, 177]
-neighbors = ["W1-046", "W1-048", "W1-050"]
+pos = [489, 445]
+neighbors = ["W1-046", "W1-048", "W1-243", "W1-245"]
 
 [[city]]
 id = "W1-048"
@@ -672,8 +672,8 @@ population = 6
 farming = 250
 commerce = 240
 defense = 500
-pos = [459, 176]
-neighbors = ["W1-047", "W1-051", "W1-052"]
+pos = [414, 368]
+neighbors = ["W1-046", "W1-047", "W1-049", "W1-052", "W1-053"]
 
 [[city]]
 id = "W1-049"
@@ -686,8 +686,8 @@ population = 7
 farming = 250
 commerce = 380
 defense = 520
-pos = [368, 233]
-neighbors = ["W1-046", "W1-050", "W1-107", "W1-108"]
+pos = [364, 246]
+neighbors = ["W1-048", "W1-050", "W1-052", "W1-053", "W1-119"]
 
 [[city]]
 id = "W1-050"
@@ -700,8 +700,8 @@ population = 4
 farming = 250
 commerce = 300
 defense = 500
-pos = [416, 211]
-neighbors = ["W1-047", "W1-049", "W1-051"]
+pos = [196, 160]
+neighbors = ["W1-049", "W1-051", "W1-119"]
 
 [[city]]
 id = "W1-051"
@@ -714,8 +714,8 @@ population = 5
 farming = 250
 commerce = 520
 defense = 540
-pos = [441, 227]
-neighbors = ["W1-048", "W1-050", "W1-110"]
+pos = [40, 141]
+neighbors = ["W1-050", "W1-052", "W1-119"]
 
 [[city]]
 id = "W1-052"
@@ -728,8 +728,8 @@ population = 5
 farming = 250
 commerce = 240
 defense = 480
-pos = [487, 163]
-neighbors = ["W1-042", "W1-048", "W1-053", "W1-055"]
+pos = [329, 309]
+neighbors = ["W1-048", "W1-049", "W1-051", "W1-119"]
 
 [[city]]
 id = "W1-053"
@@ -742,8 +742,8 @@ population = 6
 farming = 250
 commerce = 260
 defense = 560
-pos = [525, 176]
-neighbors = ["W1-052", "W1-054", "W1-055", "W1-056"]
+pos = [514, 238]
+neighbors = ["W1-048", "W1-049", "W1-241"]
 
 [[city]]
 id = "W1-054"
@@ -756,8 +756,8 @@ population = 4
 farming = 250
 commerce = 200
 defense = 580
-pos = [580, 153]
-neighbors = ["W1-045", "W1-053", "W1-058", "W1-060"]
+pos = [711, 134]
+neighbors = ["W1-114", "W1-116", "W1-120"]
 
 [[city]]
 id = "W1-055"
@@ -770,8 +770,8 @@ population = 14
 farming = 400
 commerce = 460
 defense = 660
-pos = [496, 222]
-neighbors = ["W1-052", "W1-053", "W1-056", "W1-110", "W1-111"]
+pos = [923, 152]
+neighbors = ["W1-056", "W1-141", "W1-142", "W1-143"]
 
 [[city]]
 id = "W1-056"
@@ -784,8 +784,8 @@ population = 12
 farming = 550
 commerce = 420
 defense = 620
-pos = [545, 216]
-neighbors = ["W1-053", "W1-055", "W1-057", "W1-111"]
+pos = [963, 145]
+neighbors = ["W1-055", "W1-141", "W1-143", "W1-237"]
 
 [[city]]
 id = "W1-057"
@@ -798,8 +798,8 @@ population = 6
 farming = 250
 commerce = 260
 defense = 600
-pos = [578, 236]
-neighbors = ["W1-056", "W1-112", "W1-156"]
+pos = [1180, 107]
+neighbors = ["W1-145", "W1-146", "W1-147", "W1-148"]
 
 [[city]]
 id = "W1-058"
@@ -812,8 +812,8 @@ population = 20
 farming = 550
 commerce = 560
 defense = 700
-pos = [635, 126]
-neighbors = ["W1-054", "W1-059", "W1-060", "W1-066"]
+pos = [1306, 190]
+neighbors = ["W1-149", "W1-166", "W1-170", "W1-253"]
 
 [[city]]
 id = "W1-059"
@@ -826,8 +826,8 @@ population = 22
 farming = 550
 commerce = 640
 defense = 680
-pos = [655, 131]
-neighbors = ["W1-058", "W1-060", "W1-061", "W1-066"]
+pos = [1357, 266]
+neighbors = ["W1-067", "W1-069", "W1-070", "W1-162"]
 
 [[city]]
 id = "W1-060"
@@ -840,8 +840,8 @@ population = 9
 farming = 400
 commerce = 340
 defense = 420
-pos = [640, 157]
-neighbors = ["W1-054", "W1-058", "W1-059", "W1-066", "W1-068"]
+pos = [1359, 372]
+neighbors = ["W1-068", "W1-167", "W1-262"]
 
 [[city]]
 id = "W1-061"
@@ -854,8 +854,8 @@ population = 18
 farming = 400
 commerce = 600
 defense = 600
-pos = [690, 144]
-neighbors = ["W1-059", "W1-063", "W1-066"]
+pos = [1439, 344]
+neighbors = ["W1-151", "W1-251", "W1-257"]
 
 [[city]]
 id = "W1-062"
@@ -868,8 +868,8 @@ population = 10
 farming = 400
 commerce = 480
 defense = 500
-pos = [679, 181]
-neighbors = ["W1-067", "W1-152", "W1-153"]
+pos = [1430, 368]
+neighbors = ["W1-151", "W1-161", "W1-261", "W1-268", "W1-269", "W1-270"]
 
 [[city]]
 id = "W1-063"
@@ -882,8 +882,8 @@ population = 12
 farming = 550
 commerce = 460
 defense = 540
-pos = [705, 139]
-neighbors = ["W1-061", "W1-064", "W1-069"]
+pos = [1355, 331]
+neighbors = ["W1-064", "W1-155", "W1-256", "W1-260", "W1-263"]
 
 [[city]]
 id = "W1-064"
@@ -896,8 +896,8 @@ population = 8
 farming = 400
 commerce = 320
 defense = 500
-pos = [728, 136]
-neighbors = ["W1-063", "W1-065", "W1-069"]
+pos = [1358, 313]
+neighbors = ["W1-063", "W1-156", "W1-162", "W1-256", "W1-260"]
 
 [[city]]
 id = "W1-065"
@@ -910,8 +910,8 @@ population = 9
 farming = 400
 commerce = 300
 defense = 640
-pos = [753, 132]
-neighbors = ["W1-064", "W1-069", "W1-075", "W1-076"]
+pos = [1320, 94]
+neighbors = ["W1-168", "W1-170", "W1-254"]
 
 [[city]]
 id = "W1-066"
@@ -924,8 +924,8 @@ population = 8
 farming = 400
 commerce = 360
 defense = 380
-pos = [665, 156]
-neighbors = ["W1-058", "W1-059", "W1-060", "W1-061"]
+pos = [1327, 399]
+neighbors = ["W1-157", "W1-264", "W1-265", "W1-266"]
 
 [[city]]
 id = "W1-067"
@@ -938,8 +938,8 @@ population = 4
 farming = 250
 commerce = 220
 defense = 560
-pos = [703, 182]
-neighbors = ["W1-062", "W1-069", "W1-153", "W1-154"]
+pos = [1331, 258]
+neighbors = ["W1-059", "W1-069", "W1-159"]
 
 [[city]]
 id = "W1-068"
@@ -952,8 +952,8 @@ population = 10
 farming = 550
 commerce = 380
 defense = 420
-pos = [641, 189]
-neighbors = ["W1-060", "W1-151", "W1-152"]
+pos = [1342, 379]
+neighbors = ["W1-060", "W1-163", "W1-264", "W1-265", "W1-266"]
 
 [[city]]
 id = "W1-069"
@@ -966,8 +966,8 @@ population = 15
 farming = 400
 commerce = 620
 defense = 560
-pos = [730, 164]
-neighbors = ["W1-063", "W1-064", "W1-065", "W1-067", "W1-070", "W1-155"]
+pos = [1336, 241]
+neighbors = ["W1-059", "W1-067", "W1-159"]
 
 [[city]]
 id = "W1-070"
@@ -980,8 +980,8 @@ population = 4
 farming = 400
 commerce = 180
 defense = 400
-pos = [752, 172]
-neighbors = ["W1-069", "W1-079", "W1-155"]
+pos = [1383, 248]
+neighbors = ["W1-059", "W1-152", "W1-153"]
 
 [[city]]
 id = "W1-071"
@@ -994,8 +994,8 @@ population = 22
 farming = 400
 commerce = 560
 defense = 580
-pos = [800, 68]
-neighbors = ["W1-072", "W1-074", "W1-075"]
+pos = [1707, 410]
+neighbors = ["W1-074", "W1-194", "W1-277"]
 
 [[city]]
 id = "W1-072"
@@ -1008,8 +1008,8 @@ population = 30
 farming = 600
 commerce = 680
 defense = 620
-pos = [826, 61]
-neighbors = ["W1-071", "W1-073", "W1-074", "W1-077"]
+pos = [1701, 366]
+neighbors = ["W1-073", "W1-199", "W1-281"]
 
 [[city]]
 id = "W1-073"
@@ -1022,8 +1022,8 @@ population = 18
 farming = 400
 commerce = 720
 defense = 560
-pos = [855, 50]
-neighbors = ["W1-072", "W1-074", "W1-086"]
+pos = [1685, 375]
+neighbors = ["W1-072", "W1-278", "W1-281"]
 
 [[city]]
 id = "W1-074"
@@ -1036,8 +1036,8 @@ population = 10
 farming = 400
 commerce = 780
 defense = 480
-pos = [852, 87]
-neighbors = ["W1-071", "W1-072", "W1-073", "W1-077", "W1-078", "W1-086", "W1-087", "W1-090"]
+pos = [1698, 425]
+neighbors = ["W1-071", "W1-173", "W1-194"]
 
 [[city]]
 id = "W1-075"
@@ -1050,8 +1050,8 @@ population = 9
 farming = 250
 commerce = 640
 defense = 520
-pos = [791, 113]
-neighbors = ["W1-065", "W1-071", "W1-076"]
+pos = [1492, 452]
+neighbors = ["W1-087", "W1-099", "W1-100", "W1-175"]
 
 [[city]]
 id = "W1-076"
@@ -1064,8 +1064,8 @@ population = 7
 farming = 250
 commerce = 420
 defense = 520
-pos = [792, 138]
-neighbors = ["W1-065", "W1-075", "W1-079"]
+pos = [1575, 415]
+neighbors = ["W1-089", "W1-097", "W1-172", "W1-282"]
 
 [[city]]
 id = "W1-077"
@@ -1078,8 +1078,8 @@ population = 6
 farming = 400
 commerce = 360
 defense = 500
-pos = [844, 109]
-neighbors = ["W1-072", "W1-074", "W1-078"]
+pos = [1744, 313]
+neighbors = ["W1-178", "W1-179", "W1-273", "W1-297"]
 
 [[city]]
 id = "W1-078"
@@ -1092,8 +1092,8 @@ population = 6
 farming = 400
 commerce = 300
 defense = 540
-pos = [848, 135]
-neighbors = ["W1-074", "W1-077", "W1-084"]
+pos = [1753, 356]
+neighbors = ["W1-079", "W1-279", "W1-287"]
 
 [[city]]
 id = "W1-079"
@@ -1106,8 +1106,8 @@ population = 12
 farming = 400
 commerce = 540
 defense = 600
-pos = [790, 173]
-neighbors = ["W1-070", "W1-076", "W1-080"]
+pos = [1772, 365]
+neighbors = ["W1-078", "W1-190", "W1-287"]
 
 [[city]]
 id = "W1-080"
@@ -1120,8 +1120,8 @@ population = 8
 farming = 250
 commerce = 340
 defense = 620
-pos = [829, 189]
-neighbors = ["W1-079", "W1-082", "W1-083"]
+pos = [1864, 393]
+neighbors = ["W1-185", "W1-197", "W1-298"]
 
 [[city]]
 id = "W1-081"
@@ -1134,8 +1134,8 @@ population = 14
 farming = 550
 commerce = 560
 defense = 680
-pos = [792, 224]
-neighbors = ["W1-082", "W1-160", "W1-171"]
+pos = [1886, 349]
+neighbors = ["W1-187", "W1-188", "W1-196", "W1-272", "W1-299"]
 
 [[city]]
 id = "W1-082"
@@ -1148,8 +1148,8 @@ population = 5
 farming = 400
 commerce = 260
 defense = 480
-pos = [822, 228]
-neighbors = ["W1-080", "W1-081", "W1-085", "W1-171"]
+pos = [1832, 392]
+neighbors = ["W1-183", "W1-294", "W1-298"]
 
 [[city]]
 id = "W1-083"
@@ -1162,8 +1162,8 @@ population = 6
 farming = 400
 commerce = 240
 defense = 560
-pos = [856, 203]
-neighbors = ["W1-080", "W1-084", "W1-085", "W1-095"]
+pos = [1916, 230]
+neighbors = ["W1-095", "W1-176", "W1-291", "W1-292"]
 
 [[city]]
 id = "W1-084"
@@ -1176,8 +1176,8 @@ population = 3
 farming = 250
 commerce = 160
 defense = 460
-pos = [876, 178]
-neighbors = ["W1-078", "W1-083", "W1-091", "W1-094"]
+pos = [1911, 108]
+neighbors = ["W1-096", "W1-176", "W1-177", "W1-200", "W1-293"]
 
 [[city]]
 id = "W1-085"
@@ -1190,8 +1190,8 @@ population = 6
 farming = 400
 commerce = 320
 defense = 500
-pos = [861, 241]
-neighbors = ["W1-082", "W1-083", "W1-095", "W1-173"]
+pos = [1842, 247]
+neighbors = ["W1-095", "W1-291", "W1-296"]
 
 [[city]]
 id = "W1-086"
@@ -1204,8 +1204,8 @@ population = 7
 farming = 250
 commerce = 340
 defense = 600
-pos = [897, 48]
-neighbors = ["W1-073", "W1-074", "W1-087", "W1-088"]
+pos = [1498, 548]
+neighbors = ["W1-087", "W1-174", "W1-285"]
 
 [[city]]
 id = "W1-087"
@@ -1218,8 +1218,8 @@ population = 6
 farming = 400
 commerce = 300
 defense = 560
-pos = [902, 87]
-neighbors = ["W1-074", "W1-086", "W1-090"]
+pos = [1505, 485]
+neighbors = ["W1-075", "W1-086", "W1-088", "W1-174", "W1-175", "W1-285", "W1-288"]
 
 [[city]]
 id = "W1-088"
@@ -1232,8 +1232,8 @@ population = 5
 farming = 400
 commerce = 260
 defense = 500
-pos = [961, 49]
-neighbors = ["W1-086", "W1-089", "W1-092"]
+pos = [1537, 467]
+neighbors = ["W1-087", "W1-099", "W1-172", "W1-288", "W1-289"]
 
 [[city]]
 id = "W1-089"
@@ -1246,8 +1246,8 @@ population = 4
 farming = 400
 commerce = 240
 defense = 480
-pos = [964, 88]
-neighbors = ["W1-088", "W1-092", "W1-093"]
+pos = [1587, 441]
+neighbors = ["W1-076", "W1-182", "W1-289"]
 
 [[city]]
 id = "W1-090"
@@ -1260,8 +1260,8 @@ population = 4
 farming = 250
 commerce = 280
 defense = 460
-pos = [897, 110]
-neighbors = ["W1-074", "W1-087", "W1-091"]
+pos = [1640, 418]
+neighbors = ["W1-171", "W1-181", "W1-182", "W1-282"]
 
 [[city]]
 id = "W1-091"
@@ -1274,8 +1274,8 @@ population = 4
 farming = 400
 commerce = 220
 defense = 480
-pos = [911, 145]
-neighbors = ["W1-084", "W1-090", "W1-092", "W1-094", "W1-098"]
+pos = [1902, 323]
+neighbors = ["W1-196", "W1-292", "W1-299", "W1-300"]
 
 [[city]]
 id = "W1-092"
@@ -1288,8 +1288,8 @@ population = 4
 farming = 400
 commerce = 200
 defense = 440
-pos = [953, 116]
-neighbors = ["W1-088", "W1-089", "W1-091", "W1-093"]
+pos = [1876, 311]
+neighbors = ["W1-196", "W1-295", "W1-300"]
 
 [[city]]
 id = "W1-093"
@@ -1302,8 +1302,8 @@ population = 3
 farming = 250
 commerce = 180
 defense = 500
-pos = [959, 140]
-neighbors = ["W1-089", "W1-092", "W1-097", "W1-098"]
+pos = [1797, 328]
+neighbors = ["W1-098", "W1-179", "W1-189"]
 
 [[city]]
 id = "W1-094"
@@ -1316,8 +1316,8 @@ population = 3
 farming = 250
 commerce = 160
 defense = 560
-pos = [897, 176]
-neighbors = ["W1-084", "W1-091", "W1-095"]
+pos = [1809, 359]
+neighbors = ["W1-098", "W1-284", "W1-294"]
 
 [[city]]
 id = "W1-095"
@@ -1330,8 +1330,8 @@ population = 3
 farming = 400
 commerce = 160
 defense = 440
-pos = [899, 222]
-neighbors = ["W1-083", "W1-085", "W1-094", "W1-174"]
+pos = [1895, 231]
+neighbors = ["W1-083", "W1-085", "W1-291"]
 
 [[city]]
 id = "W1-096"
@@ -1344,8 +1344,8 @@ population = 2
 farming = 250
 commerce = 180
 defense = 420
-pos = [944, 237]
-neighbors = ["W1-099", "W1-100", "W1-175", "W1-176"]
+pos = [1910, 63]
+neighbors = ["W1-084", "W1-176", "W1-293"]
 
 [[city]]
 id = "W1-097"
@@ -1358,8 +1358,8 @@ population = 3
 farming = 400
 commerce = 200
 defense = 460
-pos = [968, 176]
-neighbors = ["W1-093", "W1-098", "W1-099"]
+pos = [1583, 370]
+neighbors = ["W1-076", "W1-180", "W1-191"]
 
 [[city]]
 id = "W1-098"
@@ -1372,8 +1372,8 @@ population = 2
 farming = 250
 commerce = 140
 defense = 600
-pos = [943, 172]
-neighbors = ["W1-091", "W1-093", "W1-097", "W1-099"]
+pos = [1825, 339]
+neighbors = ["W1-093", "W1-094", "W1-186", "W1-189", "W1-274", "W1-284"]
 
 [[city]]
 id = "W1-099"
@@ -1386,8 +1386,8 @@ population = 5
 farming = 250
 commerce = 380
 defense = 540
-pos = [958, 203]
-neighbors = ["W1-096", "W1-097", "W1-098", "W1-100"]
+pos = [1511, 439]
+neighbors = ["W1-075", "W1-088", "W1-172"]
 
 [[city]]
 id = "W1-100"
@@ -1400,8 +1400,8 @@ population = 1
 farming = 250
 commerce = 200
 defense = 500
-pos = [968, 233]
-neighbors = ["W1-096", "W1-099", "W1-176"]
+pos = [1446, 424]
+neighbors = ["W1-075", "W1-161", "W1-261", "W1-268"]
 
 [[city]]
 id = "W1-101"
@@ -1414,8 +1414,8 @@ population = 21
 farming = 400
 commerce = 623
 defense = 676
-pos = [24, 279]
-neighbors = ["W1-028", "W1-102", "W1-113"]
+pos = [761, 504]
+neighbors = ["W1-102", "W1-103", "W1-124", "W1-208", "W1-209", "W1-248"]
 
 [[city]]
 id = "W1-102"
@@ -1428,8 +1428,8 @@ population = 14
 farming = 400
 commerce = 489
 defense = 424
-pos = [86, 284]
-neighbors = ["W1-016", "W1-101", "W1-103", "W1-114", "W1-115"]
+pos = [766, 481]
+neighbors = ["W1-101", "W1-124", "W1-208", "W1-209"]
 
 [[city]]
 id = "W1-103"
@@ -1442,8 +1442,8 @@ population = 19
 farming = 400
 commerce = 263
 defense = 708
-pos = [123, 270]
-neighbors = ["W1-016", "W1-102", "W1-104"]
+pos = [754, 521]
+neighbors = ["W1-008", "W1-101", "W1-218", "W1-248"]
 
 [[city]]
 id = "W1-104"
@@ -1456,8 +1456,8 @@ population = 12
 farming = 400
 commerce = 550
 defense = 754
-pos = [173, 288]
-neighbors = ["W1-103", "W1-105", "W1-116"]
+pos = [660, 440]
+neighbors = ["W1-002", "W1-105", "W1-216"]
 
 [[city]]
 id = "W1-105"
@@ -1470,8 +1470,8 @@ population = 9
 farming = 400
 commerce = 186
 defense = 624
-pos = [227, 278]
-neighbors = ["W1-034", "W1-104", "W1-116"]
+pos = [699, 409]
+neighbors = ["W1-001", "W1-104", "W1-213"]
 
 [[city]]
 id = "W1-106"
@@ -1484,8 +1484,8 @@ population = 11
 farming = 400
 commerce = 195
 defense = 482
-pos = [287, 292]
-neighbors = ["W1-107", "W1-118", "W1-119"]
+pos = [809, 391]
+neighbors = ["W1-230", "W1-235", "W1-249"]
 
 [[city]]
 id = "W1-107"
@@ -1498,8 +1498,8 @@ population = 17
 farming = 550
 commerce = 391
 defense = 498
-pos = [332, 267]
-neighbors = ["W1-035", "W1-049", "W1-106", "W1-108"]
+pos = [773, 415]
+neighbors = ["W1-128", "W1-201", "W1-212"]
 
 [[city]]
 id = "W1-108"
@@ -1512,8 +1512,8 @@ population = 28
 farming = 550
 commerce = 476
 defense = 522
-pos = [367, 286]
-neighbors = ["W1-049", "W1-107", "W1-109", "W1-120"]
+pos = [861, 444]
+neighbors = ["W1-126", "W1-127", "W1-202", "W1-207"]
 
 [[city]]
 id = "W1-109"
@@ -1526,8 +1526,8 @@ population = 28
 farming = 400
 commerce = 256
 defense = 616
-pos = [416, 281]
-neighbors = ["W1-108", "W1-120", "W1-121"]
+pos = [831, 361]
+neighbors = ["W1-210", "W1-234", "W1-242"]
 
 [[city]]
 id = "W1-110"
@@ -1540,8 +1540,8 @@ population = 5
 farming = 250
 commerce = 305
 defense = 639
-pos = [478, 267]
-neighbors = ["W1-051", "W1-055", "W1-111"]
+pos = [847, 305]
+neighbors = ["W1-003", "W1-214", "W1-242"]
 
 [[city]]
 id = "W1-111"
@@ -1554,8 +1554,8 @@ population = 9
 farming = 400
 commerce = 571
 defense = 733
-pos = [516, 266]
-neighbors = ["W1-055", "W1-056", "W1-110"]
+pos = [865, 218]
+neighbors = ["W1-019", "W1-113", "W1-139", "W1-220"]
 
 [[city]]
 id = "W1-112"
@@ -1568,8 +1568,8 @@ population = 22
 farming = 550
 commerce = 589
 defense = 740
-pos = [576, 285]
-neighbors = ["W1-057", "W1-124", "W1-166"]
+pos = [761, 261]
+neighbors = ["W1-114", "W1-116", "W1-204", "W1-236"]
 
 [[city]]
 id = "W1-113"
@@ -1582,8 +1582,8 @@ population = 11
 farming = 400
 commerce = 267
 defense = 594
-pos = [14, 329]
-neighbors = ["W1-101", "W1-125", "W1-126"]
+pos = [848, 155]
+neighbors = ["W1-111", "W1-116", "W1-120", "W1-141", "W1-142"]
 
 [[city]]
 id = "W1-114"
@@ -1596,8 +1596,8 @@ population = 16
 farming = 550
 commerce = 531
 defense = 607
-pos = [77, 339]
-neighbors = ["W1-102", "W1-115", "W1-126", "W1-127"]
+pos = [768, 245]
+neighbors = ["W1-054", "W1-112", "W1-116", "W1-236"]
 
 [[city]]
 id = "W1-115"
@@ -1610,8 +1610,8 @@ population = 24
 farming = 400
 commerce = 596
 defense = 403
-pos = [115, 325]
-neighbors = ["W1-102", "W1-114", "W1-127"]
+pos = [787, 332]
+neighbors = ["W1-144", "W1-204", "W1-234"]
 
 [[city]]
 id = "W1-116"
@@ -1624,8 +1624,8 @@ population = 17
 farming = 400
 commerce = 198
 defense = 673
-pos = [190, 324]
-neighbors = ["W1-104", "W1-105", "W1-117", "W1-128"]
+pos = [783, 192]
+neighbors = ["W1-054", "W1-112", "W1-113", "W1-114", "W1-120"]
 
 [[city]]
 id = "W1-117"
@@ -1638,8 +1638,8 @@ population = 14
 farming = 550
 commerce = 510
 defense = 589
-pos = [216, 339]
-neighbors = ["W1-116", "W1-118", "W1-129"]
+pos = [569, 418]
+neighbors = ["W1-046", "W1-118", "W1-216", "W1-241", "W1-243", "W1-245"]
 
 [[city]]
 id = "W1-118"
@@ -1652,8 +1652,8 @@ population = 14
 farming = 550
 commerce = 438
 defense = 534
-pos = [271, 333]
-neighbors = ["W1-106", "W1-117", "W1-119", "W1-130"]
+pos = [555, 407]
+neighbors = ["W1-046", "W1-117", "W1-216", "W1-241"]
 
 [[city]]
 id = "W1-119"
@@ -1666,8 +1666,8 @@ population = 29
 farming = 400
 commerce = 371
 defense = 417
-pos = [329, 334]
-neighbors = ["W1-106", "W1-118", "W1-120", "W1-131"]
+pos = [275, 198]
+neighbors = ["W1-049", "W1-050", "W1-051", "W1-052"]
 
 [[city]]
 id = "W1-120"
@@ -1680,8 +1680,8 @@ population = 8
 farming = 250
 commerce = 540
 defense = 433
-pos = [378, 317]
-neighbors = ["W1-108", "W1-109", "W1-119", "W1-121"]
+pos = [737, 129]
+neighbors = ["W1-054", "W1-113", "W1-116"]
 
 [[city]]
 id = "W1-121"
@@ -1694,8 +1694,8 @@ population = 7
 farming = 250
 commerce = 522
 defense = 750
-pos = [428, 335]
-neighbors = ["W1-109", "W1-120", "W1-133"]
+pos = [790, 655]
+neighbors = ["W1-007", "W1-030", "W1-038", "W1-040"]
 
 [[city]]
 id = "W1-122"
@@ -1708,8 +1708,8 @@ population = 29
 farming = 550
 commerce = 441
 defense = 734
-pos = [484, 328]
-neighbors = ["W1-123", "W1-134", "W1-135"]
+pos = [835, 484]
+neighbors = ["W1-023", "W1-206", "W1-207"]
 
 [[city]]
 id = "W1-123"
@@ -1722,8 +1722,8 @@ population = 18
 farming = 400
 commerce = 582
 defense = 655
-pos = [517, 338]
-neighbors = ["W1-122", "W1-124", "W1-134", "W1-135"]
+pos = [672, 518]
+neighbors = ["W1-008", "W1-209", "W1-217", "W1-218"]
 
 [[city]]
 id = "W1-124"
@@ -1736,8 +1736,8 @@ population = 19
 farming = 400
 commerce = 503
 defense = 492
-pos = [568, 336]
-neighbors = ["W1-112", "W1-123", "W1-136"]
+pos = [783, 469]
+neighbors = ["W1-101", "W1-102", "W1-208"]
 
 [[city]]
 id = "W1-125"
@@ -1750,8 +1750,8 @@ population = 19
 farming = 550
 commerce = 183
 defense = 443
-pos = [28, 368]
-neighbors = ["W1-113", "W1-126", "W1-137"]
+pos = [887, 398]
+neighbors = ["W1-219", "W1-221", "W1-231"]
 
 [[city]]
 id = "W1-126"
@@ -1764,8 +1764,8 @@ population = 4
 farming = 400
 commerce = 634
 defense = 673
-pos = [62, 366]
-neighbors = ["W1-113", "W1-114", "W1-125", "W1-137", "W1-138"]
+pos = [897, 441]
+neighbors = ["W1-108", "W1-219", "W1-222"]
 
 [[city]]
 id = "W1-127"
@@ -1778,8 +1778,8 @@ population = 25
 farming = 400
 commerce = 496
 defense = 460
-pos = [124, 365]
-neighbors = ["W1-114", "W1-115", "W1-128"]
+pos = [862, 462]
+neighbors = ["W1-023", "W1-108", "W1-206", "W1-207"]
 
 [[city]]
 id = "W1-128"
@@ -1792,8 +1792,8 @@ population = 25
 farming = 400
 commerce = 221
 defense = 726
-pos = [165, 375]
-neighbors = ["W1-116", "W1-127", "W1-140"]
+pos = [777, 397]
+neighbors = ["W1-001", "W1-107", "W1-212", "W1-228", "W1-235"]
 
 [[city]]
 id = "W1-129"
@@ -1806,8 +1806,8 @@ population = 24
 farming = 400
 commerce = 527
 defense = 502
-pos = [224, 391]
-neighbors = ["W1-117", "W1-130", "W1-141", "W1-142"]
+pos = [964, 354]
+neighbors = ["W1-020", "W1-224", "W1-225", "W1-227"]
 
 [[city]]
 id = "W1-130"
@@ -1820,8 +1820,8 @@ population = 20
 farming = 400
 commerce = 191
 defense = 471
-pos = [272, 375]
-neighbors = ["W1-118", "W1-129", "W1-142"]
+pos = [974, 306]
+neighbors = ["W1-017", "W1-133", "W1-134", "W1-233"]
 
 [[city]]
 id = "W1-131"
@@ -1834,8 +1834,8 @@ population = 7
 farming = 250
 commerce = 342
 defense = 572
-pos = [338, 389]
-neighbors = ["W1-119", "W1-132", "W1-143", "W1-144"]
+pos = [927, 343]
+neighbors = ["W1-020", "W1-132", "W1-215", "W1-223"]
 
 [[city]]
 id = "W1-132"
@@ -1848,8 +1848,8 @@ population = 5
 farming = 400
 commerce = 431
 defense = 680
-pos = [369, 389]
-neighbors = ["W1-131", "W1-133", "W1-143", "W1-144"]
+pos = [914, 331]
+neighbors = ["W1-131", "W1-215", "W1-223"]
 
 [[city]]
 id = "W1-133"
@@ -1862,8 +1862,8 @@ population = 25
 farming = 550
 commerce = 179
 defense = 637
-pos = [428, 364]
-neighbors = ["W1-121", "W1-132", "W1-134"]
+pos = [1000, 299]
+neighbors = ["W1-017", "W1-130", "W1-134", "W1-226"]
 
 [[city]]
 id = "W1-134"
@@ -1876,8 +1876,8 @@ population = 9
 farming = 250
 commerce = 572
 defense = 747
-pos = [482, 370]
-neighbors = ["W1-122", "W1-123", "W1-133", "W1-135", "W1-146"]
+pos = [958, 297]
+neighbors = ["W1-130", "W1-133", "W1-223", "W1-233"]
 
 [[city]]
 id = "W1-135"
@@ -1890,8 +1890,8 @@ population = 13
 farming = 550
 commerce = 629
 defense = 543
-pos = [516, 374]
-neighbors = ["W1-122", "W1-123", "W1-134", "W1-147"]
+pos = [1002, 381]
+neighbors = ["W1-136", "W1-138", "W1-229"]
 
 [[city]]
 id = "W1-136"
@@ -1904,8 +1904,8 @@ population = 7
 farming = 250
 commerce = 254
 defense = 638
-pos = [575, 385]
-neighbors = ["W1-124", "W1-147", "W1-148"]
+pos = [1019, 409]
+neighbors = ["W1-014", "W1-135", "W1-138", "W1-150", "W1-229"]
 
 [[city]]
 id = "W1-137"
@@ -1918,8 +1918,8 @@ population = 16
 farming = 550
 commerce = 559
 defense = 668
-pos = [11, 418]
-neighbors = ["W1-125", "W1-126", "W1-149"]
+pos = [893, 288]
+neighbors = ["W1-018", "W1-019", "W1-203"]
 
 [[city]]
 id = "W1-138"
@@ -1932,8 +1932,8 @@ population = 13
 farming = 400
 commerce = 293
 defense = 448
-pos = [89, 421]
-neighbors = ["W1-126", "W1-139", "W1-150"]
+pos = [1002, 404]
+neighbors = ["W1-014", "W1-135", "W1-136", "W1-229"]
 
 [[city]]
 id = "W1-139"
@@ -1946,8 +1946,8 @@ population = 23
 farming = 400
 commerce = 157
 defense = 406
-pos = [118, 441]
-neighbors = ["W1-138", "W1-140", "W1-201"]
+pos = [910, 222]
+neighbors = ["W1-111", "W1-140", "W1-203", "W1-220"]
 
 [[city]]
 id = "W1-140"
@@ -1960,8 +1960,8 @@ population = 23
 farming = 400
 commerce = 384
 defense = 713
-pos = [171, 427]
-neighbors = ["W1-128", "W1-139", "W1-202"]
+pos = [935, 241]
+neighbors = ["W1-018", "W1-139", "W1-203"]
 
 [[city]]
 id = "W1-141"
@@ -1974,8 +1974,8 @@ population = 23
 farming = 550
 commerce = 272
 defense = 572
-pos = [234, 439]
-neighbors = ["W1-129", "W1-142", "W1-203", "W1-204"]
+pos = [905, 172]
+neighbors = ["W1-055", "W1-056", "W1-113", "W1-142", "W1-220"]
 
 [[city]]
 id = "W1-142"
@@ -1988,8 +1988,8 @@ population = 28
 farming = 400
 commerce = 488
 defense = 641
-pos = [264, 425]
-neighbors = ["W1-129", "W1-130", "W1-141", "W1-204"]
+pos = [887, 128]
+neighbors = ["W1-055", "W1-113", "W1-141", "W1-143"]
 
 [[city]]
 id = "W1-143"
@@ -2002,8 +2002,8 @@ population = 9
 farming = 400
 commerce = 159
 defense = 571
-pos = [337, 418]
-neighbors = ["W1-131", "W1-132", "W1-144", "W1-206"]
+pos = [941, 129]
+neighbors = ["W1-055", "W1-056", "W1-142", "W1-237"]
 
 [[city]]
 id = "W1-144"
@@ -2016,8 +2016,8 @@ population = 7
 farming = 250
 commerce = 497
 defense = 576
-pos = [370, 419]
-neighbors = ["W1-131", "W1-132", "W1-143", "W1-145", "W1-206"]
+pos = [781, 349]
+neighbors = ["W1-115", "W1-204", "W1-235"]
 
 [[city]]
 id = "W1-145"
@@ -2030,8 +2030,8 @@ population = 14
 farming = 400
 commerce = 476
 defense = 605
-pos = [423, 437]
-neighbors = ["W1-144", "W1-146", "W1-207"]
+pos = [1087, 72]
+neighbors = ["W1-057", "W1-146", "W1-237"]
 
 [[city]]
 id = "W1-146"
@@ -2044,8 +2044,8 @@ population = 4
 farming = 250
 commerce = 183
 defense = 664
-pos = [464, 421]
-neighbors = ["W1-134", "W1-145", "W1-208"]
+pos = [1119, 74]
+neighbors = ["W1-057", "W1-145", "W1-147"]
 
 [[city]]
 id = "W1-147"
@@ -2058,8 +2058,8 @@ population = 9
 farming = 250
 commerce = 211
 defense = 740
-pos = [535, 419]
-neighbors = ["W1-135", "W1-136", "W1-148"]
+pos = [1198, 87]
+neighbors = ["W1-057", "W1-146", "W1-148", "W1-166"]
 
 [[city]]
 id = "W1-148"
@@ -2072,8 +2072,8 @@ population = 7
 farming = 400
 commerce = 339
 defense = 462
-pos = [569, 434]
-neighbors = ["W1-136", "W1-147", "W1-210"]
+pos = [1229, 58]
+neighbors = ["W1-057", "W1-147", "W1-166"]
 
 [[city]]
 id = "W1-149"
@@ -2086,8 +2086,8 @@ population = 3
 farming = 250
 commerce = 253
 defense = 740
-pos = [20, 468]
-neighbors = ["W1-137", "W1-150", "W1-211"]
+pos = [1293, 203]
+neighbors = ["W1-058", "W1-159", "W1-170", "W1-253", "W1-259"]
 
 [[city]]
 id = "W1-150"
@@ -2100,8 +2100,8 @@ population = 24
 farming = 550
 commerce = 489
 defense = 662
-pos = [76, 484]
-neighbors = ["W1-138", "W1-149", "W1-201", "W1-211", "W1-212"]
+pos = [1029, 457]
+neighbors = ["W1-016", "W1-136", "W1-232"]
 
 [[city]]
 id = "W1-151"
@@ -2114,8 +2114,8 @@ population = 8
 farming = 250
 commerce = 429
 defense = 614
-pos = [635, 203]
-neighbors = ["W1-068", "W1-152", "W1-156"]
+pos = [1452, 356]
+neighbors = ["W1-061", "W1-062", "W1-257", "W1-270"]
 
 [[city]]
 id = "W1-152"
@@ -2128,8 +2128,8 @@ population = 12
 farming = 400
 commerce = 526
 defense = 534
-pos = [667, 202]
-neighbors = ["W1-062", "W1-068", "W1-151", "W1-153"]
+pos = [1391, 292]
+neighbors = ["W1-070", "W1-153", "W1-162", "W1-169"]
 
 [[city]]
 id = "W1-153"
@@ -2142,8 +2142,8 @@ population = 10
 farming = 400
 commerce = 254
 defense = 602
-pos = [696, 204]
-neighbors = ["W1-062", "W1-067", "W1-152", "W1-154"]
+pos = [1390, 274]
+neighbors = ["W1-070", "W1-152", "W1-169", "W1-267"]
 
 [[city]]
 id = "W1-154"
@@ -2156,8 +2156,8 @@ population = 16
 farming = 400
 commerce = 275
 defense = 400
-pos = [720, 206]
-neighbors = ["W1-067", "W1-153", "W1-155"]
+pos = [1423, 311]
+neighbors = ["W1-158", "W1-169", "W1-251", "W1-267"]
 
 [[city]]
 id = "W1-155"
@@ -2170,8 +2170,8 @@ population = 3
 farming = 250
 commerce = 528
 defense = 555
-pos = [748, 200]
-neighbors = ["W1-069", "W1-070", "W1-154"]
+pos = [1366, 345]
+neighbors = ["W1-063", "W1-167", "W1-262", "W1-263"]
 
 [[city]]
 id = "W1-156"
@@ -2184,8 +2184,8 @@ population = 16
 farming = 550
 commerce = 287
 defense = 406
-pos = [629, 242]
-neighbors = ["W1-057", "W1-151", "W1-157", "W1-161"]
+pos = [1376, 310]
+neighbors = ["W1-064", "W1-158", "W1-162", "W1-263"]
 
 [[city]]
 id = "W1-157"
@@ -2198,8 +2198,8 @@ population = 8
 farming = 400
 commerce = 466
 defense = 618
-pos = [655, 244]
-neighbors = ["W1-156", "W1-161", "W1-162", "W1-163"]
+pos = [1334, 457]
+neighbors = ["W1-066", "W1-265", "W1-266"]
 
 [[city]]
 id = "W1-158"
@@ -2212,8 +2212,8 @@ population = 3
 farming = 400
 commerce = 381
 defense = 590
-pos = [698, 238]
-neighbors = ["W1-159", "W1-163", "W1-164"]
+pos = [1400, 319]
+neighbors = ["W1-154", "W1-156", "W1-263"]
 
 [[city]]
 id = "W1-159"
@@ -2226,8 +2226,8 @@ population = 10
 farming = 400
 commerce = 399
 defense = 453
-pos = [724, 241]
-neighbors = ["W1-158", "W1-160", "W1-164"]
+pos = [1302, 240]
+neighbors = ["W1-067", "W1-069", "W1-149", "W1-253", "W1-259"]
 
 [[city]]
 id = "W1-160"
@@ -2240,8 +2240,8 @@ population = 3
 farming = 400
 commerce = 459
 defense = 516
-pos = [750, 244]
-neighbors = ["W1-081", "W1-159", "W1-164", "W1-165"]
+pos = [1378, 192]
+neighbors = ["W1-164", "W1-255", "W1-258"]
 
 [[city]]
 id = "W1-161"
@@ -2254,8 +2254,8 @@ population = 5
 farming = 250
 commerce = 469
 defense = 424
-pos = [642, 257]
-neighbors = ["W1-156", "W1-157", "W1-162", "W1-166"]
+pos = [1419, 382]
+neighbors = ["W1-062", "W1-100", "W1-261", "W1-268", "W1-269"]
 
 [[city]]
 id = "W1-162"
@@ -2268,8 +2268,8 @@ population = 16
 farming = 400
 commerce = 523
 defense = 646
-pos = [665, 263]
-neighbors = ["W1-157", "W1-161", "W1-163", "W1-167"]
+pos = [1370, 293]
+neighbors = ["W1-059", "W1-064", "W1-152", "W1-156"]
 
 [[city]]
 id = "W1-163"
@@ -2282,8 +2282,8 @@ population = 4
 farming = 250
 commerce = 515
 defense = 620
-pos = [686, 262]
-neighbors = ["W1-157", "W1-158", "W1-162"]
+pos = [1335, 362]
+neighbors = ["W1-068", "W1-262", "W1-264"]
 
 [[city]]
 id = "W1-164"
@@ -2296,8 +2296,8 @@ population = 15
 farming = 550
 commerce = 153
 defense = 515
-pos = [726, 257]
-neighbors = ["W1-158", "W1-159", "W1-160", "W1-165"]
+pos = [1375, 151]
+neighbors = ["W1-160", "W1-165", "W1-168", "W1-252", "W1-255", "W1-258"]
 
 [[city]]
 id = "W1-165"
@@ -2310,8 +2310,8 @@ population = 9
 farming = 250
 commerce = 479
 defense = 490
-pos = [741, 264]
-neighbors = ["W1-160", "W1-164", "W1-170"]
+pos = [1466, 61]
+neighbors = ["W1-164", "W1-168", "W1-252"]
 
 [[city]]
 id = "W1-166"
@@ -2324,8 +2324,8 @@ population = 5
 farming = 250
 commerce = 483
 defense = 478
-pos = [626, 290]
-neighbors = ["W1-112", "W1-161", "W1-167", "W1-251"]
+pos = [1253, 138]
+neighbors = ["W1-058", "W1-147", "W1-148", "W1-170", "W1-254"]
 
 [[city]]
 id = "W1-167"
@@ -2338,8 +2338,8 @@ population = 7
 farming = 250
 commerce = 550
 defense = 680
-pos = [659, 290]
-neighbors = ["W1-162", "W1-166", "W1-168", "W1-252"]
+pos = [1374, 363]
+neighbors = ["W1-060", "W1-155", "W1-262"]
 
 [[city]]
 id = "W1-168"
@@ -2352,8 +2352,8 @@ population = 8
 farming = 400
 commerce = 169
 defense = 450
-pos = [683, 299]
-neighbors = ["W1-167", "W1-169", "W1-252", "W1-253"]
+pos = [1336, 101]
+neighbors = ["W1-065", "W1-164", "W1-165", "W1-252", "W1-254"]
 
 [[city]]
 id = "W1-169"
@@ -2366,8 +2366,8 @@ population = 8
 farming = 250
 commerce = 600
 defense = 641
-pos = [712, 299]
-neighbors = ["W1-168", "W1-170", "W1-253", "W1-254"]
+pos = [1409, 291]
+neighbors = ["W1-152", "W1-153", "W1-154", "W1-267"]
 
 [[city]]
 id = "W1-170"
@@ -2380,8 +2380,8 @@ population = 9
 farming = 400
 commerce = 420
 defense = 683
-pos = [745, 290]
-neighbors = ["W1-165", "W1-169", "W1-254"]
+pos = [1280, 162]
+neighbors = ["W1-058", "W1-065", "W1-149", "W1-166"]
 
 [[city]]
 id = "W1-171"
@@ -2394,8 +2394,8 @@ population = 15
 farming = 550
 commerce = 380
 defense = 530
-pos = [797, 268]
-neighbors = ["W1-081", "W1-082", "W1-172"]
+pos = [1634, 401]
+neighbors = ["W1-090", "W1-282", "W1-283", "W1-286"]
 
 [[city]]
 id = "W1-172"
@@ -2408,8 +2408,8 @@ population = 15
 farming = 400
 commerce = 185
 defense = 606
-pos = [841, 283]
-neighbors = ["W1-171", "W1-173", "W1-178"]
+pos = [1535, 425]
+neighbors = ["W1-076", "W1-088", "W1-099"]
 
 [[city]]
 id = "W1-173"
@@ -2422,8 +2422,8 @@ population = 2
 farming = 400
 commerce = 349
 defense = 380
-pos = [868, 272]
-neighbors = ["W1-085", "W1-172", "W1-174"]
+pos = [1680, 426]
+neighbors = ["W1-074", "W1-181", "W1-195"]
 
 [[city]]
 id = "W1-174"
@@ -2436,8 +2436,8 @@ population = 10
 farming = 400
 commerce = 260
 defense = 406
-pos = [906, 271]
-neighbors = ["W1-095", "W1-173", "W1-180"]
+pos = [1470, 493]
+neighbors = ["W1-086", "W1-087", "W1-175", "W1-285"]
 
 [[city]]
 id = "W1-175"
@@ -2450,8 +2450,8 @@ population = 7
 farming = 250
 commerce = 179
 defense = 390
-pos = [955, 284]
-neighbors = ["W1-096", "W1-176", "W1-181", "W1-182"]
+pos = [1487, 469]
+neighbors = ["W1-075", "W1-087", "W1-174", "W1-285"]
 
 [[city]]
 id = "W1-176"
@@ -2464,8 +2464,8 @@ population = 5
 farming = 400
 commerce = 151
 defense = 631
-pos = [975, 271]
-neighbors = ["W1-096", "W1-100", "W1-175"]
+pos = [1928, 162]
+neighbors = ["W1-083", "W1-084", "W1-096", "W1-177", "W1-200", "W1-293"]
 
 [[city]]
 id = "W1-177"
@@ -2478,8 +2478,8 @@ population = 2
 farming = 250
 commerce = 240
 defense = 507
-pos = [806, 323]
-neighbors = ["W1-178", "W1-183", "W1-184"]
+pos = [1885, 161]
+neighbors = ["W1-084", "W1-176", "W1-293"]
 
 [[city]]
 id = "W1-178"
@@ -2492,8 +2492,8 @@ population = 3
 farming = 400
 commerce = 455
 defense = 558
-pos = [846, 326]
-neighbors = ["W1-172", "W1-177", "W1-179", "W1-184", "W1-185"]
+pos = [1739, 331]
+neighbors = ["W1-077", "W1-198", "W1-273", "W1-297"]
 
 [[city]]
 id = "W1-179"
@@ -2506,8 +2506,8 @@ population = 9
 farming = 400
 commerce = 527
 defense = 437
-pos = [879, 321]
-neighbors = ["W1-178", "W1-180", "W1-185"]
+pos = [1773, 306]
+neighbors = ["W1-077", "W1-093", "W1-297"]
 
 [[city]]
 id = "W1-180"
@@ -2520,8 +2520,8 @@ population = 14
 farming = 550
 commerce = 476
 defense = 530
-pos = [904, 317]
-neighbors = ["W1-174", "W1-179", "W1-181"]
+pos = [1598, 360]
+neighbors = ["W1-097", "W1-191", "W1-286"]
 
 [[city]]
 id = "W1-181"
@@ -2534,8 +2534,8 @@ population = 1
 farming = 250
 commerce = 319
 defense = 516
-pos = [950, 315]
-neighbors = ["W1-175", "W1-180", "W1-182"]
+pos = [1660, 430]
+neighbors = ["W1-090", "W1-173", "W1-195"]
 
 [[city]]
 id = "W1-182"
@@ -2548,8 +2548,8 @@ population = 15
 farming = 400
 commerce = 244
 defense = 600
-pos = [986, 322]
-neighbors = ["W1-175", "W1-181", "W1-188"]
+pos = [1618, 454]
+neighbors = ["W1-089", "W1-090", "W1-289"]
 
 [[city]]
 id = "W1-183"
@@ -2562,8 +2562,8 @@ population = 4
 farming = 400
 commerce = 426
 defense = 437
-pos = [798, 350]
-neighbors = ["W1-177", "W1-184", "W1-189"]
+pos = [1814, 387]
+neighbors = ["W1-082", "W1-184", "W1-294"]
 
 [[city]]
 id = "W1-184"
@@ -2576,8 +2576,8 @@ population = 3
 farming = 400
 commerce = 369
 defense = 584
-pos = [842, 351]
-neighbors = ["W1-177", "W1-178", "W1-183", "W1-185"]
+pos = [1793, 400]
+neighbors = ["W1-183", "W1-190", "W1-290"]
 
 [[city]]
 id = "W1-185"
@@ -2590,8 +2590,8 @@ population = 15
 farming = 400
 commerce = 507
 defense = 500
-pos = [865, 366]
-neighbors = ["W1-178", "W1-179", "W1-184", "W1-191"]
+pos = [1882, 374]
+neighbors = ["W1-080", "W1-188", "W1-197", "W1-272"]
 
 [[city]]
 id = "W1-186"
@@ -2604,8 +2604,8 @@ population = 1
 farming = 250
 commerce = 518
 defense = 528
-pos = [914, 367]
-neighbors = ["W1-187", "W1-192", "W1-193"]
+pos = [1843, 335]
+neighbors = ["W1-098", "W1-271", "W1-274", "W1-295"]
 
 [[city]]
 id = "W1-187"
@@ -2618,8 +2618,8 @@ population = 1
 farming = 250
 commerce = 389
 defense = 519
-pos = [939, 370]
-neighbors = ["W1-186", "W1-193", "W1-194"]
+pos = [1868, 342]
+neighbors = ["W1-081", "W1-196", "W1-271", "W1-272", "W1-295"]
 
 [[city]]
 id = "W1-188"
@@ -2632,8 +2632,8 @@ population = 5
 farming = 400
 commerce = 185
 defense = 552
-pos = [990, 372]
-neighbors = ["W1-182", "W1-193", "W1-194"]
+pos = [1897, 364]
+neighbors = ["W1-081", "W1-185", "W1-272"]
 
 [[city]]
 id = "W1-189"
@@ -2646,8 +2646,8 @@ population = 5
 farming = 250
 commerce = 516
 defense = 549
-pos = [792, 395]
-neighbors = ["W1-183", "W1-190", "W1-195", "W1-265"]
+pos = [1812, 318]
+neighbors = ["W1-093", "W1-098", "W1-274", "W1-296"]
 
 [[city]]
 id = "W1-190"
@@ -2660,8 +2660,8 @@ population = 13
 farming = 550
 commerce = 555
 defense = 495
-pos = [829, 399]
-neighbors = ["W1-189", "W1-191", "W1-196"]
+pos = [1767, 388]
+neighbors = ["W1-079", "W1-184", "W1-275", "W1-287", "W1-290"]
 
 [[city]]
 id = "W1-191"
@@ -2674,8 +2674,8 @@ population = 1
 farming = 400
 commerce = 166
 defense = 514
-pos = [874, 406]
-neighbors = ["W1-185", "W1-190", "W1-192", "W1-196", "W1-197"]
+pos = [1615, 367]
+neighbors = ["W1-097", "W1-180", "W1-286"]
 
 [[city]]
 id = "W1-192"
@@ -2688,8 +2688,8 @@ population = 3
 farming = 400
 commerce = 310
 defense = 370
-pos = [900, 410]
-neighbors = ["W1-186", "W1-191", "W1-198"]
+pos = [1728, 371]
+neighbors = ["W1-199", "W1-279", "W1-280", "W1-281"]
 
 [[city]]
 id = "W1-193"
@@ -2702,8 +2702,8 @@ population = 8
 farming = 400
 commerce = 142
 defense = 556
-pos = [946, 395]
-neighbors = ["W1-186", "W1-187", "W1-188", "W1-194"]
+pos = [1743, 405]
+neighbors = ["W1-275", "W1-276", "W1-277"]
 
 [[city]]
 id = "W1-194"
@@ -2716,8 +2716,8 @@ population = 6
 farming = 400
 commerce = 121
 defense = 478
-pos = [977, 403]
-neighbors = ["W1-187", "W1-188", "W1-193", "W1-200"]
+pos = [1690, 406]
+neighbors = ["W1-071", "W1-074", "W1-195", "W1-278"]
 
 [[city]]
 id = "W1-195"
@@ -2730,8 +2730,8 @@ population = 7
 farming = 250
 commerce = 320
 defense = 610
-pos = [797, 447]
-neighbors = ["W1-189", "W1-196", "W1-271"]
+pos = [1672, 409]
+neighbors = ["W1-173", "W1-181", "W1-194", "W1-283"]
 
 [[city]]
 id = "W1-196"
@@ -2744,8 +2744,8 @@ population = 14
 farming = 550
 commerce = 335
 defense = 455
-pos = [845, 436]
-neighbors = ["W1-190", "W1-191", "W1-195", "W1-197"]
+pos = [1885, 331]
+neighbors = ["W1-081", "W1-091", "W1-092", "W1-187", "W1-299"]
 
 [[city]]
 id = "W1-197"
@@ -2758,8 +2758,8 @@ population = 12
 farming = 550
 commerce = 258
 defense = 584
-pos = [865, 446]
-neighbors = ["W1-191", "W1-196", "W1-198"]
+pos = [1863, 375]
+neighbors = ["W1-080", "W1-185", "W1-272", "W1-298"]
 
 [[city]]
 id = "W1-198"
@@ -2772,8 +2772,8 @@ population = 6
 farming = 400
 commerce = 470
 defense = 469
-pos = [909, 437]
-neighbors = ["W1-192", "W1-197", "W1-199"]
+pos = [1724, 341]
+neighbors = ["W1-178", "W1-199", "W1-273", "W1-279"]
 
 [[city]]
 id = "W1-199"
@@ -2786,8 +2786,8 @@ population = 10
 farming = 400
 commerce = 190
 defense = 563
-pos = [938, 446]
-neighbors = ["W1-198", "W1-200", "W1-275", "W1-276"]
+pos = [1716, 357]
+neighbors = ["W1-072", "W1-192", "W1-198"]
 
 [[city]]
 id = "W1-200"
@@ -2800,8 +2800,8 @@ population = 13
 farming = 400
 commerce = 459
 defense = 624
-pos = [988, 436]
-neighbors = ["W1-194", "W1-199", "W1-276"]
+pos = [1960, 164]
+neighbors = ["W1-084", "W1-176", "W1-293"]
 
 [[city]]
 id = "W1-201"
@@ -2814,8 +2814,8 @@ population = 5
 farming = 400
 commerce = 151
 defense = 615
-pos = [133, 475]
-neighbors = ["W1-139", "W1-150", "W1-202", "W1-213", "W1-214"]
+pos = [789, 421]
+neighbors = ["W1-024", "W1-107", "W1-249"]
 
 [[city]]
 id = "W1-202"
@@ -2828,8 +2828,8 @@ population = 27
 farming = 400
 commerce = 535
 defense = 567
-pos = [179, 476]
-neighbors = ["W1-140", "W1-201", "W1-203", "W1-214"]
+pos = [837, 427]
+neighbors = ["W1-004", "W1-005", "W1-108", "W1-221", "W1-230"]
 
 [[city]]
 id = "W1-203"
@@ -2842,8 +2842,8 @@ population = 25
 farming = 400
 commerce = 535
 defense = 717
-pos = [213, 468]
-neighbors = ["W1-141", "W1-202", "W1-204"]
+pos = [903, 254]
+neighbors = ["W1-018", "W1-019", "W1-137", "W1-139", "W1-140"]
 
 [[city]]
 id = "W1-204"
@@ -2856,8 +2856,8 @@ population = 11
 farming = 400
 commerce = 592
 defense = 646
-pos = [265, 474]
-neighbors = ["W1-141", "W1-142", "W1-203"]
+pos = [797, 318]
+neighbors = ["W1-003", "W1-112", "W1-115", "W1-144"]
 
 [[city]]
 id = "W1-205"
@@ -2870,8 +2870,8 @@ population = 20
 farming = 400
 commerce = 622
 defense = 471
-pos = [328, 491]
-neighbors = ["W1-206", "W1-217", "W1-218"]
+pos = [932, 491]
+neighbors = ["W1-025", "W1-026", "W1-239"]
 
 [[city]]
 id = "W1-206"
@@ -2884,8 +2884,8 @@ population = 21
 farming = 400
 commerce = 424
 defense = 431
-pos = [364, 467]
-neighbors = ["W1-143", "W1-144", "W1-205"]
+pos = [867, 494]
+neighbors = ["W1-023", "W1-122", "W1-127"]
 
 [[city]]
 id = "W1-207"
@@ -2898,8 +2898,8 @@ population = 10
 farming = 400
 commerce = 622
 defense = 755
-pos = [427, 465]
-neighbors = ["W1-145", "W1-208", "W1-219"]
+pos = [836, 466]
+neighbors = ["W1-023", "W1-108", "W1-122", "W1-127"]
 
 [[city]]
 id = "W1-208"
@@ -2912,8 +2912,8 @@ population = 9
 farming = 400
 commerce = 205
 defense = 553
-pos = [483, 466]
-neighbors = ["W1-146", "W1-207", "W1-209", "W1-221"]
+pos = [778, 496]
+neighbors = ["W1-101", "W1-102", "W1-124", "W1-248"]
 
 [[city]]
 id = "W1-209"
@@ -2926,8 +2926,8 @@ population = 10
 farming = 400
 commerce = 485
 defense = 492
-pos = [527, 484]
-neighbors = ["W1-208", "W1-210", "W1-221", "W1-222"]
+pos = [746, 495]
+neighbors = ["W1-101", "W1-102", "W1-123", "W1-218"]
 
 [[city]]
 id = "W1-210"
@@ -2940,8 +2940,8 @@ population = 27
 farming = 400
 commerce = 516
 defense = 740
-pos = [564, 475]
-neighbors = ["W1-148", "W1-209", "W1-222"]
+pos = [850, 355]
+neighbors = ["W1-021", "W1-109", "W1-234", "W1-242"]
 
 [[city]]
 id = "W1-211"
@@ -2954,8 +2954,8 @@ population = 3
 farming = 400
 commerce = 518
 defense = 729
-pos = [29, 512]
-neighbors = ["W1-149", "W1-150", "W1-212", "W1-223"]
+pos = [718, 356]
+neighbors = ["W1-001", "W1-213", "W1-228"]
 
 [[city]]
 id = "W1-212"
@@ -2968,8 +2968,8 @@ population = 16
 farming = 400
 commerce = 198
 defense = 648
-pos = [73, 532]
-neighbors = ["W1-150", "W1-211", "W1-224"]
+pos = [755, 414]
+neighbors = ["W1-001", "W1-107", "W1-128", "W1-228"]
 
 [[city]]
 id = "W1-213"
@@ -2982,8 +2982,8 @@ population = 27
 farming = 400
 commerce = 327
 defense = 673
-pos = [139, 527]
-neighbors = ["W1-201", "W1-214", "W1-225"]
+pos = [712, 381]
+neighbors = ["W1-001", "W1-105", "W1-211"]
 
 [[city]]
 id = "W1-214"
@@ -2996,8 +2996,8 @@ population = 20
 farming = 400
 commerce = 165
 defense = 496
-pos = [175, 514]
-neighbors = ["W1-201", "W1-202", "W1-213", "W1-215"]
+pos = [846, 287]
+neighbors = ["W1-003", "W1-110", "W1-236"]
 
 [[city]]
 id = "W1-215"
@@ -3010,8 +3010,8 @@ population = 16
 farming = 400
 commerce = 170
 defense = 763
-pos = [238, 536]
-neighbors = ["W1-214", "W1-216", "W1-227"]
+pos = [893, 327]
+neighbors = ["W1-021", "W1-131", "W1-132"]
 
 [[city]]
 id = "W1-216"
@@ -3024,8 +3024,8 @@ population = 16
 farming = 400
 commerce = 253
 defense = 406
-pos = [288, 540]
-neighbors = ["W1-215", "W1-217", "W1-228"]
+pos = [605, 429]
+neighbors = ["W1-002", "W1-104", "W1-117", "W1-118", "W1-241"]
 
 [[city]]
 id = "W1-217"
@@ -3038,8 +3038,8 @@ population = 16
 farming = 400
 commerce = 635
 defense = 764
-pos = [310, 532]
-neighbors = ["W1-205", "W1-216", "W1-218", "W1-229"]
+pos = [642, 611]
+neighbors = ["W1-010", "W1-042", "W1-123", "W1-244"]
 
 [[city]]
 id = "W1-218"
@@ -3052,8 +3052,8 @@ population = 10
 farming = 550
 commerce = 490
 defense = 528
-pos = [369, 536]
-neighbors = ["W1-205", "W1-217", "W1-219", "W1-229", "W1-230"]
+pos = [730, 516]
+neighbors = ["W1-008", "W1-103", "W1-123", "W1-209"]
 
 [[city]]
 id = "W1-219"
@@ -3066,8 +3066,8 @@ population = 21
 farming = 550
 commerce = 506
 defense = 454
-pos = [426, 512]
-neighbors = ["W1-207", "W1-218", "W1-220"]
+pos = [893, 415]
+neighbors = ["W1-125", "W1-126", "W1-222"]
 
 [[city]]
 id = "W1-220"
@@ -3080,8 +3080,8 @@ population = 11
 farming = 550
 commerce = 304
 defense = 498
-pos = [461, 541]
-neighbors = ["W1-219", "W1-231", "W1-232"]
+pos = [897, 209]
+neighbors = ["W1-111", "W1-139", "W1-141"]
 
 [[city]]
 id = "W1-221"
@@ -3094,8 +3094,8 @@ population = 21
 farming = 550
 commerce = 400
 defense = 492
-pos = [517, 514]
-neighbors = ["W1-208", "W1-209", "W1-222"]
+pos = [860, 409]
+neighbors = ["W1-005", "W1-125", "W1-202"]
 
 [[city]]
 id = "W1-222"
@@ -3108,8 +3108,8 @@ population = 16
 farming = 400
 commerce = 575
 defense = 692
-pos = [563, 514]
-neighbors = ["W1-209", "W1-210", "W1-221", "W1-234"]
+pos = [921, 413]
+neighbors = ["W1-013", "W1-015", "W1-126", "W1-219"]
 
 [[city]]
 id = "W1-223"
@@ -3122,8 +3122,8 @@ population = 19
 farming = 550
 commerce = 340
 defense = 437
-pos = [17, 581]
-neighbors = ["W1-211", "W1-224", "W1-235"]
+pos = [938, 328]
+neighbors = ["W1-131", "W1-132", "W1-134", "W1-233"]
 
 [[city]]
 id = "W1-224"
@@ -3136,8 +3136,8 @@ population = 19
 farming = 400
 commerce = 638
 defense = 439
-pos = [71, 590]
-neighbors = ["W1-212", "W1-223", "W1-235", "W1-236", "W1-237"]
+pos = [946, 352]
+neighbors = ["W1-020", "W1-129", "W1-227"]
 
 [[city]]
 id = "W1-225"
@@ -3150,8 +3150,8 @@ population = 9
 farming = 400
 commerce = 522
 defense = 674
-pos = [136, 587]
-neighbors = ["W1-213", "W1-226", "W1-237"]
+pos = [956, 387]
+neighbors = ["W1-015", "W1-129", "W1-227"]
 
 [[city]]
 id = "W1-226"
@@ -3164,8 +3164,8 @@ population = 14
 farming = 400
 commerce = 151
 defense = 631
-pos = [185, 582]
-neighbors = ["W1-225", "W1-227", "W1-238", "W1-239"]
+pos = [1099, 252]
+neighbors = ["W1-017", "W1-133"]
 
 [[city]]
 id = "W1-227"
@@ -3178,8 +3178,8 @@ population = 4
 farming = 250
 commerce = 402
 defense = 779
-pos = [219, 580]
-neighbors = ["W1-215", "W1-226", "W1-239"]
+pos = [949, 370]
+neighbors = ["W1-020", "W1-129", "W1-224", "W1-225"]
 
 [[city]]
 id = "W1-228"
@@ -3192,8 +3192,8 @@ population = 27
 farming = 400
 commerce = 595
 defense = 699
-pos = [288, 587]
-neighbors = ["W1-216", "W1-229", "W1-240", "W1-241"]
+pos = [762, 387]
+neighbors = ["W1-001", "W1-128", "W1-211", "W1-212"]
 
 [[city]]
 id = "W1-229"
@@ -3206,8 +3206,8 @@ population = 19
 farming = 550
 commerce = 553
 defense = 577
-pos = [332, 570]
-neighbors = ["W1-217", "W1-218", "W1-228", "W1-230", "W1-241"]
+pos = [1021, 358]
+neighbors = ["W1-017", "W1-135", "W1-136", "W1-138"]
 
 [[city]]
 id = "W1-230"
@@ -3220,8 +3220,8 @@ population = 28
 farming = 400
 commerce = 650
 defense = 487
-pos = [367, 570]
-neighbors = ["W1-218", "W1-229", "W1-242"]
+pos = [818, 415]
+neighbors = ["W1-004", "W1-005", "W1-024", "W1-106", "W1-202", "W1-249"]
 
 [[city]]
 id = "W1-231"
@@ -3234,8 +3234,8 @@ population = 4
 farming = 250
 commerce = 568
 defense = 634
-pos = [429, 587]
-neighbors = ["W1-220", "W1-242", "W1-243", "W1-244"]
+pos = [894, 382]
+neighbors = ["W1-022", "W1-125", "W1-250"]
 
 [[city]]
 id = "W1-232"
@@ -3248,8 +3248,8 @@ population = 3
 farming = 400
 commerce = 321
 defense = 509
-pos = [485, 565]
-neighbors = ["W1-220", "W1-233", "W1-244"]
+pos = [1047, 490]
+neighbors = ["W1-016", "W1-031", "W1-150", "W1-247"]
 
 [[city]]
 id = "W1-233"
@@ -3262,8 +3262,8 @@ population = 3
 farming = 400
 commerce = 513
 defense = 622
-pos = [524, 585]
-neighbors = ["W1-232", "W1-234", "W1-244", "W1-245", "W1-246"]
+pos = [945, 309]
+neighbors = ["W1-018", "W1-130", "W1-134", "W1-223"]
 
 [[city]]
 id = "W1-234"
@@ -3276,8 +3276,8 @@ population = 3
 farming = 400
 commerce = 589
 defense = 722
-pos = [575, 566]
-neighbors = ["W1-222", "W1-233", "W1-246"]
+pos = [834, 343]
+neighbors = ["W1-003", "W1-109", "W1-115", "W1-210", "W1-242"]
 
 [[city]]
 id = "W1-235"
@@ -3290,8 +3290,8 @@ population = 28
 farming = 550
 commerce = 306
 defense = 505
-pos = [29, 622]
-neighbors = ["W1-223", "W1-224", "W1-236", "W1-247"]
+pos = [792, 387]
+neighbors = ["W1-106", "W1-128", "W1-144", "W1-249"]
 
 [[city]]
 id = "W1-236"
@@ -3304,8 +3304,8 @@ population = 19
 farming = 550
 commerce = 456
 defense = 617
-pos = [79, 639]
-neighbors = ["W1-224", "W1-235", "W1-237", "W1-247", "W1-248", "W1-249"]
+pos = [813, 262]
+neighbors = ["W1-112", "W1-114", "W1-214"]
 
 [[city]]
 id = "W1-237"
@@ -3318,8 +3318,8 @@ population = 7
 farming = 250
 commerce = 537
 defense = 606
-pos = [115, 621]
-neighbors = ["W1-224", "W1-225", "W1-236"]
+pos = [1035, 162]
+neighbors = ["W1-056", "W1-143", "W1-145"]
 
 [[city]]
 id = "W1-238"
@@ -3332,8 +3332,8 @@ population = 17
 farming = 400
 commerce = 221
 defense = 617
-pos = [184, 631]
-neighbors = ["W1-226", "W1-239", "W1-250"]
+pos = [883, 613]
+neighbors = ["W1-011", "W1-012", "W1-030", "W1-240"]
 
 [[city]]
 id = "W1-239"
@@ -3346,8 +3346,8 @@ population = 24
 farming = 400
 commerce = 239
 defense = 522
-pos = [210, 619]
-neighbors = ["W1-226", "W1-227", "W1-238", "W1-240", "W1-250"]
+pos = [974, 504]
+neighbors = ["W1-025", "W1-026", "W1-205"]
 
 [[city]]
 id = "W1-240"
@@ -3360,8 +3360,8 @@ population = 22
 farming = 550
 commerce = 614
 defense = 660
-pos = [261, 633]
-neighbors = ["W1-228", "W1-239", "W1-241"]
+pos = [905, 651]
+neighbors = ["W1-012", "W1-036", "W1-037", "W1-238"]
 
 [[city]]
 id = "W1-241"
@@ -3374,8 +3374,8 @@ population = 27
 farming = 550
 commerce = 223
 defense = 708
-pos = [318, 627]
-neighbors = ["W1-228", "W1-229", "W1-240"]
+pos = [585, 384]
+neighbors = ["W1-002", "W1-053", "W1-117", "W1-118", "W1-216"]
 
 [[city]]
 id = "W1-242"
@@ -3388,8 +3388,8 @@ population = 20
 farming = 400
 commerce = 303
 defense = 485
-pos = [385, 612]
-neighbors = ["W1-230", "W1-231", "W1-243"]
+pos = [849, 333]
+neighbors = ["W1-003", "W1-021", "W1-109", "W1-110", "W1-210", "W1-234"]
 
 [[city]]
 id = "W1-243"
@@ -3402,8 +3402,8 @@ population = 14
 farming = 400
 commerce = 557
 defense = 470
-pos = [411, 620]
-neighbors = ["W1-231", "W1-242", "W1-244"]
+pos = [547, 473]
+neighbors = ["W1-047", "W1-117", "W1-245"]
 
 [[city]]
 id = "W1-244"
@@ -3416,8 +3416,8 @@ population = 4
 farming = 400
 commerce = 197
 defense = 688
-pos = [471, 613]
-neighbors = ["W1-231", "W1-232", "W1-233", "W1-243", "W1-245"]
+pos = [523, 645]
+neighbors = ["W1-006", "W1-217", "W1-246"]
 
 [[city]]
 id = "W1-245"
@@ -3430,8 +3430,8 @@ population = 9
 farming = 250
 commerce = 293
 defense = 673
-pos = [530, 630]
-neighbors = ["W1-233", "W1-244", "W1-246"]
+pos = [534, 486]
+neighbors = ["W1-006", "W1-047", "W1-117", "W1-243", "W1-246"]
 
 [[city]]
 id = "W1-246"
@@ -3444,8 +3444,8 @@ population = 7
 farming = 400
 commerce = 236
 defense = 644
-pos = [573, 618]
-neighbors = ["W1-233", "W1-234", "W1-245"]
+pos = [454, 635]
+neighbors = ["W1-006", "W1-244", "W1-245"]
 
 [[city]]
 id = "W1-247"
@@ -3458,8 +3458,8 @@ population = 16
 farming = 550
 commerce = 511
 defense = 407
-pos = [40, 682]
-neighbors = ["W1-235", "W1-236", "W1-248"]
+pos = [1057, 509]
+neighbors = ["W1-016", "W1-031", "W1-232"]
 
 [[city]]
 id = "W1-248"
@@ -3472,8 +3472,8 @@ population = 16
 farming = 400
 commerce = 505
 defense = 452
-pos = [79, 670]
-neighbors = ["W1-236", "W1-247", "W1-249"]
+pos = [774, 523]
+neighbors = ["W1-008", "W1-101", "W1-103", "W1-208"]
 
 [[city]]
 id = "W1-249"
@@ -3486,8 +3486,8 @@ population = 7
 farming = 250
 commerce = 564
 defense = 671
-pos = [115, 688]
-neighbors = ["W1-236", "W1-248", "W1-250"]
+pos = [802, 408]
+neighbors = ["W1-106", "W1-201", "W1-230", "W1-235"]
 
 [[city]]
 id = "W1-250"
@@ -3500,8 +3500,8 @@ population = 5
 farming = 250
 commerce = 397
 defense = 451
-pos = [164, 669]
-neighbors = ["W1-238", "W1-239", "W1-249"]
+pos = [882, 369]
+neighbors = ["W1-021", "W1-022", "W1-231"]
 
 [[city]]
 id = "W1-251"
@@ -3514,8 +3514,8 @@ population = 17
 farming = 550
 commerce = 300
 defense = 495
-pos = [635, 324]
-neighbors = ["W1-166", "W1-252", "W1-256"]
+pos = [1420, 339]
+neighbors = ["W1-061", "W1-154", "W1-257", "W1-269"]
 
 [[city]]
 id = "W1-252"
@@ -3528,8 +3528,8 @@ population = 10
 farming = 550
 commerce = 265
 defense = 631
-pos = [663, 316]
-neighbors = ["W1-167", "W1-168", "W1-251", "W1-253"]
+pos = [1487, 40]
+neighbors = ["W1-164", "W1-165", "W1-168"]
 
 [[city]]
 id = "W1-253"
@@ -3542,8 +3542,8 @@ population = 2
 farming = 250
 commerce = 588
 defense = 533
-pos = [693, 316]
-neighbors = ["W1-168", "W1-169", "W1-252"]
+pos = [1309, 217]
+neighbors = ["W1-058", "W1-149", "W1-159", "W1-259"]
 
 [[city]]
 id = "W1-254"
@@ -3556,8 +3556,8 @@ population = 12
 farming = 400
 commerce = 358
 defense = 492
-pos = [725, 322]
-neighbors = ["W1-169", "W1-170", "W1-255", "W1-259"]
+pos = [1324, 139]
+neighbors = ["W1-065", "W1-166", "W1-168", "W1-258"]
 
 [[city]]
 id = "W1-255"
@@ -3570,8 +3570,8 @@ population = 3
 farming = 400
 commerce = 246
 defense = 640
-pos = [749, 328]
-neighbors = ["W1-254", "W1-259", "W1-260"]
+pos = [1362, 185]
+neighbors = ["W1-160", "W1-164", "W1-258"]
 
 [[city]]
 id = "W1-256"
@@ -3584,8 +3584,8 @@ population = 10
 farming = 400
 commerce = 245
 defense = 532
-pos = [629, 343]
-neighbors = ["W1-251", "W1-257", "W1-261"]
+pos = [1339, 307]
+neighbors = ["W1-063", "W1-064", "W1-260"]
 
 [[city]]
 id = "W1-257"
@@ -3598,8 +3598,8 @@ population = 5
 farming = 250
 commerce = 372
 defense = 576
-pos = [660, 355]
-neighbors = ["W1-256", "W1-258", "W1-261", "W1-262"]
+pos = [1450, 329]
+neighbors = ["W1-061", "W1-151", "W1-251"]
 
 [[city]]
 id = "W1-258"
@@ -3612,8 +3612,8 @@ population = 12
 farming = 400
 commerce = 547
 defense = 648
-pos = [689, 351]
-neighbors = ["W1-257", "W1-259", "W1-263"]
+pos = [1363, 167]
+neighbors = ["W1-160", "W1-164", "W1-254", "W1-255"]
 
 [[city]]
 id = "W1-259"
@@ -3626,8 +3626,8 @@ population = 13
 farming = 400
 commerce = 463
 defense = 570
-pos = [721, 349]
-neighbors = ["W1-254", "W1-255", "W1-258", "W1-260", "W1-264", "W1-265"]
+pos = [1285, 247]
+neighbors = ["W1-149", "W1-159", "W1-253"]
 
 [[city]]
 id = "W1-260"
@@ -3640,8 +3640,8 @@ population = 3
 farming = 250
 commerce = 270
 defense = 689
-pos = [744, 346]
-neighbors = ["W1-255", "W1-259", "W1-265"]
+pos = [1338, 325]
+neighbors = ["W1-063", "W1-064", "W1-256"]
 
 [[city]]
 id = "W1-261"
@@ -3654,8 +3654,8 @@ population = 14
 farming = 550
 commerce = 378
 defense = 410
-pos = [632, 369]
-neighbors = ["W1-256", "W1-257", "W1-266"]
+pos = [1412, 399]
+neighbors = ["W1-062", "W1-100", "W1-161", "W1-268"]
 
 [[city]]
 id = "W1-262"
@@ -3668,8 +3668,8 @@ population = 12
 farming = 550
 commerce = 204
 defense = 412
-pos = [668, 377]
-neighbors = ["W1-257", "W1-263", "W1-266", "W1-267"]
+pos = [1351, 355]
+neighbors = ["W1-060", "W1-155", "W1-163", "W1-167"]
 
 [[city]]
 id = "W1-263"
@@ -3682,8 +3682,8 @@ population = 18
 farming = 400
 commerce = 366
 defense = 661
-pos = [695, 382]
-neighbors = ["W1-258", "W1-262", "W1-264", "W1-268", "W1-269"]
+pos = [1376, 330]
+neighbors = ["W1-063", "W1-155", "W1-156", "W1-158"]
 
 [[city]]
 id = "W1-264"
@@ -3696,8 +3696,8 @@ population = 3
 farming = 250
 commerce = 455
 defense = 672
-pos = [716, 370]
-neighbors = ["W1-259", "W1-263", "W1-265"]
+pos = [1324, 381]
+neighbors = ["W1-066", "W1-068", "W1-163"]
 
 [[city]]
 id = "W1-265"
@@ -3710,8 +3710,8 @@ population = 6
 farming = 250
 commerce = 381
 defense = 382
-pos = [747, 371]
-neighbors = ["W1-189", "W1-259", "W1-260", "W1-264", "W1-270"]
+pos = [1348, 396]
+neighbors = ["W1-066", "W1-068", "W1-157", "W1-266"]
 
 [[city]]
 id = "W1-266"
@@ -3724,8 +3724,8 @@ population = 13
 farming = 550
 commerce = 254
 defense = 608
-pos = [637, 398]
-neighbors = ["W1-261", "W1-262", "W1-267"]
+pos = [1340, 412]
+neighbors = ["W1-066", "W1-068", "W1-157", "W1-265"]
 
 [[city]]
 id = "W1-267"
@@ -3738,8 +3738,8 @@ population = 9
 farming = 400
 commerce = 456
 defense = 386
-pos = [669, 410]
-neighbors = ["W1-262", "W1-266", "W1-268"]
+pos = [1441, 269]
+neighbors = ["W1-153", "W1-154", "W1-169"]
 
 [[city]]
 id = "W1-268"
@@ -3752,8 +3752,8 @@ population = 17
 farming = 400
 commerce = 272
 defense = 540
-pos = [698, 406]
-neighbors = ["W1-263", "W1-267", "W1-269", "W1-270"]
+pos = [1438, 389]
+neighbors = ["W1-062", "W1-100", "W1-161", "W1-261", "W1-270"]
 
 [[city]]
 id = "W1-269"
@@ -3766,8 +3766,8 @@ population = 11
 farming = 400
 commerce = 398
 defense = 558
-pos = [720, 407]
-neighbors = ["W1-263", "W1-268", "W1-270"]
+pos = [1416, 357]
+neighbors = ["W1-062", "W1-161", "W1-251"]
 
 [[city]]
 id = "W1-270"
@@ -3780,8 +3780,8 @@ population = 16
 farming = 400
 commerce = 347
 defense = 508
-pos = [740, 412]
-neighbors = ["W1-265", "W1-268", "W1-269"]
+pos = [1447, 373]
+neighbors = ["W1-062", "W1-151", "W1-268"]
 
 [[city]]
 id = "W1-271"
@@ -3794,8 +3794,8 @@ population = 11
 farming = 550
 commerce = 264
 defense = 564
-pos = [808, 490]
-neighbors = ["W1-195", "W1-272", "W1-277"]
+pos = [1850, 353]
+neighbors = ["W1-186", "W1-187", "W1-298"]
 
 [[city]]
 id = "W1-272"
@@ -3808,8 +3808,8 @@ population = 8
 farming = 400
 commerce = 424
 defense = 389
-pos = [846, 494]
-neighbors = ["W1-271", "W1-273", "W1-278"]
+pos = [1872, 360]
+neighbors = ["W1-081", "W1-185", "W1-187", "W1-188", "W1-197"]
 
 [[city]]
 id = "W1-273"
@@ -3822,8 +3822,8 @@ population = 8
 farming = 250
 commerce = 455
 defense = 479
-pos = [865, 501]
-neighbors = ["W1-272", "W1-274", "W1-279"]
+pos = [1719, 323]
+neighbors = ["W1-077", "W1-178", "W1-198"]
 
 [[city]]
 id = "W1-274"
@@ -3836,8 +3836,8 @@ population = 10
 farming = 550
 commerce = 354
 defense = 560
-pos = [898, 497]
-neighbors = ["W1-273", "W1-279", "W1-280"]
+pos = [1831, 322]
+neighbors = ["W1-098", "W1-186", "W1-189", "W1-296"]
 
 [[city]]
 id = "W1-275"
@@ -3850,8 +3850,8 @@ population = 12
 farming = 550
 commerce = 277
 defense = 491
-pos = [955, 483]
-neighbors = ["W1-199", "W1-276", "W1-281"]
+pos = [1746, 388]
+neighbors = ["W1-190", "W1-193", "W1-276", "W1-280", "W1-287"]
 
 [[city]]
 id = "W1-276"
@@ -3864,8 +3864,8 @@ population = 1
 farming = 400
 commerce = 491
 defense = 543
-pos = [977, 477]
-neighbors = ["W1-199", "W1-200", "W1-275", "W1-282"]
+pos = [1756, 418]
+neighbors = ["W1-193", "W1-275", "W1-290"]
 
 [[city]]
 id = "W1-277"
@@ -3878,8 +3878,8 @@ population = 3
 farming = 250
 commerce = 204
 defense = 549
-pos = [807, 522]
-neighbors = ["W1-271", "W1-278", "W1-283"]
+pos = [1725, 407]
+neighbors = ["W1-071", "W1-193", "W1-280"]
 
 [[city]]
 id = "W1-278"
@@ -3892,8 +3892,8 @@ population = 11
 farming = 400
 commerce = 333
 defense = 440
-pos = [839, 536]
-neighbors = ["W1-272", "W1-277", "W1-279", "W1-283"]
+pos = [1696, 389]
+neighbors = ["W1-073", "W1-194", "W1-281"]
 
 [[city]]
 id = "W1-279"
@@ -3906,8 +3906,8 @@ population = 4
 farming = 250
 commerce = 435
 defense = 628
-pos = [881, 541]
-neighbors = ["W1-273", "W1-274", "W1-278", "W1-280", "W1-285"]
+pos = [1735, 355]
+neighbors = ["W1-078", "W1-192", "W1-198"]
 
 [[city]]
 id = "W1-280"
@@ -3920,8 +3920,8 @@ population = 10
 farming = 550
 commerce = 549
 defense = 435
-pos = [900, 534]
-neighbors = ["W1-274", "W1-279", "W1-281", "W1-286"]
+pos = [1728, 389]
+neighbors = ["W1-192", "W1-275", "W1-277"]
 
 [[city]]
 id = "W1-281"
@@ -3934,8 +3934,8 @@ population = 9
 farming = 250
 commerce = 304
 defense = 401
-pos = [938, 525]
-neighbors = ["W1-275", "W1-280", "W1-282", "W1-287"]
+pos = [1712, 380]
+neighbors = ["W1-072", "W1-073", "W1-192", "W1-278"]
 
 [[city]]
 id = "W1-282"
@@ -3948,8 +3948,8 @@ population = 8
 farming = 400
 commerce = 396
 defense = 436
-pos = [984, 531]
-neighbors = ["W1-276", "W1-281", "W1-288"]
+pos = [1611, 410]
+neighbors = ["W1-076", "W1-090", "W1-171"]
 
 [[city]]
 id = "W1-283"
@@ -3962,8 +3962,8 @@ population = 2
 farming = 250
 commerce = 554
 defense = 414
-pos = [806, 568]
-neighbors = ["W1-277", "W1-278", "W1-284", "W1-289"]
+pos = [1660, 392]
+neighbors = ["W1-171", "W1-195", "W1-286"]
 
 [[city]]
 id = "W1-284"
@@ -3976,8 +3976,8 @@ population = 13
 farming = 400
 commerce = 144
 defense = 614
-pos = [845, 583]
-neighbors = ["W1-283", "W1-285", "W1-290"]
+pos = [1827, 357]
+neighbors = ["W1-094", "W1-098", "W1-294"]
 
 [[city]]
 id = "W1-285"
@@ -3990,8 +3990,8 @@ population = 9
 farming = 400
 commerce = 152
 defense = 481
-pos = [877, 581]
-neighbors = ["W1-279", "W1-284", "W1-286", "W1-291", "W1-292"]
+pos = [1502, 503]
+neighbors = ["W1-086", "W1-087", "W1-174", "W1-175"]
 
 [[city]]
 id = "W1-286"
@@ -4004,8 +4004,8 @@ population = 6
 farming = 250
 commerce = 482
 defense = 607
-pos = [918, 572]
-neighbors = ["W1-280", "W1-285", "W1-287"]
+pos = [1637, 382]
+neighbors = ["W1-171", "W1-180", "W1-191", "W1-283"]
 
 [[city]]
 id = "W1-287"
@@ -4018,8 +4018,8 @@ population = 14
 farming = 400
 commerce = 423
 defense = 564
-pos = [944, 568]
-neighbors = ["W1-281", "W1-286", "W1-288"]
+pos = [1756, 373]
+neighbors = ["W1-078", "W1-079", "W1-190", "W1-275"]
 
 [[city]]
 id = "W1-288"
@@ -4032,8 +4032,8 @@ population = 5
 farming = 250
 commerce = 137
 defense = 577
-pos = [977, 569]
-neighbors = ["W1-282", "W1-287", "W1-294"]
+pos = [1551, 477]
+neighbors = ["W1-087", "W1-088", "W1-289"]
 
 [[city]]
 id = "W1-289"
@@ -4046,8 +4046,8 @@ population = 5
 farming = 400
 commerce = 306
 defense = 465
-pos = [787, 616]
-neighbors = ["W1-283", "W1-290", "W1-295"]
+pos = [1579, 471]
+neighbors = ["W1-088", "W1-089", "W1-182", "W1-288"]
 
 [[city]]
 id = "W1-290"
@@ -4060,8 +4060,8 @@ population = 3
 farming = 250
 commerce = 514
 defense = 524
-pos = [829, 621]
-neighbors = ["W1-284", "W1-289", "W1-295", "W1-296"]
+pos = [1776, 404]
+neighbors = ["W1-184", "W1-190", "W1-276"]
 
 [[city]]
 id = "W1-291"
@@ -4074,8 +4074,8 @@ population = 1
 farming = 400
 commerce = 132
 defense = 435
-pos = [880, 622]
-neighbors = ["W1-285", "W1-292", "W1-297"]
+pos = [1896, 271]
+neighbors = ["W1-083", "W1-085", "W1-095", "W1-292", "W1-300"]
 
 [[city]]
 id = "W1-292"
@@ -4088,8 +4088,8 @@ population = 2
 farming = 400
 commerce = 327
 defense = 557
-pos = [904, 622]
-neighbors = ["W1-285", "W1-291", "W1-298"]
+pos = [1917, 288]
+neighbors = ["W1-083", "W1-091", "W1-291", "W1-300"]
 
 [[city]]
 id = "W1-293"
@@ -4102,8 +4102,8 @@ population = 10
 farming = 400
 commerce = 432
 defense = 420
-pos = [954, 625]
-neighbors = ["W1-294", "W1-298", "W1-299", "W1-300"]
+pos = [1941, 123]
+neighbors = ["W1-084", "W1-096", "W1-176", "W1-177", "W1-200"]
 
 [[city]]
 id = "W1-294"
@@ -4116,8 +4116,8 @@ population = 11
 farming = 550
 commerce = 383
 defense = 625
-pos = [987, 620]
-neighbors = ["W1-288", "W1-293", "W1-300"]
+pos = [1828, 375]
+neighbors = ["W1-082", "W1-094", "W1-183", "W1-284", "W1-298"]
 
 [[city]]
 id = "W1-295"
@@ -4130,8 +4130,8 @@ population = 8
 farming = 400
 commerce = 121
 defense = 486
-pos = [803, 664]
-neighbors = ["W1-289", "W1-290", "W1-296"]
+pos = [1859, 326]
+neighbors = ["W1-092", "W1-186", "W1-187"]
 
 [[city]]
 id = "W1-296"
@@ -4144,8 +4144,8 @@ population = 2
 farming = 250
 commerce = 310
 defense = 533
-pos = [829, 653]
-neighbors = ["W1-290", "W1-295", "W1-297"]
+pos = [1834, 269]
+neighbors = ["W1-085", "W1-189", "W1-274"]
 
 [[city]]
 id = "W1-297"
@@ -4158,8 +4158,8 @@ population = 6
 farming = 400
 commerce = 352
 defense = 395
-pos = [869, 662]
-neighbors = ["W1-291", "W1-296", "W1-298"]
+pos = [1756, 299]
+neighbors = ["W1-077", "W1-178", "W1-179"]
 
 [[city]]
 id = "W1-298"
@@ -4172,8 +4172,8 @@ population = 7
 farming = 400
 commerce = 266
 defense = 486
-pos = [914, 653]
-neighbors = ["W1-292", "W1-293", "W1-297", "W1-299"]
+pos = [1845, 370]
+neighbors = ["W1-080", "W1-082", "W1-197", "W1-271", "W1-294"]
 
 [[city]]
 id = "W1-299"
@@ -4186,8 +4186,8 @@ population = 8
 farming = 250
 commerce = 340
 defense = 376
-pos = [950, 666]
-neighbors = ["W1-293", "W1-298", "W1-300"]
+pos = [1907, 340]
+neighbors = ["W1-081", "W1-091", "W1-196"]
 
 [[city]]
 id = "W1-300"
@@ -4200,5 +4200,5 @@ population = 2
 farming = 400
 commerce = 401
 defense = 369
-pos = [980, 669]
-neighbors = ["W1-293", "W1-294", "W1-299"]
+pos = [1904, 306]
+neighbors = ["W1-091", "W1-092", "W1-291", "W1-292"]
