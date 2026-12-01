@@ -115,18 +115,52 @@ class Geo:
     add: set[frozenset[str]]  # 거리와 상관없이 이을 도시 쌍
 
 
+def place_in_area(code: str, area: dict, fixed: dict[str, tuple[float, float]], country_of: dict[str, str]) -> tuple[float, float]:
+    """영역 안의 무작위 위치: 영역의 실제 좌표 도시 하나(A)와 A 에서 가까운 영역 도시 셋 중 하나(B)
+    사이 30~70% 지점. 같은 땅의 두 도시 사이라 바다에 떨어지는 일이 드물다. 도시코드로 정해진다."""
+    excluded = set(area.get("exclude", []))
+    anchors = sorted(c for c in fixed if country_of[c] == area["country"] and c not in excluded)
+
+    def pick(salt: str, count: int) -> int:
+        return min(int((jitter(code, salt) + 0.5) * count), count - 1)
+
+    def apart(p: tuple[float, float], q: tuple[float, float]) -> float:
+        return math.hypot(p[0] - q[0], (p[1] - q[1]) * math.cos(math.radians(p[0])))
+
+    a = anchors[pick("anchor", len(anchors))]
+    near = sorted((c for c in anchors if c != a), key=lambda c: (apart(fixed[a], fixed[c]), c))[:3]
+    b = near[pick("toward", len(near))]
+    t = 0.3 + 0.4 * (jitter(code, "between") + 0.5)
+    (lat_a, lon_a), (lat_b, lon_b) = fixed[a], fixed[b]
+    return (lat_a + t * (lat_b - lat_a), lon_a + t * (lon_b - lon_a))
+
+
 def load_geo(path: Path, cities: list[dict]) -> Geo:
-    """좌표표를 읽는다. 도시 DB 와 코드·이름이 하나라도 어긋나거나 길에 없는 도시가 있으면 멈춘다."""
+    """좌표표를 읽는다. 도시 DB 와 코드·이름이 하나라도 어긋나거나, 영역·길이 잘못되면 멈춘다."""
     document = tomllib.loads(path.read_text(encoding="utf-8"))
     table = document["city"]
+    areas = document.get("area", {})
     routes = document.get("routes", {})
+    country_of = {c["도시코드"]: c["국가"] for c in cities}
     problems = []
     for city in cities:
-        entry = table.get(city["도시코드"])
+        code = city["도시코드"]
+        entry = table.get(code)
         if entry is None:
-            problems.append(f"{city['도시코드']} {city['이름']}: 좌표 없음")
-        elif entry["name"] != city["이름"]:
-            problems.append(f"{city['도시코드']}: 이름이 다름 (표 {entry['name']}, DB {city['이름']})")
+            problems.append(f"{code} {city['이름']}: 좌표 없음")
+            continue
+        if entry["name"] != city["이름"]:
+            problems.append(f"{code}: 이름이 다름 (표 {entry['name']}, DB {city['이름']})")
+        if "area" in entry:
+            area = areas.get(entry["area"])
+            if area is None:
+                problems.append(f"{code}: 없는 영역 {entry['area']}")
+            elif area["country"] != city["국가"]:
+                problems.append(f"{code}: 국가 {city['국가']} 인데 영역 {entry['area']} 은 {area['country']}")
+            if "lat" in entry or "lon" in entry:
+                problems.append(f"{code}: area 와 lat/lon 을 함께 적음")
+        elif "lat" not in entry or "lon" not in entry:
+            problems.append(f"{code} {city['이름']}: 좌표 없음")
     codes = {c["도시코드"] for c in cities}
     extra = sorted(set(table) - codes)
     if extra:
@@ -143,8 +177,11 @@ def load_geo(path: Path, cities: list[dict]) -> Geo:
         problems.append("routes: 같은 쌍이 cut 과 add 에 모두 있음")
     if problems:
         raise ValueError(f"{path.name}: " + "; ".join(problems))
-    coords = {code: (table[code]["lat"], table[code]["lon"]) for code in sorted(codes)}
-    return Geo(coords, pairs["cut"], pairs["add"])
+    fixed = {code: (table[code]["lat"], table[code]["lon"]) for code in sorted(codes) if "area" not in table[code]}
+    coords = dict(fixed)
+    for code in sorted(codes - set(fixed)):
+        coords[code] = place_in_area(code, areas[table[code]["area"]], fixed, country_of)
+    return Geo(dict(sorted(coords.items())), pairs["cut"], pairs["add"])
 
 
 def project(coords: dict[str, tuple[float, float]], width: int, margin: int) -> tuple[dict[str, tuple[float, float]], tuple[int, int]]:

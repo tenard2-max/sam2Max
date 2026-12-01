@@ -52,7 +52,7 @@ class ConnectTest(unittest.TestCase):
         self.assertIn("d", links["c"])
 
 
-CITIES = [{"도시코드": "W1-001", "이름": "낙양"}, {"도시코드": "W1-002", "이름": "장안"}]
+CITIES = [{"도시코드": "W1-001", "이름": "낙양", "국가": "중국"}, {"도시코드": "W1-002", "이름": "장안", "국가": "중국"}]
 
 
 def write_geo(text: str) -> Path:
@@ -87,6 +87,39 @@ cut = [["W1-001", "W1-002"]]
         for message, text in cases.items():
             with self.subTest(message), self.assertRaisesRegex(ValueError, message):
                 sd.load_geo(write_geo(text), CITIES)
+
+    AREA = """
+[city]
+W1-001 = { name = "낙양", lat = 34.0, lon = 112.0 }
+W1-002 = { name = "장안", lat = 34.0, lon = 108.0 }
+W1-003 = { name = "교주", lat = 21.0, lon = 106.0 }
+W1-004 = { name = "진", area = "mainland" }
+[area.mainland]
+country = "중국"
+exclude = ["W1-003"]
+"""
+    AREA_CITIES = CITIES + [
+        {"도시코드": "W1-003", "이름": "교주", "국가": "중국"},
+        {"도시코드": "W1-004", "이름": "진", "국가": "중국"},
+    ]
+
+    def test_area_city_lies_between_two_area_cities(self):
+        geo = sd.load_geo(write_geo(self.AREA), self.AREA_CITIES)
+        lat, lon = geo.coords["W1-004"]
+        # 기준은 낙양·장안뿐(교주 제외): 둘 사이 30~70% 지점
+        self.assertAlmostEqual(lat, 34.0)
+        self.assertTrue(108.0 + 0.3 * 4 - 1e-9 <= lon <= 108.0 + 0.7 * 4 + 1e-9, lon)
+        self.assertEqual(sd.load_geo(write_geo(self.AREA), self.AREA_CITIES).coords, geo.coords)
+
+    def test_area_mistakes_stop_the_build(self):
+        cases = {
+            "없는 영역": self.AREA.replace('area = "mainland"', 'area = "moon"'),
+            "영역 mainland 은 일본": self.AREA.replace('country = "중국"', 'country = "일본"'),
+            "함께 적음": self.AREA.replace('area = "mainland"', 'area = "mainland", lat = 1.0'),
+        }
+        for message, text in cases.items():
+            with self.subTest(message), self.assertRaisesRegex(ValueError, message):
+                sd.load_geo(write_geo(text), self.AREA_CITIES)
 
     def test_projection_keeps_east_west_and_north_south(self):
         coords = {"west": (30.0, 100.0), "east": (30.0, 120.0), "north": (40.0, 110.0)}
