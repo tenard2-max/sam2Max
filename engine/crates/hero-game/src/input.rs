@@ -146,6 +146,79 @@ pub struct Input {
     /// Canvas pixels per virtual pixel of the positions handed out ([`Input::set_zoom`]); the
     /// positions are kept in canvas pixels. A cell so drawing code can switch it.
     zoom: Cell<u32>,
+    /// A key pressed by the dev option `--keys` this frame ([`Input::inject`]).
+    injected: Option<KeyCode>,
+}
+
+/// A key by its `--keys` name: `enter`, `esc`, `up`/`down`/`left`/`right`, `pgup`/`pgdn`,
+/// `plus`/`minus`, `tab`, `space`, digits and letters.
+pub fn key_by_name(name: &str) -> Option<KeyCode> {
+    let name = name.trim().to_ascii_lowercase();
+    Some(match name.as_str() {
+        "enter" => KeyCode::Enter,
+        "esc" => KeyCode::Escape,
+        "up" => KeyCode::Up,
+        "down" => KeyCode::Down,
+        "left" => KeyCode::Left,
+        "right" => KeyCode::Right,
+        "pgup" => KeyCode::PageUp,
+        "pgdn" => KeyCode::PageDown,
+        "plus" => KeyCode::Equal,
+        "minus" => KeyCode::Minus,
+        "tab" => KeyCode::Tab,
+        "space" => KeyCode::Space,
+        _ => {
+            let mut chars = name.chars();
+            let (Some(c), None) = (chars.next(), chars.next()) else {
+                return None;
+            };
+            const DIGITS: [KeyCode; 10] = [
+                KeyCode::Key0,
+                KeyCode::Key1,
+                KeyCode::Key2,
+                KeyCode::Key3,
+                KeyCode::Key4,
+                KeyCode::Key5,
+                KeyCode::Key6,
+                KeyCode::Key7,
+                KeyCode::Key8,
+                KeyCode::Key9,
+            ];
+            const LETTERS: [KeyCode; 26] = [
+                KeyCode::A,
+                KeyCode::B,
+                KeyCode::C,
+                KeyCode::D,
+                KeyCode::E,
+                KeyCode::F,
+                KeyCode::G,
+                KeyCode::H,
+                KeyCode::I,
+                KeyCode::J,
+                KeyCode::K,
+                KeyCode::L,
+                KeyCode::M,
+                KeyCode::N,
+                KeyCode::O,
+                KeyCode::P,
+                KeyCode::Q,
+                KeyCode::R,
+                KeyCode::S,
+                KeyCode::T,
+                KeyCode::U,
+                KeyCode::V,
+                KeyCode::W,
+                KeyCode::X,
+                KeyCode::Y,
+                KeyCode::Z,
+            ];
+            match c {
+                '0'..='9' => DIGITS[c as usize - '0' as usize],
+                'a'..='z' => LETTERS[c as usize - 'a' as usize],
+                _ => return None,
+            }
+        }
+    })
 }
 
 impl Input {
@@ -200,6 +273,7 @@ impl Input {
     /// Read macroquad's input state for this frame. Called by the app once per frame.
     pub fn update(&mut self, dt: f32, canvas: &Canvas) {
         self.consumed = false;
+        self.injected = None;
         self.canvas = canvas.full_size();
         let threshold = drag_threshold(self.canvas);
         let any_key = |keys: &[KeyCode]| keys.iter().any(|k| is_key_pressed(*k));
@@ -306,7 +380,18 @@ impl Input {
 
     /// A specific key pressed this frame (for screen-specific shortcuts).
     pub fn key_pressed(&self, key: KeyCode) -> bool {
-        self.live() && is_key_pressed(key)
+        self.live() && (is_key_pressed(key) || self.injected == Some(key))
+    }
+
+    /// Press `key` for this frame, as if typed (dev option `--keys`; after [`Input::update`]).
+    pub fn inject(&mut self, key: KeyCode) {
+        self.injected = Some(key);
+        self.confirm_key |= CONFIRM_KEYS.contains(&key);
+        self.cancel_key |= CANCEL_KEYS.contains(&key);
+        if let Some(dir) = Dir::ALL.into_iter().find(|d| d.keys().contains(&key)) {
+            self.nav = Some(dir);
+        }
+        self.any = true;
     }
 
     /// A specific key held down.
@@ -497,6 +582,26 @@ mod tests {
         assert_eq!(r.step(REPEAT_RATE, None, |_| true), Some(Dir::Left));
         assert_eq!(r.step(0.01, None, |_| false), None);
         assert_eq!(r.step(1.0, None, |_| true), None);
+    }
+
+    #[test]
+    fn script_key_names() {
+        assert_eq!(key_by_name("Enter"), Some(KeyCode::Enter));
+        assert_eq!(key_by_name(" 3 "), Some(KeyCode::Key3));
+        assert_eq!(key_by_name("m"), Some(KeyCode::M));
+        assert_eq!(key_by_name("pgdn"), Some(KeyCode::PageDown));
+        assert_eq!(key_by_name("nope"), None);
+        assert_eq!(key_by_name(""), None);
+    }
+
+    #[test]
+    fn injected_keys_count_as_presses() {
+        let mut input = Input::new();
+        input.inject(KeyCode::Enter);
+        assert!(input.confirm_key && !input.cancel_key);
+        input.inject(KeyCode::Down);
+        assert_eq!(input.nav, Some(Dir::Down));
+        assert_eq!(input.injected, Some(KeyCode::Down));
     }
 
     #[test]

@@ -226,22 +226,26 @@ fn start_strategy(ctx: &mut Ctx, pack: &Pack, start: StrategyStart) -> Box<dyn S
     Box::new(screen)
 }
 
-/// `--start strategy[:<faction>]`: a strategy game right after loading (dev option).
+/// `--start strategy[:<faction id or name>]`: a strategy game right after loading (dev option).
 fn dev_start(ctx: &mut Ctx, start: &str) -> Option<Box<dyn Screen>> {
     let pack = ctx.pack.clone()?;
-    let faction = match start.split_once(':') {
-        Some(("strategy", faction)) => faction.to_string(),
-        None if start == "strategy" => crate::strategy::load_world(&pack)
-            .ok()?
-            .scenario
-            .faction
-            .first()?
-            .id
-            .clone(),
+    let wanted = match start.split_once(':') {
+        Some(("strategy", faction)) => Some(faction),
+        None if start == "strategy" => None,
         _ => {
             macroquad::logging::warn!("--start {start}: unknown, showing the title screen");
             return None;
         }
+    };
+    let world = crate::strategy::load_world(&pack).ok()?;
+    let factions = &world.scenario.faction;
+    let faction = match wanted {
+        None => factions.first(),
+        Some(w) => factions.iter().find(|f| f.id == w || f.name == w),
+    };
+    let Some(faction) = faction.map(|f| f.id.clone()) else {
+        macroquad::logging::warn!("--start {start}: no such faction, showing the title screen");
+        return None;
     };
     let seed = unix_now();
     Some(start_strategy(

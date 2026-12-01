@@ -1,7 +1,8 @@
 //! Platform layer: everything that differs between the native build and the browser build.
 //!
 //! * [`LaunchOptions`] — command line (`--data <dir>`, `--original <dir>`, `--gallery`, dev
-//!   options `--screenshot <file>` and `--start strategy[:<faction>]`) natively, the URL hash
+//!   options `--screenshot <file>`, `--start strategy[:<faction>]` and `--keys <k,k,...>`)
+//!   natively, the URL hash
 //!   (`#gallery`) on the web.
 //! * [`DataRoot`] — where the data pack lives. Natively it is resolved from `--data`, the
 //!   `EIKETSUDEN_DATA` environment variable, `<exe dir>/data/base` and `./data/base` (first match
@@ -59,6 +60,9 @@ pub struct LaunchOptions {
     /// Dev option (`--start strategy[:<faction>]`), native only: skip the title screen and start
     /// a strategy game (as the first faction of the scenario unless one is named).
     pub start: Option<String>,
+    /// Dev option (`--keys enter,down,...`), native only: keys pressed one by one once the
+    /// screen is still (names: [`crate::input::key_by_name`]); `--screenshot` waits for them.
+    pub keys: Vec<String>,
     /// Problems found while parsing the options (unknown flags, ...). Logged at startup.
     pub warnings: Vec<String>,
 }
@@ -107,6 +111,10 @@ impl LaunchOptions {
                         .warnings
                         .push("--start needs what to start (strategy[:faction])".into()),
                 },
+                "--keys" => match args.next() {
+                    Some(keys) => opts.keys = split_keys(&keys),
+                    None => opts.warnings.push("--keys needs a list of keys".into()),
+                },
                 other => {
                     if let Some(dir) = other.strip_prefix("--data=") {
                         opts.data_dir = Some(PathBuf::from(dir));
@@ -116,6 +124,8 @@ impl LaunchOptions {
                         opts.screenshot = Some(PathBuf::from(file));
                     } else if let Some(what) = other.strip_prefix("--start=") {
                         opts.start = Some(what.to_string());
+                    } else if let Some(keys) = other.strip_prefix("--keys=") {
+                        opts.keys = split_keys(keys);
                     } else {
                         opts.warnings
                             .push(format!("unknown argument `{other}` ignored"));
@@ -140,6 +150,15 @@ impl LaunchOptions {
         }
         opts
     }
+}
+
+/// `enter, down,,3` → `["enter", "down", "3"]`.
+fn split_keys(list: &str) -> Vec<String> {
+    list.split(',')
+        .map(str::trim)
+        .filter(|k| !k.is_empty())
+        .map(str::to_string)
+        .collect()
 }
 
 /// Location of the data pack. Every pack-relative path goes through [`DataRoot::path`] or
@@ -595,6 +614,8 @@ mod tests {
         assert_eq!(o.start.as_deref(), Some("strategy:wei"));
         let o = LaunchOptions::parse_args(args(&["--start=strategy"]));
         assert_eq!(o.start.as_deref(), Some("strategy"));
+        let o = LaunchOptions::parse_args(args(&["--keys", "enter, down,,3"]));
+        assert_eq!(o.keys, vec!["enter", "down", "3"]);
     }
 
     #[test]

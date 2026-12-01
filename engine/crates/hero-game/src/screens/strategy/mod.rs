@@ -15,8 +15,10 @@
 //! gives the menu the keyboard; cancel gives it back to the map.
 
 pub mod map;
+pub mod orders;
 
 use self::map::{MapEvent, StrategyMap};
+use self::orders::{CommandFlow, FlowEvent, Kind};
 use crate::app::{Ctx, Enter, Screen, Transition};
 use crate::audio::sfx;
 use crate::flow::Flow;
@@ -61,6 +63,12 @@ fn map_viewport() -> Rect {
 fn panel_rect() -> Rect {
     let ui = ui_size();
     Rect::new(ui.x - PANEL_W, TOP_BAR_H, PANEL_W, ui.y - TOP_BAR_H)
+}
+
+/// The whole panel as one window (a command being given).
+fn panel_inner() -> Rect {
+    let p = panel_rect();
+    Rect::new(p.x + 4.0, p.y + 4.0, p.w - 8.0, p.h - 8.0)
 }
 
 /// The command menu's groups (the root of the menu).
@@ -149,6 +157,21 @@ enum Action {
 }
 
 impl Action {
+    /// The command the action gives (its choices are made in a [`CommandFlow`]).
+    fn kind(self) -> Option<Kind> {
+        Some(match self {
+            Action::Develop(focus) => Kind::Develop(focus),
+            Action::Fortify => Kind::Fortify,
+            Action::Research => Kind::Research,
+            Action::Conscript => Kind::Conscript,
+            Action::March => Kind::March,
+            Action::Move => Kind::Move,
+            Action::Recruit => Kind::Recruit,
+            Action::Persuade => Kind::Persuade,
+            _ => return None,
+        })
+    }
+
     fn label(self) -> &'static str {
         match self {
             Action::Develop(Focus::Farming) => "농업 개발",
@@ -194,6 +217,8 @@ pub struct StrategyScreen {
     category: Option<Category>,
     keyboard: Keyboard,
     confirm: Option<(ConfirmDialog, Confirm)>,
+    /// A command being given (in the panel's place).
+    flow: Option<CommandFlow>,
 }
 
 impl StrategyScreen {
@@ -209,19 +234,19 @@ impl StrategyScreen {
             category: None,
             keyboard: Keyboard::Map,
             confirm: None,
+            flow: None,
         }
     }
 
-    /// The selected city when the player holds it and an officer there can still act.
-    fn command_city(&self, game: &StrategyGame) -> Option<Id> {
+    /// The selected city when the player holds it.
+    fn own_city(&self, game: &StrategyGame) -> Option<Id> {
         let city = self.map.selected()?;
-        let owned = game.state.cities[city].owner.as_deref() == Some(game.player());
-        (owned && !game.plan.ready_officers(city).is_empty()).then(|| city.clone())
+        (game.state.cities[city].owner.as_deref() == Some(game.player())).then(|| city.clone())
     }
 
     /// Rebuild the menu's rows for the current selection and plan (keeps the cursor).
     fn refresh_menu(&mut self, game: &StrategyGame) {
-        let can_command = self.command_city(game).is_some();
+        let city = self.own_city(game);
         let items: Vec<MenuItem> = match self.category {
             None => Category::ALL
                 .iter()
@@ -229,7 +254,7 @@ impl StrategyScreen {
                 .map(|(i, c)| {
                     MenuItem::new(c.label())
                         .tag(format!("{}", i + 1))
-                        .enabled(can_command || !c.needs_officers())
+                        .enabled(city.is_some() || !c.needs_officers())
                 })
                 .collect(),
             Some(c) => c
@@ -237,9 +262,16 @@ impl StrategyScreen {
                 .iter()
                 .map(|a| {
                     let item = MenuItem::new(a.label());
-                    match a {
-                        Action::Orders => item.detail(format!("{}건", game.plan.commands().len())),
-                        _ => item.enabled(can_command || !c.needs_officers()),
+                    match (a.kind(), &city) {
+                        (Some(kind), Some(city)) => match orders::available(game, kind, city) {
+                            Ok(()) => item,
+                            Err(why) => item.detail(why).enabled(false),
+                        },
+                        (Some(_), None) => item.enabled(false),
+                        (None, _) if *a == Action::Orders => {
+                            item.detail(format!("{}건", game.plan.commands().len()))
+                        }
+                        (None, _) => item,
                     }
                 })
                 .collect(),
@@ -256,20 +288,17 @@ impl StrategyScreen {
     }
 
     /// Open a group of the command menu (턴 종료 asks first).
-    fn open(&mut self, ctx: &mut Ctx, category: Category) {
+    fn open(&mut self, ctx: &mut Ctx, game: &StrategyGame, category: Category) {
         self.keyboard = Keyboard::Menu;
         if category == Category::EndTurn {
-            self.ask_end_turn(ctx);
+            self.ask_end_turn(ctx, game);
             return;
         }
         self.category = Some(category);
         self.menu.set_cursor(0);
     }
 
-    fn ask_end_turn(&mut self, ctx: &Ctx) {
-        let Some(game) = ctx.strategy.as_ref() else {
-            return;
-        };
+    fn ask_end_turn(&mut self, ctx: &Ctx, game: &StrategyGame) {
         let n = game.plan.commands().len();
         let text = if n == 0 {
             "이번 턴에 내린 명령이 없습니다. 턴을 종료할까요?".to_string()
@@ -279,7 +308,20 @@ impl StrategyScreen {
         self.confirm = Some((ConfirmDialog::new(&ctx.gfx, &text), Confirm::EndTurn));
     }
 
-    fn act(&mut self, ctx: &mut Ctx, action: Action) -> Transition {
+    fn act(&mut self, ctx: &mut Ctx, game: &StrategyGame, action: Action) -> Transition {
+        if let Some(kind) = action.kind() {
+            let Some(city) = self.own_city(game) else {
+                return Transition::None;
+            };
+            match CommandFlow::new(game, kind, &city, panel_inner()) {
+                Ok(flow) => self.flow = Some(flow),
+                Err(why) => {
+                    ctx.sfx(sfx::ERROR);
+                    ctx.toast(why);
+                }
+            }
+            return Transition::None;
+        }
         match action {
             Action::Title => {
                 let dialog = ConfirmDialog::new(
@@ -299,21 +341,36 @@ impl StrategyScreen {
         }
     }
 
-    fn confirmed(&mut self, ctx: &mut Ctx, what: Confirm) -> Transition {
+    fn confirmed(&mut self, ctx: &mut Ctx, game: &mut StrategyGame, what: Confirm) -> Transition {
         match what {
             Confirm::Title => Transition::Flow(Flow::Title),
             Confirm::EndTurn => {
-                self.end_turn(ctx);
+                self.end_turn(ctx, game);
                 Transition::None
             }
         }
     }
 
+    /// Add a command from the flow to the plan.
+    fn give(
+        &mut self,
+        ctx: &mut Ctx,
+        game: &mut StrategyGame,
+        cmd: sam2ex_strategy::command::Command,
+    ) {
+        let world = game.world.clone();
+        let described = text::describe_command(&world, &cmd);
+        match game.plan.add(&world, cmd) {
+            Ok(()) => ctx.toast(format!("명령: {described}")),
+            Err(e) => {
+                ctx.sfx(sfx::ERROR);
+                ctx.toast(text::describe_error(&world, &e));
+            }
+        }
+    }
+
     /// Play the turn, write the automatic save and tell what happened to the player.
-    fn end_turn(&mut self, ctx: &mut Ctx) {
-        let Some(game) = ctx.strategy.as_mut() else {
-            return;
-        };
+    fn end_turn(&mut self, ctx: &mut Ctx, game: &mut StrategyGame) {
         game.end_turn();
         let player = game.player();
         let Some(report) = game.last_report.as_ref() else {
@@ -629,9 +686,78 @@ impl Screen for StrategyScreen {
     }
 
     fn update(&mut self, ctx: &mut Ctx) -> Transition {
-        let Some(game) = ctx.strategy.as_ref() else {
+        // The game is taken out of the context while the screen works on it, so that the
+        // screen's parts can have both (`ctx` for input and sounds, the game to change).
+        let Some(mut game) = ctx.strategy.take() else {
             return Transition::Flow(Flow::Title);
         };
+        let transition = self.update_game(ctx, &mut game);
+        ctx.strategy = Some(game);
+        transition
+    }
+
+    fn draw(&self, ctx: &Ctx) {
+        let Some(game) = ctx.strategy.as_ref() else {
+            return;
+        };
+        let gfx = &ctx.gfx;
+        fill_rect(gfx.screen(), theme::BACKGROUND);
+        let marked = self
+            .flow
+            .as_ref()
+            .map(|f| f.marked(game))
+            .unwrap_or_default();
+        ctx.zoomed_draw(1, |ctx| {
+            self.map.draw(ctx, &game.world, &game.state, &marked);
+        });
+        self.draw_top_bar(ctx, game);
+
+        if let Some(flow) = &self.flow {
+            flow.draw(ctx, game);
+        } else {
+            let panel = panel_rect();
+            let menu_rect = self.menu.rect();
+            let caption_h = 16.0;
+            let info = Rect::new(
+                panel.x + 4.0,
+                panel.y + 4.0,
+                panel.w - 8.0,
+                menu_rect.y - caption_h - 4.0 - (panel.y + 4.0),
+            );
+            self.draw_city_panel(ctx, game, info);
+            let caption = self.category.map_or("명령", Category::label);
+            gfx.text(
+                caption,
+                menu_rect.x + 4.0,
+                menu_rect.y - caption_h + 1.0,
+                TextStyle::main(theme::TEXT_ACCENT).shadow(theme::TEXT_SHADOW),
+            );
+            self.menu.draw(ctx);
+        }
+
+        let hint = match (&self.flow, self.keyboard) {
+            (Some(_), _) => "↑↓: 고르기 · ←→: 값 조절 · Enter: 결정 · Esc: 이전 단계",
+            (None, Keyboard::Map) => "방향키: 도시 이동 · Enter: 명령 · 1~6: 명령 바로가기 · 휠/+/-: 확대 · 드래그: 지도 이동",
+            (None, Keyboard::Menu) => "↑↓: 고르기 · Enter: 결정 · Esc: 지도로",
+        };
+        let v = map_viewport();
+        let z = UI_ZOOM as f32;
+        gfx.text(
+            hint,
+            6.0,
+            v.bottom() / z - 15.0,
+            TextStyle::small(theme::TEXT_DIM).shadow(Color::new(0.0, 0.0, 0.0, 0.9)),
+        );
+
+        if let Some((dialog, _)) = &self.confirm {
+            fill_rect(gfx.screen(), Color::new(0.0, 0.0, 0.0, 0.35));
+            dialog.draw(ctx);
+        }
+    }
+}
+
+impl StrategyScreen {
+    fn update_game(&mut self, ctx: &mut Ctx, game: &mut StrategyGame) -> Transition {
         let world = game.world.clone();
 
         if let Some((dialog, what)) = self.confirm.as_mut() {
@@ -639,7 +765,7 @@ impl Screen for StrategyScreen {
             match dialog.update(ctx) {
                 ConfirmEvent::Yes => {
                     self.confirm = None;
-                    return self.confirmed(ctx, what);
+                    return self.confirmed(ctx, game, what);
                 }
                 ConfirmEvent::No => self.confirm = None,
                 ConfirmEvent::None => {}
@@ -648,21 +774,45 @@ impl Screen for StrategyScreen {
         }
         self.refresh_menu(game);
 
-        let map_keys = self.keyboard == Keyboard::Map;
+        let map_keys = self.keyboard == Keyboard::Map && self.flow.is_none();
         let map = &mut self.map;
         let event = ctx.zoomed(1, |ctx| map.update(ctx, &world, map_keys));
-        let Some(game) = ctx.strategy.as_ref() else {
+
+        if let Some(flow) = self.flow.as_mut() {
+            if let MapEvent::Selected(city) | MapEvent::Activated(city) = &event {
+                flow.choose_city(ctx, game, city);
+            }
+            match flow.update(ctx, game) {
+                FlowEvent::None => {
+                    let shown = flow.shown_city().clone();
+                    if self.map.selected() != Some(&shown) {
+                        self.map.select(&shown);
+                    }
+                }
+                FlowEvent::Give(cmd) => {
+                    let city = flow.city().clone();
+                    self.flow = None;
+                    self.give(ctx, game, cmd);
+                    self.map.select(&city);
+                }
+                FlowEvent::Close => {
+                    let city = flow.city().clone();
+                    self.flow = None;
+                    self.map.select(&city);
+                }
+            }
             return Transition::None;
-        };
+        }
+
         if let MapEvent::Activated(_) = event {
-            if self.command_city(game).is_some() {
+            if self.own_city(game).is_some() {
                 self.keyboard = Keyboard::Menu;
                 ctx.sfx(sfx::CONFIRM);
                 return Transition::None;
             }
         }
         if let Some(i) = digit_pressed(ctx) {
-            self.open(ctx, Category::ALL[i]);
+            self.open(ctx, game, Category::ALL[i]);
             return Transition::None;
         }
 
@@ -686,10 +836,10 @@ impl Screen for StrategyScreen {
         match self.menu.update(ctx) {
             MenuEvent::Selected(i) => match self.category {
                 None => {
-                    self.open(ctx, Category::ALL[i]);
+                    self.open(ctx, game, Category::ALL[i]);
                     Transition::None
                 }
-                Some(c) => self.act(ctx, c.actions()[i]),
+                Some(c) => self.act(ctx, game, c.actions()[i]),
             },
             MenuEvent::Cancelled => {
                 match self.category.take() {
@@ -702,55 +852,6 @@ impl Screen for StrategyScreen {
                 Transition::None
             }
             _ => Transition::None,
-        }
-    }
-
-    fn draw(&self, ctx: &Ctx) {
-        let Some(game) = ctx.strategy.as_ref() else {
-            return;
-        };
-        let gfx = &ctx.gfx;
-        fill_rect(gfx.screen(), theme::BACKGROUND);
-        ctx.zoomed_draw(1, |ctx| {
-            self.map.draw(ctx, &game.world, &game.state, &[]);
-        });
-        self.draw_top_bar(ctx, game);
-
-        let panel = panel_rect();
-        let menu_rect = self.menu.rect();
-        let caption_h = 16.0;
-        let info = Rect::new(
-            panel.x + 4.0,
-            panel.y + 4.0,
-            panel.w - 8.0,
-            menu_rect.y - caption_h - 4.0 - (panel.y + 4.0),
-        );
-        self.draw_city_panel(ctx, game, info);
-        let caption = self.category.map_or("명령", Category::label);
-        gfx.text(
-            caption,
-            menu_rect.x + 4.0,
-            menu_rect.y - caption_h + 1.0,
-            TextStyle::main(theme::TEXT_ACCENT).shadow(theme::TEXT_SHADOW),
-        );
-        self.menu.draw(ctx);
-
-        let hint = match self.keyboard {
-            Keyboard::Map => "방향키: 도시 이동 · Enter: 명령 · 1~6: 명령 바로가기 · 휠/+/-: 확대 · 드래그: 지도 이동",
-            Keyboard::Menu => "↑↓: 고르기 · Enter: 결정 · Esc: 지도로",
-        };
-        let v = map_viewport();
-        let z = UI_ZOOM as f32;
-        gfx.text(
-            hint,
-            6.0,
-            v.bottom() / z - 15.0,
-            TextStyle::small(theme::TEXT_DIM).shadow(Color::new(0.0, 0.0, 0.0, 0.9)),
-        );
-
-        if let Some((dialog, _)) = &self.confirm {
-            fill_rect(gfx.screen(), Color::new(0.0, 0.0, 0.0, 0.35));
-            dialog.draw(ctx);
         }
     }
 }

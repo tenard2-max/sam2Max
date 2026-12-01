@@ -353,11 +353,16 @@ pub struct App {
     own_canvas: bool,
     /// Frames the stack has been still for, counted for `--screenshot`.
     settled_frames: u32,
+    /// Keys of `--keys` still to press, and the frames the stack has been still since the last.
+    script: std::collections::VecDeque<KeyCode>,
+    script_frames: u32,
 }
 
 /// Frames the screen must be still (no fade, no loading, no media pending) before
 /// `--screenshot` captures it, so entrance animations have played.
 const SCREENSHOT_SETTLE_FRAMES: u32 = 30;
+/// Frames of stillness before each key of `--keys`.
+const SCRIPT_KEY_FRAMES: u32 = 12;
 
 impl App {
     pub fn new(mut ctx: Ctx, mut first: Box<dyn Screen>) -> App {
@@ -368,7 +373,21 @@ impl App {
         fit_canvas(&mut ctx, &mut own_canvas, first.as_ref());
         let zoom = first.ui_zoom();
         enter_screen(&mut ctx, first.as_mut(), Enter::Fresh, zoom);
+        let script = ctx
+            .options
+            .keys
+            .iter()
+            .filter_map(|name| {
+                let key = crate::input::key_by_name(name);
+                if key.is_none() {
+                    macroquad::logging::warn!("--keys: unknown key `{name}` skipped");
+                }
+                key
+            })
+            .collect();
         App {
+            script,
+            script_frames: 0,
             ctx,
             stack: vec![first],
             fade: Fade::In { t: 0.0 },
@@ -387,7 +406,8 @@ impl App {
         };
         let still = matches!(self.fade, Fade::Idle)
             && self.ctx.media.pending() == 0
-            && !self.stack.iter().any(|s| s.name() == "loading");
+            && !self.stack.iter().any(|s| s.name() == "loading")
+            && self.script.is_empty();
         self.settled_frames = if still { self.settled_frames + 1 } else { 0 };
         if self.settled_frames < SCREENSHOT_SETTLE_FRAMES {
             return;
@@ -415,6 +435,18 @@ impl App {
         ctx.frame += 1;
         ctx.gfx.canvas.update();
         ctx.input.update(dt, &ctx.gfx.canvas);
+        if !self.script.is_empty() {
+            let still = matches!(self.fade, Fade::Idle)
+                && ctx.media.pending() == 0
+                && !self.stack.iter().any(|s| s.name() == "loading");
+            self.script_frames = if still { self.script_frames + 1 } else { 0 };
+            if self.script_frames >= SCRIPT_KEY_FRAMES {
+                self.script_frames = 0;
+                if let Some(key) = self.script.pop_front() {
+                    ctx.input.inject(key);
+                }
+            }
+        }
         ctx.media.pump();
         // A view-only setting (D25 X2): follows the settings screen at once (a rebuilt media
         // store starts with it, `Media::for_settings`).

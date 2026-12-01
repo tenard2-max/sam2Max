@@ -223,10 +223,11 @@ pub fn load(store: &dyn KeyValueStore, slot: Slot, pack_id: &str) -> Result<Load
     }
 }
 
+/// A two-city world for tests: 낙양 (`a`, 위 with `cao`) next to 허창 (`b`, 촉 with `liu`), and
+/// a free officer `wen`.
 #[cfg(test)]
-mod tests {
+pub(crate) mod testkit {
     use super::*;
-    use crate::platform::storage::MemoryStore;
 
     const CITIES: &str = r#"
 map_size = [100, 100]
@@ -288,7 +289,7 @@ officers = ["liu"]
 
     const BALANCE: &str = include_str!("../../../../packs/sam2ex_core/strategy/balance.toml");
 
-    fn world() -> Rc<World> {
+    pub(crate) fn world() -> Rc<World> {
         use hero_core::abilities::Abilities;
         use sam2ex_strategy::world::OfficerInfo;
         let officer = |id: &str| OfficerInfo {
@@ -309,11 +310,22 @@ officers = ["liu"]
                 ("cities.toml", CITIES),
                 ("scenario.toml", SCENARIO),
                 ("balance.toml", BALANCE),
-                [officer("cao"), officer("liu")],
+                [officer("cao"), officer("liu"), officer("wen")],
             )
             .unwrap(),
         )
     }
+
+    pub(crate) fn game() -> StrategyGame {
+        StrategyGame::new(world(), "sam2ex_test", 3, "wei").unwrap()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::testkit::world;
+    use super::*;
+    use crate::platform::storage::MemoryStore;
 
     #[test]
     fn a_turn_runs_the_plan_and_starts_a_new_one() {
