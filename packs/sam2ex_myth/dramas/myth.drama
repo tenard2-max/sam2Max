@@ -1,0 +1,21 @@
+# 자동 생성 파일: tools/build_packs.py 로 다시 만든다. 직접 고치지 말 것.
+
+== myth_opening
+@bg black
+@bgm title
+@title 신화 세계
+@narr 삼국지2EX 확장팩 — 신화 세계.
+@narr 아킬레우스의 군세가 첫 싸움에 나선다.
+
+== myth_intro
+@show g0601 right
+g0601: 여기를 지나가려거든 나를 꺾고 가라!
+@show g0591 left
+g0591: 길을 막는다면 물리칠 뿐이다. 모두 나아가라!
+@hide all
+@narr 【적장 파리스 격파 시 승리 · 아킬레우스 퇴각 시 패배】
+
+== myth_outro
+@show g0591 left
+g0591: 첫 싸움은 우리가 이겼다. 다음 싸움을 준비하자.
+@hide all

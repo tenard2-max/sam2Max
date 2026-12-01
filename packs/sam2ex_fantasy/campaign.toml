@@ -1,0 +1,30 @@
+# 자동 생성 파일: tools/build_packs.py 로 다시 만든다. 직접 고치지 말 것.
+title = "판타지 세계"
+start = "fantasy_opening"
+starting_officers = ["g0691", "g0692", "g0693", "g0694"]
+starting_gold = 500
+
+[[node]]
+type = "drama"
+id = "fantasy_opening"
+scene = "fantasy_opening"
+next = "fantasy_camp"
+
+[[node]]
+type = "camp"
+id = "fantasy_camp"
+title = "판타지 세계 — 출진 준비"
+shop = ["scroll_scorch", "wine", "bean"]
+battle = "fantasy_first"
+next = "fantasy_battle"
+
+[[node]]
+type = "battle"
+id = "fantasy_battle"
+battle = "fantasy_first"
+next = "fantasy_end"
+
+[[node]]
+type = "ending"
+id = "fantasy_end"
+title = "판타지 세계 첫 전투 완료"

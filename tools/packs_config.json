@@ -1,0 +1,67 @@
+{
+  "base_pack_dir": "engine/data/base",
+  "portrait_table": "engine/tools/assets/portraits.toml",
+  "generals": "개발요건서/generals_all_3000.json",
+  "history_bio": "개발요건서/generals_history_bio.json",
+  "bio_substitutes": "개발요건서/generals_bio_substitutes.json",
+  "packs_dir": "packs",
+  "fallback_portrait": "_unknown",
+  "core_pack": {
+    "id": "sam2ex_core",
+    "name": "삼국지2EX 공통 팩",
+    "description": "네 세계 팩이 함께 쓰는 층. 영걸전 Reloaded 기본 팩(규칙·그림·음악·폰트)을 그대로 잇는다."
+  },
+  "worlds": [
+    { "id": 1, "key": "history", "pack_id": "sam2ex_history", "name": "역사 세계", "role": "본편" },
+    { "id": 2, "key": "myth", "pack_id": "sam2ex_myth", "name": "신화 세계", "role": "확장팩" },
+    { "id": 3, "key": "fantasy", "pack_id": "sam2ex_fantasy", "name": "판타지 세계", "role": "확장팩" },
+    { "id": 4, "key": "modern", "pack_id": "sam2ex_modern", "name": "현세", "role": "확장팩" }
+  ],
+  "world_by_field": [
+    { "field": "소속", "world": 4 },
+    { "field": "출처", "world": 2 },
+    { "field": "대륙", "world": 3 },
+    { "field": "국적", "world": 1 }
+  ],
+  "default_world": 1,
+  "origin_field_by_world": { "1": "국적", "2": "출처", "3": "대륙", "4": "소속" },
+  "job_classes": {
+    "기사": "heavy_cavalry",
+    "기병": "light_cavalry",
+    "정찰병": "light_cavalry",
+    "검사": "martial",
+    "방패병": "short_infantry",
+    "창병": "long_infantry",
+    "궁수": "archer",
+    "도적": "outlaw",
+    "암살자": "brigand",
+    "사제": "sorcerer",
+    "마법사": "sorcerer",
+    "드루이드": "sorcerer",
+    "소환사": "beast",
+    "연금술사": "catapult"
+  },
+  "class_without_job": {
+    "strategist_ratio": 1.2,
+    "strategist_class": "sorcerer",
+    "modern_science_class": "crossbow",
+    "strong_force": 800,
+    "strong_class": "light_cavalry",
+    "default_class": "short_infantry"
+  },
+  "level": { "min": 1, "ability_mean_step": 200 },
+  "first_battle": {
+    "template": "engine/data/base/battles/p1_sishui.toml",
+    "player_count": 4,
+    "enemy_officer_spots": [
+      { "pos": [11, 4], "ai": "guard", "level": 5 },
+      { "pos": [14, 3], "ai": "guard", "level": 2 },
+      { "pos": [7, 7], "ai": "aggressive", "level": 2 },
+      { "pos": [16, 5], "ai": "defensive", "level": 2 }
+    ],
+    "turn_limit": 30,
+    "reward_gold": 100,
+    "starting_gold": 500,
+    "shop": ["scroll_scorch", "wine", "bean"]
+  }
+}

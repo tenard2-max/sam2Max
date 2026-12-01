@@ -1,0 +1,95 @@
+# 자동 생성 파일: tools/build_packs.py 로 다시 만든다. 직접 고치지 말 것.
+# 지도·배치 칸·보병대는 기본 팩의 사수관 전투(engine/data/base/battles/p1_sishui.toml, CC BY-SA 4.0)를 따른다.
+# 적 무장 자리는 tools/packs_config.json 의 enemy_officer_spots (기병도 설 수 있는 칸).
+
+id = "myth_first"
+name = "신화 세계 첫 전투"
+location = "신화 세계"
+objective = "적장 파리스 격파"
+bgm = "battle"
+bgm_enemy = "enemy"
+turn_limit = 30
+reward_gold = 100
+intro = "myth_intro"
+outro = "myth_outro"
+victory = [{ type = "defeat_unit", target = "g0601" }]
+
+[map]
+theme = "field"
+rows = '''
+^^^^^XHcccccHccccHX^^^^^
+^^^^^XccccccccccccX^^^^^
+^^^^^X#####G######X^^^^^
+^^^^^T,,f,,_,,f,,,TX^^^^
+^^^^TT,.,.._...,,T,::$X^
+^^^^T,,..T._..T.,TT,:X^^
+^^^^,,..TT._...T.,,,^^^^
+^^^:,......_.....,T,^^^^
+^^g::,.T..._...T..,,^^^^
+^^::,.TT..._..TT...,,^^^
+^^^,,......_.......,,^^^
+^^~~~~=~~~~=~~~~=~~~~~^^
+^^,,....T.._...T...,,,^^
+^,,v,..TT.._...TT..,,,,^
+^,,,,......_.......,,v,^
+^^,,.T....._......T.,,^^
+^^^,,,....._......,,,^^^
+^^^^,,,...._....,,,,^^^^
+'''
+
+[deploy]
+max = 4
+slots = [[11, 17], [10, 16], [12, 16], [13, 17]]
+
+[[units]]
+side = "enemy"
+officer = "g0601"
+level = 5
+pos = [11, 4]
+ai = "guard"
+commander = true
+
+[[units]]
+side = "enemy"
+officer = "g0638"
+level = 2
+pos = [14, 3]
+ai = "guard"
+
+[[units]]
+side = "enemy"
+officer = "g0643"
+level = 2
+pos = [7, 7]
+ai = "aggressive"
+
+[[units]]
+side = "enemy"
+officer = "g0689"
+level = 2
+pos = [16, 5]
+ai = "defensive"
+
+[[units]]
+side = "enemy"
+name = "보병대"
+class = "short_infantry"
+level = 1
+pos = [5, 9]
+ai = "aggressive"
+
+[[units]]
+side = "enemy"
+name = "보병대"
+class = "short_infantry"
+level = 1
+pos = [11, 9]
+ai = "aggressive"
+
+[[units]]
+side = "enemy"
+name = "보병대"
+class = "short_infantry"
+level = 1
+pos = [16, 9]
+ai = "aggressive"

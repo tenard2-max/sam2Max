@@ -1,0 +1,21 @@
+# 자동 생성 파일: tools/build_packs.py 로 다시 만든다. 직접 고치지 말 것.
+
+== history_opening
+@bg black
+@bgm title
+@title 역사 세계
+@narr 삼국지2EX 본편 — 역사 세계.
+@narr 조조의 군세가 첫 싸움에 나선다.
+
+== history_intro
+@show g0033 right
+g0033: 여기를 지나가려거든 나를 꺾고 가라!
+@show g0001 left
+g0001: 길을 막는다면 물리칠 뿐이다. 모두 나아가라!
+@hide all
+@narr 【적장 원술 격파 시 승리 · 조조 퇴각 시 패배】
+
+== history_outro
+@show g0001 left
+g0001: 첫 싸움은 우리가 이겼다. 다음 싸움을 준비하자.
+@hide all

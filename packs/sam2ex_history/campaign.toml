@@ -1,0 +1,30 @@
+# 자동 생성 파일: tools/build_packs.py 로 다시 만든다. 직접 고치지 말 것.
+title = "역사 세계"
+start = "history_opening"
+starting_officers = ["g0001", "g0002", "g0003", "g0004"]
+starting_gold = 500
+
+[[node]]
+type = "drama"
+id = "history_opening"
+scene = "history_opening"
+next = "history_camp"
+
+[[node]]
+type = "camp"
+id = "history_camp"
+title = "역사 세계 — 출진 준비"
+shop = ["scroll_scorch", "wine", "bean"]
+battle = "history_first"
+next = "history_battle"
+
+[[node]]
+type = "battle"
+id = "history_battle"
+battle = "history_first"
+next = "history_end"
+
+[[node]]
+type = "ending"
+id = "history_end"
+title = "역사 세계 첫 전투 완료"

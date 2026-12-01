@@ -1,0 +1,13 @@
+# 자동 생성 파일: tools/build_packs.py 로 다시 만든다. 직접 고치지 말 것.
+id = "sam2ex_history"
+name = "삼국지2EX 본편: 역사 세계"
+version = "0.1.0"
+authors = ["Sam2Ex contributors"]
+license = "CC-BY-SA-4.0 (text) / see engine CREDITS.md (media)"
+description = "역사 세계 무장 명단과 첫 전투"
+extends = "../sam2ex_core"
+
+officers = "officers.toml"
+campaign = "campaign.toml"
+battles = ["battles/history_first.toml"]
+dramas = ["dramas/history.drama"]

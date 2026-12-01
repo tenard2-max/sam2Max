@@ -1,0 +1,30 @@
+# 자동 생성 파일: tools/build_packs.py 로 다시 만든다. 직접 고치지 말 것.
+title = "현세"
+start = "modern_opening"
+starting_officers = ["g0791", "g0792", "g0793", "g0794"]
+starting_gold = 500
+
+[[node]]
+type = "drama"
+id = "modern_opening"
+scene = "modern_opening"
+next = "modern_camp"
+
+[[node]]
+type = "camp"
+id = "modern_camp"
+title = "현세 — 출진 준비"
+shop = ["scroll_scorch", "wine", "bean"]
+battle = "modern_first"
+next = "modern_battle"
+
+[[node]]
+type = "battle"
+id = "modern_battle"
+battle = "modern_first"
+next = "modern_end"
+
+[[node]]
+type = "ending"
+id = "modern_end"
+title = "현세 첫 전투 완료"
