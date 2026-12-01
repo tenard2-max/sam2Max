@@ -10,5 +10,4 @@ Thumbs.db
 
 # engine build output
 engine/target/
-tools/tmp_assets/
 __pycache__/
