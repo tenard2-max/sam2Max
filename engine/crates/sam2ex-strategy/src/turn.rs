@@ -178,7 +178,7 @@ pub fn execute_orders(
 }
 
 /// Carry out a checked command. A march returns its army.
-fn carry_out(
+pub(crate) fn carry_out(
     world: &World,
     state: &mut GameState,
     faction: &str,

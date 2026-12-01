@@ -25,10 +25,12 @@ pub mod balance;
 pub mod battle;
 pub mod command;
 pub mod data;
+pub mod plan;
 pub mod rules;
 pub mod save;
 pub mod sim;
 pub mod state;
+pub mod text;
 pub mod turn;
 pub mod world;
 
